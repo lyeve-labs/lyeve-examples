@@ -97,25 +97,26 @@
 	{#if data.ready}
 		<Panel
 			title="The authenticated readiness route"
-			subtitle="Included to show what it is worth"
+			subtitle="Read on this request, for your tenant"
 			provenance={data.readyProvenance}
 		>
+			{#if data.ready.status === 'degraded'}
+				<p class="mb-4 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+					This install cannot serve content types because it has no schema engine.
+				</p>
+			{/if}
 			<div class="grid gap-4 sm:grid-cols-3">
 				<StatTile label="Status" value={data.ready.status} />
 				<StatTile label="Database" value={data.ready.db} />
-				<StatTile
-					label="Schemas"
-					value={String(data.ready.schema_count)}
-					inert
-					note="always zero here"
-				/>
+				{#if data.ready.schema_count === undefined}
+					<StatTile label="Schemas" value="Not reported" inert />
+				{:else}
+					<StatTile label="Schemas" value={String(data.ready.schema_count)} />
+				{/if}
 			</div>
 			<p class="mt-4 text-sm text-slate-600">
-				Status and database are genuine, and the schema count is not. The handler takes a schema
-				cache accessor and the admin router passes nothing for it, so the field is a literal zero
-				on an install with dozens of schemas. The overview page reads the real count from the
-				dashboard plugin. This panel exists because a zero that looks like a measurement is exactly
-				what this dashboard is about.
+				Status, database and the schema count all come from this request. The count covers only
+				the content types your tenant can serve, so a deployment gate can wait on it.
 			</p>
 		</Panel>
 	{/if}
