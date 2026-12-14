@@ -251,7 +251,11 @@ export async function probe(name: 'healthz' | 'readyz' | 'startup'): Promise<Sou
 export interface ReadyReport {
 	status: string;
 	db: string;
-	schema_count: number;
+	/** Absent when the count fails, so a missing figure is never drawn as zero. */
+	schema_count?: number;
+	/** Present only with status "degraded", on an install with no schema engine. */
+	schema_engine?: string;
+	limitations?: string[];
 }
 
 export async function tokenedReady(): Promise<Sourced<ReadyReport | null>> {
@@ -261,13 +265,12 @@ export async function tokenedReady(): Promise<Sourced<ReadyReport | null>> {
 		return {
 			value: body,
 			provenance: {
-				state: 'never',
+				state: 'collecting',
 				route,
-				// The admin router mounts this handler as readyHandlerFn(pool, nil).
-				// The nil is the schema cache accessor, so the count is a literal
-				// zero on an install with dozens of schemas.
 				detail:
-					'status and db are live, but schema_count is hard zero: the handler is mounted with no schema cache to count'
+					body.schema_count === undefined
+						? 'status and db are live, and schema_count is absent because the count did not complete'
+						: "status, db and schema_count are live, and the count covers only the calling tenant's schemas"
 			}
 		};
 	} catch {

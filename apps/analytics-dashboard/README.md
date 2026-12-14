@@ -119,10 +119,6 @@ providers", and the dispatcher iterates that list, so nil dispatches to nothing.
 Configuring an external destination does not change it. This is the one entry in
 this list that reads as a genuine defect rather than a design choice.
 
-**`/api/v1/ready` reports `schema_count: 0` on an install with dozens of schemas.** The
-handler takes a schema cache accessor and the admin router passes nothing for
-it. `status` and `db` on the same response are genuine.
-
 **Anomalies and quota increase requests render a count and nothing else.**
 Neither has ever come back populated from this engine, so the shape of an entry
 is unverified. Laying out fields for a response never observed would be
@@ -138,7 +134,7 @@ Point a load balancer at **`/readyz`**, never at `/api/v1/health`.
 | `/readyz` | none | database, disk, goroutines, pool utilization, plugins |
 | `/startup` | none | runs once, then caches the pass forever |
 | `/api/v1/health` | **bearer token** | database ping |
-| `/api/v1/ready` | **bearer token** | database ping, plus a schema count that is always zero |
+| `/api/v1/ready` | **bearer token** | database ping, plus the caller's tenant's schema count |
 
 `/api/v1/health` sounds like the probe and is not one: it sits behind the auth
 middleware and answers 401 without a token, so a health check configured against
