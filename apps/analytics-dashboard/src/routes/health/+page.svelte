@@ -102,7 +102,7 @@
 		>
 			{#if data.ready.status === 'degraded'}
 				<p class="mb-4 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-					This install cannot serve content types because it has no schema engine.
+					You cannot create or use content types on this engine, because it has no schema engine.
 				</p>
 			{/if}
 			<div class="grid gap-4 sm:grid-cols-3">
@@ -115,8 +115,16 @@
 				{/if}
 			</div>
 			<p class="mt-4 text-sm text-slate-600">
-				Status, database and the schema count all come from this request. The count covers only
-				the content types your tenant can serve, so a deployment gate can wait on it.
+				{#if data.ready.schema_count !== undefined}
+					Status, database and the schema count all come from this request. The count covers only
+					the content types your tenant can serve, so a deployment gate can wait on it.
+				{:else if data.ready.status === 'degraded'}
+					Status and database come from this request. There is no schema count, because this
+					engine has no schema engine.
+				{:else}
+					Status and database come from this request. The schema count is missing because counting
+					failed on this request, so a deployment gate should treat it as not ready.
+				{/if}
 			</p>
 		</Panel>
 	{/if}
@@ -204,7 +212,7 @@
 			<p class="mt-3 text-sm text-slate-600">
 				The endpoint slots matter once they fill. There are
 				{data.latency.tracker.max_endpoints} of them and paths are not normalized the way
-				apianalytics normalizes them, so an install serving per-id URLs exhausts the table and the
+				apianalytics normalizes them, so an engine serving per-id URLs exhausts the table and the
 				endpoint that arrives after it is not tracked at all.
 			</p>
 		</Panel>

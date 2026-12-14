@@ -19,7 +19,7 @@
 			<div class="flex flex-wrap items-center justify-between gap-4">
 				<div>
 					<p class="text-lg font-semibold tracking-tight">Engine telemetry</p>
-					<p class="text-sm text-slate-500">What this LyEve instance knows about itself</p>
+					<p class="text-sm text-slate-500">What this LyEve engine knows about itself</p>
 				</div>
 				<nav class="flex flex-wrap gap-5 text-sm">
 					{#each nav as item (item.href)}

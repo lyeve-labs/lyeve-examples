@@ -134,7 +134,7 @@
 			<p class="mt-3 text-sm leading-relaxed text-slate-600">
 				<span class="font-medium text-slate-900">
 					{unmetered.length}
-					{unmetered.length === 1 ? 'tenant' : 'tenants'} on this install
+					{unmetered.length === 1 ? 'tenant' : 'tenants'} on this engine
 				</span>
 				{unmetered.length === 1 ? 'has' : 'have'} served traffic that the meter did not count.
 				Filling this column needs clients holding API keys, not a setting.
@@ -239,7 +239,7 @@
 			<p class="mt-4 text-sm text-slate-600">
 				A zero is rendered as the word rather than the digit here, because the digit is the single
 				most misreadable figure on this dashboard. Nothing in this table is measured: these rows
-				are what an administrator set, and an install that never set one has exactly the row the
+				are what an administrator set, and an engine that never set one has exactly the row the
 				plugin seeded at boot.
 			</p>
 		{:else}

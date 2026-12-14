@@ -226,7 +226,7 @@
 	<section class="mt-10">
 		<h2 class="text-lg font-semibold tracking-tight">Other registrations on this engine</h2>
 		<p class="mt-1 text-sm text-slate-500">
-			Every example shares one instance, so these belong to something else. Listed to make the point
+			Every example shares one engine, so these belong to something else. Listed to make the point
 			that a webhook is engine-wide, not per application.
 		</p>
 		<ul class="mt-3 divide-y divide-slate-200 rounded-lg border border-slate-200 text-sm">
