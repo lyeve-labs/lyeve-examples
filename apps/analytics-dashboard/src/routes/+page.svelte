@@ -121,7 +121,7 @@
 
 		<p class="mt-6 text-sm text-slate-600">
 			These rows are real: the plugin subscribes to every schema's create, update and delete hook,
-			so writing content anywhere in the install lands one here. What is not real is the dispatch
+			so writing content anywhere on the engine lands one here. What is not real is the dispatch
 			state. The hook builds each event with an empty provider list, and the dispatcher iterates
 			that list, so nothing is ever sent onward and nothing is ever marked processed. Adding an
 			external destination does not change it.
