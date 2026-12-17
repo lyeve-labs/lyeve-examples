@@ -301,6 +301,18 @@ await applySchemas(client, [
 ]);
 console.log('content types ready');
 
+// The public resolve route serves only a published entry of a type the
+// reserved role @anonymous may read, so without these rules every detail page
+// answers 404. The entries below are created published. A rule is an upsert,
+// so a re-run writes the same rule again.
+for (const schema of [SECTIONS, PAGES]) {
+	await client.request('admin', '/api/admin/permissions', {
+		method: 'POST',
+		body: JSON.stringify({ role: '@anonymous', schema_name: schema, actions: ['read'] })
+	});
+}
+console.log('visitors may read sections and pages');
+
 const sectionIds: Record<string, string> = {};
 for (const section of sections) {
 	sectionIds[section.slug] = await ensureEntry(SECTIONS, section.slug, section.title, {
