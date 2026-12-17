@@ -162,7 +162,8 @@ up to 500 and returns a real `total_count`. The public read route clamps to
 - **One editor to assign to.** The review plugin accepts only an account of
   the tenant as an assignee, and the first admin is a super admin, who belongs
   to no tenant. So `pnpm run setup` creates `desk.editor@newsroom.example` with
-  the editor role and assigns the seeded review to it.
+  the editor role and assigns the seeded review to it. The desk's start review
+  action assigns to it too, and says so when setup has not created it.
   `POST /api/admin/review/assignments/{id}/reassign` exists and is not wired to
   a control here. An assignee is a `sys_users` row while a byline is a
   `news_reporters` record, and the two sets are unrelated.

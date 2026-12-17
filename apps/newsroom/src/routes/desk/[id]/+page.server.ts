@@ -38,7 +38,7 @@ import {
 	type StageAction,
 	type StageLog
 } from '#lib/server/review.ts';
-import { currentUser, listUsers, userLabel } from '#lib/server/users.ts';
+import { DESK_EDITOR, deskEditor, listUsers, userLabel } from '#lib/server/users.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const TRANSITIONS: StageAction[] = ['approve', 'reject', 'request_changes'];
@@ -288,7 +288,12 @@ export const actions: Actions = {
 			return rejected(409, { error: 'No review is defined. Run `pnpm run setup`.' });
 		}
 
-		const assignee = String(form.get('assignee_id') ?? '') || (await currentUser()).id;
+		const assignee = String(form.get('assignee_id') ?? '') || (await deskEditor())?.id;
+		if (!assignee) {
+			return rejected(409, {
+				error: `No account of this tenant to assign the review to. Run \`pnpm run setup\` to create ${DESK_EDITOR}.`
+			});
+		}
 		try {
 			await startReview(params.id, review.definition.id, assignee);
 		} catch (err) {

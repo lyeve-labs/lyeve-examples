@@ -5,8 +5,9 @@ import { lyeve } from './lyeve';
  *
  * The newsroom's bylines live in `news_reporters`, which is content this app
  * declared. An assignment's `assignee_id` is a `sys_users` row, so the two sets
- * are unrelated and the plugin validates neither: it stores whatever uuid it is
- * handed. This resolves real users so the desk cannot invent an assignee.
+ * are unrelated. The review plugin accepts only an account of the request's
+ * tenant as the assignee and answers 422 to any other id, the first admin
+ * included, because a super admin belongs to no tenant.
  */
 export interface EngineUser {
 	id: string;
@@ -20,9 +21,14 @@ export async function listUsers(): Promise<EngineUser[]> {
 	return Array.isArray(rows) ? rows : [];
 }
 
-/** The account this app authenticates as, which is the default assignee. */
-export async function currentUser(): Promise<EngineUser> {
-	return lyeve.request<EngineUser>('admin', '/api/admin/auth/me');
+/** The editor `pnpm run setup` creates, the account a review defaults to. */
+export const DESK_EDITOR = 'desk.editor@newsroom.example';
+
+/** The desk editor's account, or null when setup has not created it. */
+export async function deskEditor(): Promise<EngineUser | null> {
+	const q = new URLSearchParams({ q: DESK_EDITOR, limit: '25' });
+	const rows = await lyeve.request<EngineUser[]>('admin', `/api/admin/users?${q}`);
+	return (Array.isArray(rows) ? rows : []).find((u) => u.email === DESK_EDITOR) ?? null;
 }
 
 /** Labels an actor id from the stage log or the audit trail. */
