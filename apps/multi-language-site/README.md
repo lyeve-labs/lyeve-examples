@@ -106,13 +106,15 @@ is written:
 
     curl 'localhost:4402/api/v1/localization/resolve?entry_id=<uuid>&locale=de'
 
-**Status is a label, not a workflow.** `draft`, `translated` and `outdated` are
-three strings the engine stores and never acts on. Nothing marks a translation
-outdated when the source changes, nothing stops a draft from being served, and
-the seed data leans on that: the French version of `getting-here` is a draft two
-paragraphs short of the source, and the German `printing-workshops` is marked
-outdated. The site decides what those mean when it renders, and offers the
-transitions on `/translations`.
+**Status is a label, with one exception.** The resolve route skips a `draft`
+translation and walks on down the chain. The French version of `getting-here`
+is a draft two paragraphs short of the source, so resolve answers with the
+English page for it. `translated` and `outdated` are strings the engine stores
+and never acts on, and nothing marks a translation outdated when the source
+changes: the German `printing-workshops` is marked outdated and still resolves.
+This site resolves over the rows bulk-export returns, so it shows the French
+draft and says so, beside what the engine chose. It offers the transitions on
+`/translations`.
 
 ## Layout
 
