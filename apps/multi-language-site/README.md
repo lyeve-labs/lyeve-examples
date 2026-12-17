@@ -81,6 +81,11 @@ translation for every record, derived from the entry so the two cannot drift.
 One page, `our-history`, is deliberately left with no translation at all, so the
 empty answer and the app's fallback are both visible in the running site.
 
+**Resolve serves only what a visitor may read.** It answers 404 for an entry
+that is not published, and for a type the reserved role `@anonymous` has no
+read rule on. `setup/provision.ts` creates every entry published and writes
+that rule on both content types.
+
 **Resolve is the wrong tool for a list.** It answers for one entry, so a
 localized index of six pages under three section headings would be nine calls.
 `POST /api/admin/translations/bulk-export` returns every translation for up to
@@ -95,15 +100,11 @@ retries the other verb if another editor got there first. The seed script uses
 bulk-import instead, keyed on tenant, entry and locale, which is what makes
 `pnpm run setup` safe to run twice.
 
-**A public route that still needs a credential.** The resolve route is declared
-`GroupPublic` and really is mounted without `requireAuth`, so it answers without
-a token. It answers 404. The tenant a request acts in is read from the token,
-and with no tenant the entry lookup matches nothing:
+**A public route.** The resolve route is declared `GroupPublic` and mounted
+without `requireAuth`, so it answers a visitor with no token once the rule above
+is written:
 
     curl 'localhost:4402/api/v1/localization/resolve?entry_id=<uuid>&locale=de'
-    404 {"code":"not_found","error":"content not found"}
-
-The credential is not optional, only the middleware is.
 
 **Status is a label, not a workflow.** `draft`, `translated` and `outdated` are
 three strings the engine stores and never acts on. Nothing marks a translation
