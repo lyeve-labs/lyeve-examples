@@ -23,8 +23,7 @@ set -euo pipefail
 APP="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MIG="$APP/migration"
 REPORTS="$MIG/reports"
-BIN="$MIG/.bin"
-CLI_DIR="${LYEVE_CLI_DIR:-$APP/../../../lyeve-cli}"
+CLI="${LYEVECTL:-$(command -v lyevectl || true)}"
 
 : "${LYEVE_ADMIN_URL:?set LYEVE_ADMIN_URL; copy .env.example to .env and source it}"
 : "${LYEVE_API_URL:?set LYEVE_API_URL}"
@@ -34,16 +33,9 @@ CLI_DIR="${LYEVE_CLI_DIR:-$APP/../../../lyeve-cli}"
 step() { printf '\n\033[36m==\033[0m %s\n' "$1"; }
 die() { printf '\033[31mfailed:\033[0m %s\n' "$1" >&2; exit 1; }
 
-command -v go >/dev/null || die "go is not installed; the migration tool is a Go program"
-[ -f "$CLI_DIR/go.mod" ] || die "no CLI checkout at $CLI_DIR; set LYEVE_CLI_DIR"
+[ -n "$CLI" ] && [ -x "$CLI" ] || die "no lyevectl binary; put it on PATH or set LYEVECTL to its path"
 
-mkdir -p "$REPORTS" "$BIN"
-
-step "building the CLI from $CLI_DIR"
-# GOWORK=off so the CLI checkout builds on its own rather than joining any
-# go.work file that happens to sit above it.
-( cd "$CLI_DIR" && GOWORK=off go build -o "$BIN/lyevectl" . ) || die "could not build the CLI"
-CLI="$BIN/lyevectl"
+mkdir -p "$REPORTS"
 
 step "starting the single-origin proxy"
 # The proxy picks its own port and reports it, because a development machine
@@ -135,7 +127,9 @@ run_stage posts "migrating the posts, with resolved bylines" \
   migrate-posts.txt migrate-posts.log \
   "legacy_posts=$MIG/posts.resolved.csv" --resume --batch-size 25
 
-CLI_VERSION="$( ( cd "$CLI_DIR" && git rev-parse --short HEAD 2>/dev/null ) || echo unknown )"
+# A Go binary records the commit it was built from, and go version -m reads it.
+CLI_VERSION="$(go version -m "$CLI" 2>/dev/null | awk 'sub(/^vcs\.revision=/, "", $2) { print substr($2, 1, 7) }')"
+CLI_VERSION="${CLI_VERSION:-unknown}"
 
 cat > "$REPORTS/run.json" <<JSON
 {

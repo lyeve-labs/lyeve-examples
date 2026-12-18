@@ -224,9 +224,10 @@ From the repository root, with the stack up:
 Then open http://localhost:5191.
 
 `pnpm run setup` applies the three content types, writes the one control page through
-the admin route, and then runs `migration/run.sh`, which needs a Go toolchain and
-a `lyeve-cli` checkout beside this repository. Set `LYEVE_CLI_DIR` if yours is
-elsewhere. Run the migration on its own with:
+the admin route, and then runs `migration/run.sh`, which drives the LyEve
+command-line client, `lyevectl`. The client has no public release yet, so the
+example takes a binary you already have: put `lyevectl` on your `PATH`, or set
+`LYEVECTL` to its path. Run the migration on its own with:
 
     bash migration/run.sh
 
