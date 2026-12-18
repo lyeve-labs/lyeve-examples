@@ -109,12 +109,14 @@ if (existing.length > 0) {
 	process.exit(0);
 }
 
-// The tool is a Go program in a sibling checkout. On a machine without a
-// toolchain the schemas above are still worth having, and the report page
-// explains what is missing, so this is a warning rather than a failure.
-const go = spawnSync('go', ['version'], { stdio: 'ignore' });
-if (go.status !== 0) {
-	console.warn('go is not installed; skipping the migration. Install Go and run migration/run.sh.');
+// The tool is the lyevectl binary, which has no public release yet. On a
+// machine without it the schemas above are still worth having, and the report
+// page explains what is missing, so this is a warning rather than a failure.
+const cli = spawnSync(process.env.LYEVECTL || 'lyevectl', ['--help'], { stdio: 'ignore' });
+if (cli.error) {
+	console.warn(
+		'lyevectl was not found; skipping the migration. Put it on PATH or set LYEVECTL, then run migration/run.sh.'
+	);
 	process.exit(0);
 }
 
