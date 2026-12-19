@@ -137,10 +137,12 @@ own `createContent` posts to the public one.
 
 **They are all backends-for-frontends.** Every route the examples call needs a
 credential: content reads and writes, search and media. Without one, the engine
-answers only its sign-in routes, its health probes and its public delivery
-routes. Those serve the published entries of the content types a tenant marks
-for public delivery. So the SvelteKit server holds the credential, and the
-browser only ever talks to SvelteKit.
+answers its sign-in routes and health probes, and a few public routes that a
+tenant opens one item at a time. Those serve the published entries of the
+content types it marks for delivery, search over the schemas it lists as
+public, and media files it publishes. The examples use none of them. So the
+SvelteKit server holds the credential, and the browser only ever talks to
+SvelteKit.
 
     browser  ->  SvelteKit server  ->  LyEve engine
                  (holds the token)     (never public)
@@ -152,14 +154,12 @@ encodes the engine's behavior so the apps do not each rediscover it.
 
 [docs/VERIFIED-RECIPE.md](docs/VERIFIED-RECIPE.md) records the engine behavior
 the examples were built around, each statement executed against a live engine.
-Three of them cost an afternoon when missed:
+Two of them cost an afternoon when missed:
 
 - An `<img>` pointed at the engine's media download gets a 401, because that
   route needs a credential. Serve images through the app.
-- Search answers on the admin API only. There is no public search route, so a
-  search box goes through the app's server.
-- Sign-in allows five attempts per address every fifteen minutes. `make up`
-  raises that limit on the local stack.
+- Sign-in allows five attempts per client IP address every fifteen minutes.
+  `make up` raises that limit on the local stack.
 
 [docs/APP-TEMPLATE.md](docs/APP-TEMPLATE.md) is the checklist for adding one.
 
