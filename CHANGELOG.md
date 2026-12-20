@@ -12,6 +12,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Every example declares `@lyeve-labs/ui-kit` ^0.60.1 instead of ^0.45.0, and a focused text field shows focus by its border alone. The fields in the newsroom desk, the privacy request page, the search console and the webhook forms drew an outline on focus and now darken their border like the rest.
 - Every example declares `@lyeve-labs/ui-kit` ^0.61.0 instead of ^0.60.1. No example draws the kit's navigation rail or application shell, so the redrawn rail changes nothing on any page.
 - Every SvelteKit example runs on SvelteKit 3.2.0, Vite 8 and TypeScript 6, because SvelteKit 2 carries a security advisory. Each app's SvelteKit config moved from `svelte.config.js` into `vite.config.ts`, its imports read `#lib/` with file extensions, and a new `src/env.ts` declares the environment variables it reads. The cookie override SvelteKit 2 needed is gone.
+- Every example declares `@lyeve-labs/ui-kit` ^0.70.0 instead of ^0.61.0, by way of ^0.66.0. The examples load only the kit's stylesheet and its compiled components for class scanning, and no app needed a code change.
+- The examples run on Node 26.15.1 instead of 26.12.1. The December security release closes a critical memory corruption in `JSON.parse` and sixteen more vulnerabilities.
+- The cms-migration example runs a `lyevectl` binary from your `PATH`, or the one `LYEVECTL` names, instead of building the command-line client from a source checkout beside this repository, so the migration no longer needs Go. Without the binary, setup still creates the schemas and skips the migration with a warning that says what to install.
+- The README lists the start as numbered steps with what each one prints, and says `make up` needs a development license. It drops the engine traps that no longer hold and says that a contribution branches from `dev` and opens its pull request against `dev`.
+- The analytics-dashboard and webhook-integrations pages call the server the engine, where they said instance or install.
+
+### Fixed
+
+- In the newsroom example, setup creates the editor account `desk.editor@newsroom.example` and assigns the seeded review to it, and the desk's start review action assigns to it too. Both assigned the review to the first admin, a super admin who belongs to no tenant, so the engine refused it with a 422. When the account is missing, the desk asks you to run `pnpm run setup`.
+- Every multi-language-site detail page answered 404, because the engine's public resolve route serves only a content type visitors may read. Setup now grants visitors read access on both content types, and running it again on an existing stack writes the same rule. The README says that resolve skips a draft translation, so it answers the French draft of `getting-here` with the English page.
+- The analytics-dashboard health panel draws the tenant's real schema count from the readiness route, where it drew a zero marked as always zero. A missing count reads "Not reported", and the panel says whether the engine has no schema engine or the count failed on that request.
+- The analytics-dashboard overview shows the API call total as "not collected" instead of 0, because the analytics plugin counts no API calls. The page and the README say that the plugin rolls up the previous UTC day on its own every 15 minutes, so an empty table no longer asks for a scheduled job.
+- The privacy-compliance request page reads the engine's 207 answer to a partial erasure. It names the parts that did not go and says the account is signed out and locked, not erased, until you run the erasure again. An engine that sends no completion flag is still judged by its errors.
+- `make up` with `LYEVE_ENGINE_BIN` copies the prebuilt engine only once the running engine has exited, and stops before booting when the copy fails. Before, the copy failed with "Text file busy" and the old binary booted under the new name. The start line prints the sha256 of the binary it boots.
+- The search console shows an ampersand or a stored tag in a highlight snippet as written, where it showed `&amp;` or `&lt;b&gt;`. It decodes numeric entities and the five names an HTML escaper writes, and leaves any other name as written.
 
 ## [0.3.4] - 2026-10-25
 
