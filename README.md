@@ -10,11 +10,58 @@ each reproduced before they were written down.
 
 ## Start here
 
-    make up          # build and boot the engine, create the first admin
-    make install     # install dependencies for every example at once
-    make setup       # provision and seed every example, then list any that failed
-    make dev-blog    # run one app
-    make preview     # serve every built app, one port each
+You need Docker, Go 1.27, Node 26, pnpm 11 (the versions `mise.toml` pins),
+curl, and a checkout of `lyeve-core` beside this repo (or set `LYEVE_CORE_SRC`
+to one). You also need a development license: this repository issues none.
+Install with pnpm only. An install through any other package manager stops
+before it writes anything.
+
+1. Export the license and its public key:
+
+       export LYEVE_LICENSE_KEY=<your-license>
+       export LICENSE_PUBLIC_KEY_HEX=<its-public-key>
+
+2. Boot the stack:
+
+       make up
+
+   It builds the engine and its 53 plugins, starts Postgres on port 4400,
+   starts the engine, creates the first admin and writes `.env` for the apps.
+   The first build takes a few minutes. Later ones come from the Go build
+   cache. It ends with `ok stack is up`, the admin API on
+   `http://localhost:4401` and the public API on `http://localhost:4402`.
+   When Docker, Go, curl, the engine checkout or the license is missing, it
+   stops and names what is missing. It also stops when the engine boots
+   without the license.
+
+3. Install the dependencies of every example at once:
+
+       make install
+
+4. Provision and seed every example, one at a time:
+
+       make setup
+
+   An example that fails does not stop the others. The failures are listed
+   at the end, and the target then fails.
+
+5. Run one app:
+
+       make dev-blog
+
+   The blog answers on `http://localhost:5173`. Each app has its own port,
+   and `make bench-list` prints them all.
+
+6. Serve every app at once:
+
+       make build
+       make preview
+
+   Each built app gets a port from 4700 up. `make preview-stop` stops them,
+   and `make down` stops the engine and the database.
+
+A feature the license lacks does not stop the stack. Its plugin starts without
+it, and only that example's paid routes refuse.
 
 Measuring is a choice rather than a sweep:
 
@@ -23,18 +70,8 @@ Measuring is a choice rather than a sweep:
     make bench ENGINE=blog      # the engine behind those pages
     make bench PROFILE=courses  # a full benchmark workload, seeded and driven
 
-`make up` takes a few minutes the first time because it compiles the engine and
-its 53 plugins. After that it is a cache hit.
-
-Requirements: Docker, Go 1.27, Node 26, pnpm 11 (the versions `mise.toml` pins),
-and a checkout of `lyeve-core` beside this repo (or set `LYEVE_CORE_SRC`). The
-paid examples also need a development license: set `LYEVE_LICENSE_KEY` and
-`LICENSE_PUBLIC_KEY_HEX` to a license and its public key. A feature the license
-lacks does not stop the stack: its plugin starts without it, and only that
-example's paid routes refuse.
-`make up` checks for Docker, Go and curl, for the engine checkout and for the
-license, and says which is missing. Install with pnpm only: an install through any
-other package manager stops before it writes anything.
+A profile comes from a checkout of the `benchmarks` repository beside this one,
+or from the one `LYEVE_BENCHMARKS` names.
 
 ## The examples
 
@@ -65,7 +102,7 @@ other package manager stops before it writes anything.
 | [media-library](apps/media-library/) | The media pipeline itself: uploads, folders, variants and storage keys. |
 | [analytics-dashboard](apps/analytics-dashboard/) | A console over the engine's own telemetry, each panel naming its route. |
 
-Every example shows a picture of each of its pages in its README. The
+Each example with pages shows a picture of every page in its README. The
 [gallery](docs/PREVIEWS.md) gathers them and says how they are taken and how to
 use them.
 
@@ -82,10 +119,10 @@ nothing in this repository:
 
 Its only LyEve dependencies are the product's own published packages: the SDK,
 `@lyeve-labs/client` and `@lyeve-labs/client-rest`, and in every app with pages,
-`@lyeve-labs/ui-kit`. That is deliberate: an
-example should use the packages a customer would use. The engine behavior the
-SDK does not encode lives in a small module vendored into each app under
-`src/lib/lyeve/`, built on top of the SDK rather than replacing it, so
+`@lyeve-labs/ui-kit`. That is deliberate: an example should use the packages a
+customer would use. The engine behavior the SDK does not encode lives in a small
+module vendored into each app. It sits under `src/lib/lyeve/`, or `src/lyeve/`
+in headless-node. It is built on top of the SDK rather than replacing it, so
 `client.api` and `client.admin` are ordinary SDK clients and any client-rest
 function works with them.
 
@@ -93,19 +130,19 @@ The copy under `packages/lyeve` is the one to edit. `make vendor` pushes it out
 to every app, and `make check-vendor` fails when one has drifted. That is the
 price of apps that stand alone, paid somewhere it can be checked.
 
-One thing the SDK will not do for you: its `createContent` posts to the public
-content route, and content written there is invisible to search for good. Every
-example writes through the admin route instead.
+The vendored module writes content through the admin content route. The SDK's
+own `createContent` posts to the public one.
 
 ## How every app is shaped
 
-**They are all backends-for-frontends, and they have to be.** The engine has no
-anonymous read: apart from the token endpoint and the health probes, every route
-requires authentication. A browser cannot talk to it. So the SvelteKit server
-holds the credential, and the browser only ever talks to SvelteKit.
-
-That is not a workaround. It is the deployment shape this product implies, and
-building the examples any other way would teach the wrong lesson.
+**They are all backends-for-frontends.** Every route the examples call needs a
+credential: content reads and writes, search and media. Without one, the engine
+answers its sign-in routes and health probes, and a few public routes that a
+tenant opens one item at a time. Those serve the published entries of the
+content types it marks for delivery, search over the schemas it lists as
+public, and media files it publishes. The examples use none of them. So the
+SvelteKit server holds the credential, and the browser only ever talks to
+SvelteKit.
 
     browser  ->  SvelteKit server  ->  LyEve engine
                  (holds the token)     (never public)
@@ -115,16 +152,14 @@ encodes the engine's behavior so the apps do not each rediscover it.
 
 ## Read this before writing your own
 
-[docs/VERIFIED-RECIPE.md](docs/VERIFIED-RECIPE.md) is the important document. It
-records what the engine actually does, as opposed to what its documentation
-says, including several behaviors that will silently cost you an afternoon:
+[docs/VERIFIED-RECIPE.md](docs/VERIFIED-RECIPE.md) records the engine behavior
+the examples were built around, each statement executed against a live engine.
+Two of them cost an afternoon when missed:
 
-- Content written to the public API is invisible to search, permanently and
-  without an error.
-- A relation declared `required: true` makes every insert fail.
-- `?limit=3` returns 25 rows.
-- There is no sort parameter.
-- An `<img>` pointed at the engine gets a 401.
+- An `<img>` pointed at the engine's media download gets a 401, because that
+  route needs a credential. Serve images through the app.
+- Sign-in allows five attempts per client IP address every fifteen minutes.
+  `make up` raises that limit on the local stack.
 
 [docs/APP-TEMPLATE.md](docs/APP-TEMPLATE.md) is the checklist for adding one.
 
@@ -137,12 +172,20 @@ says, including several behaviors that will silently cost you an afternoon:
     docs/           the verified recipe, the template guide and the previews
     .stack/         local engine binary, logs and license (never committed)
 
+## Contributing
+
+`main` holds releases and `dev` collects the work between them. Cut your branch
+from `dev` and open the pull request against `dev`. Both branches take merge
+commits only. `make verify` is the check a change has to pass, and it needs the
+stack from `make up`.
+
 ## Honesty
 
 Some of these examples model domains the product has no primitives for. There is
 no booking, ticketing, ordering or inventory concept in LyEve, and there is no
-payment integration: the engine verifies a provider's webhook signature and
-records what it is told, and nothing in it charges a card.
+payment integration. The subscription-gating example verifies a provider's
+webhook signature itself and records what it is told. Nothing in the engine
+charges a card.
 
 Where an example models such a domain, its README says so at the top and points
 at exactly which guarantees are the application's problem. An example that
