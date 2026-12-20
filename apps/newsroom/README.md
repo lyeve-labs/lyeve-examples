@@ -159,12 +159,14 @@ up to 500 and returns a real `total_count`. The public read route clamps to
   value and merges. With more than 200 stories at one status it would need
   paging, which it does not do.
 - **The desk pages nothing.** It asks for 500 rows and renders them.
-- **One user.** The local stack has a single account, so every assignment is
-  assigned to it. `POST /api/admin/review/assignments/{id}/reassign` exists
-  and is not wired to a control here, because there is nobody to reassign to.
-  Note that an assignee is a `sys_users` row while a byline is a
-  `news_reporters` record: the two sets are unrelated, and the plugin validates
-  neither, storing whatever uuid it is handed.
+- **One editor to assign to.** The review plugin accepts only an account of
+  the tenant as an assignee, and the first admin is a super admin, who belongs
+  to no tenant. So `pnpm run setup` creates `desk.editor@newsroom.example` with
+  the editor role and assigns the seeded review to it. The desk's start review
+  action assigns to it too, and says so when setup has not created it.
+  `POST /api/admin/review/assignments/{id}/reassign` exists and is not wired to
+  a control here. An assignee is a `sys_users` row while a byline is a
+  `news_reporters` record, and the two sets are unrelated.
 - **No image upload.** Stories carry a `cover_media_id` and the `/media/[id]`
   route serves the bytes with the server's credential, but nothing in the desk
   uploads one. Seed a media id by hand to see it render.
@@ -196,4 +198,4 @@ up to 500 and returns a real `total_count`. The public read route clamps to
 
 Nothing outside `src/lib/server/` and the `.server.ts` files touches the engine.
 The credential lives in this process, and SvelteKit refuses to bundle a
-`$lib/server` import into the browser.
+`#lib/server` import into the browser.

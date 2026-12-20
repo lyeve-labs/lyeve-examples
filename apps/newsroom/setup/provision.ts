@@ -7,6 +7,7 @@
  * created only when none of that name exists for this content type, and the
  * public-status sweep at the end is idempotent by construction.
  */
+import { randomBytes } from 'node:crypto';
 import {
 	lyeveFromEnv,
 	applySchemas,
@@ -24,6 +25,7 @@ const REVIEW_NAME = 'Newsroom review';
 
 const IN_REVIEW_SLUG = 'night-buses-return-to-the-eastern-line';
 const EMBARGOED_SLUG = 'ferry-operator-drops-the-late-crossing';
+const DESK_EDITOR = 'desk.editor@newsroom.example';
 
 interface DeskEntry {
 	id: string;
@@ -242,6 +244,32 @@ async function seedStories(c: LyeveClient): Promise<void> {
 	);
 }
 
+/**
+ * The account the seeded review is assigned to.
+ *
+ * The review plugin accepts only an account of the request's tenant as an
+ * assignee. The first admin is a super admin, who belongs to no tenant, so the
+ * setup creates an editor for the desk. Nobody signs in as it, so its password
+ * is random and never printed.
+ */
+async function ensureDeskEditor(c: LyeveClient): Promise<string> {
+	const q = new URLSearchParams({ q: DESK_EDITOR, limit: '25' });
+	const rows = await c.request<{ id: string; email: string }[]>('admin', `/api/admin/users?${q}`);
+	const found = (Array.isArray(rows) ? rows : []).find((u) => u.email === DESK_EDITOR);
+	if (found) return found.id;
+
+	const created = await c.request<{ id: string }>('admin', '/api/admin/users', {
+		method: 'POST',
+		body: JSON.stringify({
+			email: DESK_EDITOR,
+			password: `${randomBytes(24).toString('base64url')}Aa1`,
+			roles: ['editor']
+		})
+	});
+	console.log(`created ${DESK_EDITOR} to assign reviews to`);
+	return created.id;
+}
+
 async function ensureReview(c: LyeveClient): Promise<void> {
 	const story = (await listStories(c)).find((s) => s.slug === IN_REVIEW_SLUG);
 	if (!story) return;
@@ -255,14 +283,14 @@ async function ensureReview(c: LyeveClient): Promise<void> {
 	}
 
 	const definitionId = await ensureReviewDefinition(c);
-	const me = await c.request<{ id: string }>('admin', '/api/admin/auth/me');
+	const assigneeId = await ensureDeskEditor(c);
 
 	// Creating the assignment is the submission. The plugin opens it at the first
 	// stage with status pending_review and writes its own `submit` row into the
 	// stage log. There is no submit action to call.
 	const opened = await c.request<{ id: string }>('admin', '/api/admin/review/assignments', {
 		method: 'POST',
-		body: JSON.stringify({ entry_id: story.id, definition_id: definitionId, assignee_id: me.id })
+		body: JSON.stringify({ entry_id: story.id, definition_id: definitionId, assignee_id: assigneeId })
 	});
 
 	await c.request('admin', `/api/admin/review/assignments/${opened.id}/transition`, {

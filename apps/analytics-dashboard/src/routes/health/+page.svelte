@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Panel from '$lib/components/Panel.svelte';
-	import StatTile from '$lib/components/StatTile.svelte';
-	import BarChart from '$lib/components/BarChart.svelte';
-	import Meter from '$lib/components/Meter.svelte';
-	import StateMark from '$lib/components/StateMark.svelte';
-	import { compact, millis } from '$lib/charts';
+	import Panel from '#lib/components/Panel.svelte';
+	import StatTile from '#lib/components/StatTile.svelte';
+	import BarChart from '#lib/components/BarChart.svelte';
+	import Meter from '#lib/components/Meter.svelte';
+	import StateMark from '#lib/components/StateMark.svelte';
+	import { compact, millis } from '#lib/charts.ts';
 
 	let { data } = $props();
 
@@ -97,25 +97,34 @@
 	{#if data.ready}
 		<Panel
 			title="The authenticated readiness route"
-			subtitle="Included to show what it is worth"
+			subtitle="Read on this request, for your tenant"
 			provenance={data.readyProvenance}
 		>
+			{#if data.ready.status === 'degraded'}
+				<p class="mb-4 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+					You cannot create or use content types on this engine, because it has no schema engine.
+				</p>
+			{/if}
 			<div class="grid gap-4 sm:grid-cols-3">
 				<StatTile label="Status" value={data.ready.status} />
 				<StatTile label="Database" value={data.ready.db} />
-				<StatTile
-					label="Schemas"
-					value={String(data.ready.schema_count)}
-					inert
-					note="always zero here"
-				/>
+				{#if data.ready.schema_count === undefined}
+					<StatTile label="Schemas" value="Not reported" inert />
+				{:else}
+					<StatTile label="Schemas" value={String(data.ready.schema_count)} />
+				{/if}
 			</div>
 			<p class="mt-4 text-sm text-slate-600">
-				Status and database are genuine, and the schema count is not. The handler takes a schema
-				cache accessor and the admin router passes nothing for it, so the field is a literal zero
-				on an install with dozens of schemas. The overview page reads the real count from the
-				dashboard plugin. This panel exists because a zero that looks like a measurement is exactly
-				what this dashboard is about.
+				{#if data.ready.schema_count !== undefined}
+					Status, database and the schema count all come from this request. The count covers only
+					the content types your tenant can serve, so a deployment gate can wait on it.
+				{:else if data.ready.status === 'degraded'}
+					Status and database come from this request. There is no schema count, because this
+					engine has no schema engine.
+				{:else}
+					Status and database come from this request. The schema count is missing because counting
+					failed on this request, so a deployment gate should treat it as not ready.
+				{/if}
 			</p>
 		</Panel>
 	{/if}
@@ -203,7 +212,7 @@
 			<p class="mt-3 text-sm text-slate-600">
 				The endpoint slots matter once they fill. There are
 				{data.latency.tracker.max_endpoints} of them and paths are not normalized the way
-				apianalytics normalizes them, so an install serving per-id URLs exhausts the table and the
+				apianalytics normalizes them, so an engine serving per-id URLs exhausts the table and the
 				endpoint that arrives after it is not tracked at all.
 			</p>
 		</Panel>

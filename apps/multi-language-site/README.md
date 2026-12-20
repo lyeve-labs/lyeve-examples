@@ -81,6 +81,11 @@ translation for every record, derived from the entry so the two cannot drift.
 One page, `our-history`, is deliberately left with no translation at all, so the
 empty answer and the app's fallback are both visible in the running site.
 
+**Resolve serves only what a visitor may read.** It answers 404 for an entry
+that is not published, and for a type the reserved role `@anonymous` has no
+read rule on. `setup/provision.ts` creates every entry published and writes
+that rule on both content types.
+
 **Resolve is the wrong tool for a list.** It answers for one entry, so a
 localized index of six pages under three section headings would be nine calls.
 `POST /api/admin/translations/bulk-export` returns every translation for up to
@@ -95,23 +100,21 @@ retries the other verb if another editor got there first. The seed script uses
 bulk-import instead, keyed on tenant, entry and locale, which is what makes
 `pnpm run setup` safe to run twice.
 
-**A public route that still needs a credential.** The resolve route is declared
-`GroupPublic` and really is mounted without `requireAuth`, so it answers without
-a token. It answers 404. The tenant a request acts in is read from the token,
-and with no tenant the entry lookup matches nothing:
+**A public route.** The resolve route is declared `GroupPublic` and mounted
+without `requireAuth`, so it answers a visitor with no token once the rule above
+is written:
 
     curl 'localhost:4402/api/v1/localization/resolve?entry_id=<uuid>&locale=de'
-    404 {"code":"not_found","error":"content not found"}
 
-The credential is not optional, only the middleware is.
-
-**Status is a label, not a workflow.** `draft`, `translated` and `outdated` are
-three strings the engine stores and never acts on. Nothing marks a translation
-outdated when the source changes, nothing stops a draft from being served, and
-the seed data leans on that: the French version of `getting-here` is a draft two
-paragraphs short of the source, and the German `printing-workshops` is marked
-outdated. The site decides what those mean when it renders, and offers the
-transitions on `/translations`.
+**Status is a label, with one exception.** The resolve route skips a `draft`
+translation and walks on down the chain. The French version of `getting-here`
+is a draft two paragraphs short of the source, so resolve answers with the
+English page for it. `translated` and `outdated` are strings the engine stores
+and never acts on, and nothing marks a translation outdated when the source
+changes: the German `printing-workshops` is marked outdated and still resolves.
+This site resolves over the rows bulk-export returns, so it shows the French
+draft and says so, beside what the engine chose. It offers the transitions on
+`/translations`.
 
 ## Layout
 
@@ -120,7 +123,7 @@ transitions on `/translations`.
     src/lib/server/translations.ts      the plugin's routes, typed
     src/lib/server/localize.ts          the fallback decision and its source-record step
     src/lib/server/pages.ts             the untranslated half: slugs, order, sections
-    src/params/locale.ts                keeps /[locale] from swallowing /translations
+    src/params.ts                       keeps /[locale] from swallowing /translations
     src/routes/[locale]/                the localized index and one page
     src/routes/translations/            the status matrix and the per-record editor
     setup/provision.ts                  content types, source records, translations

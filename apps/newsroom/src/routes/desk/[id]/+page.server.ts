@@ -1,12 +1,12 @@
 import { error, fail } from '@sveltejs/kit';
-import { LyeveError, listContent } from '$lib/lyeve';
-import { lyeve, DESKS, REPORTERS } from '$lib/server/lyeve';
+import { LyeveError, listContent } from '#lib/lyeve/index.ts';
+import { lyeve, DESKS, REPORTERS } from '#lib/server/lyeve.ts';
 import {
 	bodyField,
 	expectedPublicStatus,
 	getDeskStory,
 	getStoryForPreview
-} from '$lib/server/stories';
+} from '#lib/server/stories.ts';
 import {
 	archiveStory,
 	clearEmbargo,
@@ -16,13 +16,13 @@ import {
 	setEmbargo,
 	unpublishStory,
 	type StoryDraft
-} from '$lib/server/lifecycle';
+} from '#lib/server/lifecycle.ts';
 import {
 	countEngineRevisions,
 	diffRevisions,
 	listAudit,
 	listRevisions
-} from '$lib/server/revisions';
+} from '#lib/server/revisions.ts';
 import {
 	addComment,
 	getAssignment,
@@ -37,8 +37,8 @@ import {
 	type SlaStatus,
 	type StageAction,
 	type StageLog
-} from '$lib/server/review';
-import { currentUser, listUsers, userLabel } from '$lib/server/users';
+} from '#lib/server/review.ts';
+import { DESK_EDITOR, deskEditor, listUsers, userLabel } from '#lib/server/users.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const TRANSITIONS: StageAction[] = ['approve', 'reject', 'request_changes'];
@@ -288,7 +288,12 @@ export const actions: Actions = {
 			return rejected(409, { error: 'No review is defined. Run `pnpm run setup`.' });
 		}
 
-		const assignee = String(form.get('assignee_id') ?? '') || (await currentUser()).id;
+		const assignee = String(form.get('assignee_id') ?? '') || (await deskEditor())?.id;
+		if (!assignee) {
+			return rejected(409, {
+				error: `No account of this tenant to assign the review to. Run \`pnpm run setup\` to create ${DESK_EDITOR}.`
+			});
+		}
 		try {
 			await startReview(params.id, review.definition.id, assignee);
 		} catch (err) {

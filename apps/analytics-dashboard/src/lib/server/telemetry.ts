@@ -10,9 +10,9 @@
  * /api/v1/analytics, /api/v1/quotas/status, /api/v1/health and /api/v1/ready,
  * plus the unauthenticated probes.
  */
-import { LyeveError } from '$lib/lyeve';
+import { LyeveError } from '#lib/lyeve/index.ts';
 import { lyeve, PUBLIC_PROBE_BASE } from './lyeve';
-import type { Provenance, SourceState } from '$lib/provenance';
+import type { Provenance, SourceState } from '#lib/provenance.ts';
 
 /** A panel's figures plus the reason they read the way they do. */
 export interface Sourced<T> {
@@ -251,7 +251,11 @@ export async function probe(name: 'healthz' | 'readyz' | 'startup'): Promise<Sou
 export interface ReadyReport {
 	status: string;
 	db: string;
-	schema_count: number;
+	/** Absent when the count fails, so a missing figure is never drawn as zero. */
+	schema_count?: number;
+	/** Present only with status "degraded", on an install with no schema engine. */
+	schema_engine?: string;
+	limitations?: string[];
 }
 
 export async function tokenedReady(): Promise<Sourced<ReadyReport | null>> {
@@ -261,13 +265,12 @@ export async function tokenedReady(): Promise<Sourced<ReadyReport | null>> {
 		return {
 			value: body,
 			provenance: {
-				state: 'never',
+				state: 'collecting',
 				route,
-				// The admin router mounts this handler as readyHandlerFn(pool, nil).
-				// The nil is the schema cache accessor, so the count is a literal
-				// zero on an install with dozens of schemas.
 				detail:
-					'status and db are live, but schema_count is hard zero: the handler is mounted with no schema cache to count'
+					body.schema_count === undefined
+						? 'status and db are live, and schema_count is absent because the count did not complete'
+						: "status, db and schema_count are live, and the count covers only the calling tenant's schemas"
 			}
 		};
 	} catch {
@@ -593,7 +596,8 @@ export async function quotaRequestCount(): Promise<Sourced<number>> {
 export interface DailyRollup {
 	days: number;
 	total_dau: number;
-	total_api_calls: number;
+	/** Null, because the plugin counts no API calls and stores none for any day. */
+	total_api_calls: number | null;
 	total_storage: number;
 	total_new_users: number;
 }
@@ -605,13 +609,10 @@ export async function dailyRollup(): Promise<Sourced<DailyRollup | null>> {
 	return {
 		value: body,
 		provenance: {
-			state: (body?.days ?? 0) > 0 ? 'collecting' : 'needs-trigger',
+			state: (body?.days ?? 0) > 0 ? 'collecting' : 'idle',
 			route,
-			// sys_tenant_analytics_daily is only written by the aggregation
-			// endpoints or by the cron plugin calling AggregateAllTenants. The
-			// analytics plugin schedules nothing itself.
 			detail:
-				'sums sys_tenant_analytics_daily, which is only written by POST /api/admin/analytics/aggregate or a cron job calling it; the plugin schedules no aggregation of its own'
+				'sums sys_tenant_analytics_daily, which the plugin fills on its own: every 15 minutes it rolls up the previous UTC day for any tenant still missing that row, and POST /api/admin/analytics/aggregate runs a day by hand'
 		}
 	};
 }

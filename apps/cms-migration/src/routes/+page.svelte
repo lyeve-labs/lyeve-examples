@@ -14,8 +14,10 @@
 			Run <code class="rounded bg-white px-1.5 py-0.5">pnpm run setup</code> from this directory, with
 			the engine up and the repository's <code class="rounded bg-white px-1.5 py-0.5">.env</code>
 			sourced. It applies the three target content types and then runs
-			<code class="rounded bg-white px-1.5 py-0.5">migration/run.sh</code>, which needs a Go
-			toolchain and a checkout of the CLI beside this repository.
+			<code class="rounded bg-white px-1.5 py-0.5">migration/run.sh</code>, which needs the
+			<code class="rounded bg-white px-1.5 py-0.5">lyevectl</code> binary on your
+			<code class="rounded bg-white px-1.5 py-0.5">PATH</code> or named by
+			<code class="rounded bg-white px-1.5 py-0.5">LYEVECTL</code>.
 		</p>
 	</div>
 {:else if !ran}
