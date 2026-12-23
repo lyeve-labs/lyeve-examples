@@ -535,9 +535,9 @@ export async function quotas(): Promise<Sourced<Quota[]>> {
 		provenance: {
 			state: 'collecting',
 			route,
-			// A zero limit is the plugin's unlimited, seeded by EnsureDefault at
-			// boot. Read as a number it looks like a tenant with no allowance
-			// left, which is the opposite of what it means.
+			// A zero limit is the plugin's unlimited. Read as a number it looks
+			// like a tenant with no allowance left, which is the opposite of what
+			// it means.
 			detail: 'quota rows are administrative, not measured; a limit of 0 is this plugin spelling unlimited, not exhausted'
 		}
 	};
@@ -559,7 +559,19 @@ export interface QuotaStatus {
 export async function quotaStatus(): Promise<Sourced<QuotaStatus | null>> {
 	const route = '/api/v1/quotas/status';
 	try {
-		const body = await lyeve.request<QuotaStatus>('api', route);
+		const body = await lyeve.request<QuotaStatus | { message: string }>('api', route);
+		// A tenant with no quota row is answered with a message rather than a
+		// status, because the plugin no longer seeds one at boot.
+		if (!('requests_limit' in body)) {
+			return {
+				value: null,
+				provenance: {
+					state: 'needs-trigger',
+					route,
+					detail: 'this tenant has no quota row, so the plugin answers that it is unlimited and counts nothing against it'
+				}
+			};
+		}
 		return {
 			value: body,
 			provenance: {
@@ -568,7 +580,7 @@ export async function quotaStatus(): Promise<Sourced<QuotaStatus | null>> {
 				detail:
 					body.requests_limit > 0
 						? 'counted by the quota middleware against the tenant quota row'
-						: 'the seeded quota has a limit of 0, which the plugin treats as unlimited, so requests_used is never compared to anything and requests_pct stays 0'
+						: 'the quota has a limit of 0, which the plugin treats as unlimited, so requests_used is never compared to anything and requests_pct stays 0'
 			}
 		};
 	} catch {

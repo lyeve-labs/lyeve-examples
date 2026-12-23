@@ -159,6 +159,17 @@ export class LyeveClient {
 		const root = base === 'api' ? this.config.apiUrl : this.config.adminUrl;
 		return this.authedFetch(root)(path);
 	}
+
+	/**
+	 * The confirmation a guarded admin change carries in its body. Creating an
+	 * API key asks the signed-in account for its password again, because the key
+	 * outlives the session that made it. An account with an authenticator app
+	 * confirms with a current code instead, which a server cannot hold, so these
+	 * examples sign in as an account without one.
+	 */
+	stepUp(): { current_password: string } {
+		return { current_password: this.config.password };
+	}
 }
 
 async function readBody(res: Response): Promise<unknown> {

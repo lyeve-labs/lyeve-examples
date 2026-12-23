@@ -263,7 +263,8 @@ async function ensureKeys(): Promise<void> {
 					// authenticates and is refused everywhere that checks them.
 					scopes: spec.scopes,
 					monthly_limit: spec.monthlyLimit,
-					expires_at: null
+					expires_at: null,
+					...client.stepUp()
 				})
 			}
 		);

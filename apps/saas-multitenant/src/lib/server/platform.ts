@@ -171,7 +171,8 @@ export async function mintApiKey(
 			scopes: input.scopes,
 			roles: input.roles ?? [],
 			schemas: [],
-			monthly_limit: input.monthly_limit ?? 0
+			monthly_limit: input.monthly_limit ?? 0,
+			...client.stepUp()
 		}),
 		...asTenant(tenantSlug)
 	});

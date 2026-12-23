@@ -96,7 +96,8 @@ export async function mintKey(client: LyeveClient, input: MintInput): Promise<Mi
 			schemas: [],
 			scopes: input.scopes,
 			monthly_limit: input.monthlyLimit ?? 0,
-			expires_at: input.expiresAt ?? null
+			expires_at: input.expiresAt ?? null,
+			...client.stepUp()
 		})
 	});
 }

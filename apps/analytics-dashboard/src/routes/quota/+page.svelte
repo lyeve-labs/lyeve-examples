@@ -179,8 +179,7 @@
 
 			{#if data.status.requests_limit === 0}
 				<p class="mt-4 text-sm leading-relaxed text-slate-600">
-					A limit of zero is this plugin spelling unlimited, and it is the seeded default the
-					plugin writes at boot for the default tenant. Read as a number it says the opposite of
+					A limit of zero is this plugin spelling unlimited. Read as a number it says the opposite of
 					what it means, and every flag beside it is false because there is nothing to compare
 					against, not because the tenant is comfortably within its allowance. Setting a real
 					limit through
@@ -189,6 +188,19 @@
 					> is what turns this panel into a measurement.
 				</p>
 			{/if}
+		</Panel>
+	{:else if data.statusProvenance.state === 'needs-trigger'}
+		<Panel
+			title="This tenant's quota status"
+			subtitle="The tenant-facing view, on the public router"
+			provenance={data.statusProvenance}
+		>
+			<p class="text-sm leading-relaxed text-slate-600">
+				This tenant has no quota, so there is no allowance to draw. Setting one through
+				<code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs"
+					>PUT /api/admin/quotas/{'{tenant}'}</code
+				> is what turns this panel into a measurement.
+			</p>
 		</Panel>
 	{/if}
 
