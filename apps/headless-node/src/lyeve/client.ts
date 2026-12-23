@@ -165,10 +165,11 @@ export class LyeveClient {
 	 * API key asks the signed-in account for its password again, because the key
 	 * outlives the session that made it. An account with an authenticator app
 	 * confirms with a current code instead, which a server cannot hold, so these
-	 * examples sign in as an account without one.
+	 * examples sign in as an account without one. The field is `password`, which
+	 * every release that asks reads, where `current_password` came later.
 	 */
-	stepUp(): { current_password: string } {
-		return { current_password: this.config.password };
+	stepUp(): { password: string } {
+		return { password: this.config.password };
 	}
 }
 
