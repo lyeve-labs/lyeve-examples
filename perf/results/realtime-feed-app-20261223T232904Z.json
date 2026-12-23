@@ -1,0 +1,39 @@
+{
+  "name": "realtime-feed",
+  "layer": "app",
+  "at": "20261223T232904Z",
+  "provenance": "measured",
+  "host": {
+    "cores": 16,
+    "memory_gb": 61,
+    "kernel": "7.0.0-48-generic",
+    "docker": "Docker version 29.10.2",
+    "k6_image": "grafana/k6:latest",
+    "engine_binary": "lyeve",
+    "engine_binary_sha256": "2f53dff395a0",
+    "engine_binary_built": "2026-12-23T23:09:57Z",
+    "source_checkout_commit": "unknown",
+    "note": "a development machine, not a dedicated reference host; comparable only with other runs recorded here. source_checkout_commit is a hint; engine_binary_sha256 identifies what ran."
+  },
+  "requests": 601,
+  "rate_achieved": 20.02796081882411,
+  "p50_ms": 2.679628,
+  "p95_ms": 3.822666949999998,
+  "p99_ms": 4.450181999999998,
+  "max_ms": 8.504038,
+  "ok_rate": 1,
+  "checks_passed": 600,
+  "checks_failed": 0,
+  "http_req_failed": 0,
+  "thresholds_breached": [],
+  "per_series": {
+    "page_ops": {
+      "p95_ms": 3.6056829999999986,
+      "med_ms": 2.542229
+    },
+    "page_root": {
+      "p95_ms": 4.005859449999999,
+      "med_ms": 3.0549020000000002
+    }
+  }
+}

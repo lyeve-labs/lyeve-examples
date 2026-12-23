@@ -1,0 +1,43 @@
+{
+  "name": "subscription-gating",
+  "layer": "app",
+  "at": "20261223T233209Z",
+  "provenance": "measured",
+  "host": {
+    "cores": 16,
+    "memory_gb": 61,
+    "kernel": "7.0.0-48-generic",
+    "docker": "Docker version 29.10.2",
+    "k6_image": "grafana/k6:latest",
+    "engine_binary": "lyeve",
+    "engine_binary_sha256": "2f53dff395a0",
+    "engine_binary_built": "2026-12-23T23:09:57Z",
+    "source_checkout_commit": "unknown",
+    "note": "a development machine, not a dedicated reference host; comparable only with other runs recorded here. source_checkout_commit is a hint; engine_binary_sha256 identifies what ran."
+  },
+  "requests": 602,
+  "rate_achieved": 20.06005713928868,
+  "p50_ms": 2.483252,
+  "p95_ms": 3.45989,
+  "p99_ms": 3.920998,
+  "max_ms": 6.057551,
+  "ok_rate": 1,
+  "checks_passed": 601,
+  "checks_failed": 0,
+  "http_req_failed": 0,
+  "thresholds_breached": [],
+  "per_series": {
+    "page_root": {
+      "p95_ms": 3.5975865000000002,
+      "med_ms": 2.8230959999999996
+    },
+    "page_link": {
+      "p95_ms": 2.9212309999999997,
+      "med_ms": 2.117933
+    },
+    "page_account": {
+      "p95_ms": 3.509300549999998,
+      "med_ms": 2.5077575000000003
+    }
+  }
+}

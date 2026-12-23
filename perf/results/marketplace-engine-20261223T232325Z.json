@@ -1,0 +1,51 @@
+{
+  "name": "marketplace",
+  "layer": "engine",
+  "at": "20261223T232325Z",
+  "provenance": "measured",
+  "host": {
+    "cores": 16,
+    "memory_gb": 61,
+    "kernel": "7.0.0-48-generic",
+    "docker": "Docker version 29.10.2",
+    "k6_image": "grafana/k6:latest",
+    "engine_binary": "lyeve",
+    "engine_binary_sha256": "2f53dff395a0",
+    "engine_binary_built": "2026-12-23T23:09:57Z",
+    "source_checkout_commit": "unknown",
+    "note": "a development machine, not a dedicated reference host; comparable only with other runs recorded here. source_checkout_commit is a hint; engine_binary_sha256 identifies what ran."
+  },
+  "requests": 1502,
+  "rate_achieved": 49.97391578859264,
+  "p50_ms": 1.0614895,
+  "p95_ms": 4.1007228499999995,
+  "p99_ms": 4.67334081,
+  "max_ms": 7.348517,
+  "ok_rate": 1,
+  "checks_passed": 1500,
+  "checks_failed": 0,
+  "http_req_failed": 0,
+  "thresholds_breached": [],
+  "per_series": {
+    "engine_read_by_id": {
+      "p95_ms": 1.2337669999999998,
+      "med_ms": 1.023645
+    },
+    "engine_list_25": {
+      "p95_ms": 1.305294,
+      "med_ms": 1.085023
+    },
+    "engine_filter_slug": {
+      "p95_ms": 1.2778831,
+      "med_ms": 1.083964
+    },
+    "engine_populate_all": {
+      "p95_ms": 1.27716305,
+      "med_ms": 1.041064
+    },
+    "engine_search": {
+      "p95_ms": 4.954255,
+      "med_ms": 4.191715
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "subscription-gating",
+  "layer": "engine",
+  "at": "20261223T233240Z",
+  "provenance": "measured",
+  "host": {
+    "cores": 16,
+    "memory_gb": 61,
+    "kernel": "7.0.0-48-generic",
+    "docker": "Docker version 29.10.2",
+    "k6_image": "grafana/k6:latest",
+    "engine_binary": "lyeve",
+    "engine_binary_sha256": "2f53dff395a0",
+    "engine_binary_built": "2026-12-23T23:09:57Z",
+    "source_checkout_commit": "unknown",
+    "note": "a development machine, not a dedicated reference host; comparable only with other runs recorded here. source_checkout_commit is a hint; engine_binary_sha256 identifies what ran."
+  },
+  "requests": 1502,
+  "rate_achieved": 49.97856176580737,
+  "p50_ms": 0.836272,
+  "p95_ms": 3.46859645,
+  "p99_ms": 3.7958558,
+  "max_ms": 5.581023,
+  "ok_rate": 1,
+  "checks_passed": 1500,
+  "checks_failed": 0,
+  "http_req_failed": 0,
+  "thresholds_breached": [],
+  "per_series": {
+    "engine_search": {
+      "p95_ms": 4.03801275,
+      "med_ms": 3.537794
+    },
+    "engine_read_by_id": {
+      "p95_ms": 1.070747,
+      "med_ms": 0.795708
+    },
+    "engine_filter_slug": {
+      "p95_ms": 1.1276328,
+      "med_ms": 0.850987
+    },
+    "engine_populate_all": {
+      "p95_ms": 1.0729227999999997,
+      "med_ms": 0.807437
+    },
+    "engine_list_25": {
+      "p95_ms": 1.122496,
+      "med_ms": 0.850867
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "blog",
+  "layer": "app",
+  "at": "20261223T231204Z",
+  "provenance": "measured",
+  "host": {
+    "cores": 16,
+    "memory_gb": 61,
+    "kernel": "7.0.0-48-generic",
+    "docker": "Docker version 29.10.2",
+    "k6_image": "grafana/k6:latest",
+    "engine_binary": "lyeve",
+    "engine_binary_sha256": "2f53dff395a0",
+    "engine_binary_built": "2026-12-23T23:09:57Z",
+    "source_checkout_commit": "unknown",
+    "note": "a development machine, not a dedicated reference host; comparable only with other runs recorded here. source_checkout_commit is a hint; engine_binary_sha256 identifies what ran."
+  },
+  "requests": 602,
+  "rate_achieved": 20.061752432074968,
+  "p50_ms": 1.989691,
+  "p95_ms": 4.581309,
+  "p99_ms": 5.207577,
+  "max_ms": 6.967919,
+  "ok_rate": 1,
+  "checks_passed": 601,
+  "checks_failed": 0,
+  "http_req_failed": 0,
+  "thresholds_breached": [],
+  "per_series": {
+    "page_root": {
+      "p95_ms": 2.9452241999999984,
+      "med_ms": 2.090261
+    },
+    "page_search": {
+      "p95_ms": 0.8299201999999999,
+      "med_ms": 0.561787
+    },
+    "page_search_q_engine": {
+      "p95_ms": 5.7514994999999995,
+      "med_ms": 4.594139
+    },
+    "page_link": {
+      "p95_ms": 2.6917218499999995,
+      "med_ms": 1.9570560000000001
+    }
+  }
+}
