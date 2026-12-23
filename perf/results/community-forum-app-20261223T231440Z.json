@@ -1,0 +1,47 @@
+{
+  "name": "community-forum",
+  "layer": "app",
+  "at": "20261223T231440Z",
+  "provenance": "measured",
+  "host": {
+    "cores": 16,
+    "memory_gb": 61,
+    "kernel": "7.0.0-48-generic",
+    "docker": "Docker version 29.10.2",
+    "k6_image": "grafana/k6:latest",
+    "engine_binary": "lyeve",
+    "engine_binary_sha256": "2f53dff395a0",
+    "engine_binary_built": "2026-12-23T23:09:57Z",
+    "source_checkout_commit": "unknown",
+    "note": "a development machine, not a dedicated reference host; comparable only with other runs recorded here. source_checkout_commit is a hint; engine_binary_sha256 identifies what ran."
+  },
+  "requests": 602,
+  "rate_achieved": 20.05929139879648,
+  "p50_ms": 3.263122,
+  "p95_ms": 4.648243,
+  "p99_ms": 6.444782,
+  "max_ms": 16.749732,
+  "ok_rate": 1,
+  "checks_passed": 601,
+  "checks_failed": 0,
+  "http_req_failed": 0,
+  "thresholds_breached": [],
+  "per_series": {
+    "page_root": {
+      "p95_ms": 3.660748,
+      "med_ms": 2.791494
+    },
+    "page_link": {
+      "p95_ms": 5.2703685,
+      "med_ms": 3.582074
+    },
+    "page_moderation": {
+      "p95_ms": 3.319839899999999,
+      "med_ms": 2.359427
+    },
+    "page_new": {
+      "p95_ms": 0.9512219,
+      "med_ms": 0.573707
+    }
+  }
+}

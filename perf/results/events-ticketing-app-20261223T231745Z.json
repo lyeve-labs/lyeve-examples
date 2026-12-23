@@ -1,0 +1,43 @@
+{
+  "name": "events-ticketing",
+  "layer": "app",
+  "at": "20261223T231745Z",
+  "provenance": "measured",
+  "host": {
+    "cores": 16,
+    "memory_gb": 61,
+    "kernel": "7.0.0-48-generic",
+    "docker": "Docker version 29.10.2",
+    "k6_image": "grafana/k6:latest",
+    "engine_binary": "lyeve",
+    "engine_binary_sha256": "2f53dff395a0",
+    "engine_binary_built": "2026-12-23T23:09:57Z",
+    "source_checkout_commit": "unknown",
+    "note": "a development machine, not a dedicated reference host; comparable only with other runs recorded here. source_checkout_commit is a hint; engine_binary_sha256 identifies what ran."
+  },
+  "requests": 603,
+  "rate_achieved": 20.089259701184144,
+  "p50_ms": 2.737782,
+  "p95_ms": 3.552336,
+  "p99_ms": 4.33043,
+  "max_ms": 6.906093,
+  "ok_rate": 1,
+  "checks_passed": 601,
+  "checks_failed": 0,
+  "http_req_failed": 0,
+  "thresholds_breached": [],
+  "per_series": {
+    "page_root": {
+      "p95_ms": 2.9711438999999995,
+      "med_ms": 2.173675
+    },
+    "page_link": {
+      "p95_ms": 3.8909294999999995,
+      "med_ms": 3.021364
+    },
+    "page_registrations": {
+      "p95_ms": 3.0604554999999998,
+      "med_ms": 2.3731335
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "mobile-api-backend",
+  "layer": "engine",
+  "at": "20261223T232528Z",
+  "provenance": "measured",
+  "host": {
+    "cores": 16,
+    "memory_gb": 61,
+    "kernel": "7.0.0-48-generic",
+    "docker": "Docker version 29.10.2",
+    "k6_image": "grafana/k6:latest",
+    "engine_binary": "lyeve",
+    "engine_binary_sha256": "2f53dff395a0",
+    "engine_binary_built": "2026-12-23T23:09:57Z",
+    "source_checkout_commit": "unknown",
+    "note": "a development machine, not a dedicated reference host; comparable only with other runs recorded here. source_checkout_commit is a hint; engine_binary_sha256 identifies what ran."
+  },
+  "requests": 1503,
+  "rate_achieved": 50.005071116401346,
+  "p50_ms": 1.091815,
+  "p95_ms": 4.120279,
+  "p99_ms": 4.616837,
+  "max_ms": 8.664796,
+  "ok_rate": 1,
+  "checks_passed": 1501,
+  "checks_failed": 0,
+  "http_req_failed": 0,
+  "thresholds_breached": [],
+  "per_series": {
+    "engine_filter_slug": {
+      "p95_ms": 1.336639,
+      "med_ms": 1.103588
+    },
+    "engine_search": {
+      "p95_ms": 5.2507239,
+      "med_ms": 4.167944
+    },
+    "engine_list_25": {
+      "p95_ms": 1.3563349999999998,
+      "med_ms": 1.121492
+    },
+    "engine_populate_all": {
+      "p95_ms": 1.280676,
+      "med_ms": 1.083495
+    },
+    "engine_read_by_id": {
+      "p95_ms": 1.255383,
+      "med_ms": 1.041182
+    }
+  }
+}

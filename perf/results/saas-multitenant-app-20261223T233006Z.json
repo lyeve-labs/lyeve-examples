@@ -1,0 +1,43 @@
+{
+  "name": "saas-multitenant",
+  "layer": "app",
+  "at": "20261223T233006Z",
+  "provenance": "measured",
+  "host": {
+    "cores": 16,
+    "memory_gb": 61,
+    "kernel": "7.0.0-48-generic",
+    "docker": "Docker version 29.10.2",
+    "k6_image": "grafana/k6:latest",
+    "engine_binary": "lyeve",
+    "engine_binary_sha256": "2f53dff395a0",
+    "engine_binary_built": "2026-12-23T23:09:57Z",
+    "source_checkout_commit": "unknown",
+    "note": "a development machine, not a dedicated reference host; comparable only with other runs recorded here. source_checkout_commit is a hint; engine_binary_sha256 identifies what ran."
+  },
+  "requests": 601,
+  "rate_achieved": 20.02809764345845,
+  "p50_ms": 4.4874220000000005,
+  "p95_ms": 6.41598455,
+  "p99_ms": 8.768852969999992,
+  "max_ms": 18.875151,
+  "ok_rate": 1,
+  "checks_passed": 600,
+  "checks_failed": 0,
+  "http_req_failed": 0,
+  "thresholds_breached": [],
+  "per_series": {
+    "page_root": {
+      "p95_ms": 4.2405731,
+      "med_ms": 2.9854060000000002
+    },
+    "page_usage": {
+      "p95_ms": 4.842033549999999,
+      "med_ms": 3.2433199999999998
+    },
+    "page_link": {
+      "p95_ms": 6.7942129499999995,
+      "med_ms": 4.949745
+    }
+  }
+}

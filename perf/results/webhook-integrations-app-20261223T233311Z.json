@@ -1,0 +1,51 @@
+{
+  "name": "webhook-integrations",
+  "layer": "app",
+  "at": "20261223T233311Z",
+  "provenance": "measured",
+  "host": {
+    "cores": 16,
+    "memory_gb": 61,
+    "kernel": "7.0.0-48-generic",
+    "docker": "Docker version 29.10.2",
+    "k6_image": "grafana/k6:latest",
+    "engine_binary": "lyeve",
+    "engine_binary_sha256": "2f53dff395a0",
+    "engine_binary_built": "2026-12-23T23:09:57Z",
+    "source_checkout_commit": "unknown",
+    "note": "a development machine, not a dedicated reference host; comparable only with other runs recorded here. source_checkout_commit is a hint; engine_binary_sha256 identifies what ran."
+  },
+  "requests": 601,
+  "rate_achieved": 20.02664379412105,
+  "p50_ms": 3.380035,
+  "p95_ms": 4.7112134999999995,
+  "p99_ms": 6.862126399999997,
+  "max_ms": 9.358621,
+  "ok_rate": 1,
+  "checks_passed": 600,
+  "checks_failed": 0,
+  "http_req_failed": 0,
+  "thresholds_breached": [],
+  "per_series": {
+    "page_inbound": {
+      "p95_ms": 4.98982,
+      "med_ms": 4.1087025
+    },
+    "page_orders": {
+      "p95_ms": 3.20970915,
+      "med_ms": 2.5770720000000003
+    },
+    "page_deliveries": {
+      "p95_ms": 4.8795425,
+      "med_ms": 3.835728
+    },
+    "page_receipts": {
+      "p95_ms": 3.4239899999999994,
+      "med_ms": 2.628397
+    },
+    "page_root": {
+      "p95_ms": 4.533929,
+      "med_ms": 3.4189844999999996
+    }
+  }
+}
