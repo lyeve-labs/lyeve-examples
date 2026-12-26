@@ -42,7 +42,7 @@ await run(async () => {
 	const small = await listContent(ARTICLES, client, 3, 0);
 	row('asked for', 3);
 	row('got back', small.length);
-	note('The offset route clamps limit into 25..200. Ask for 3 and you are served 25, with no warning.');
+	note('The offset route clamps limit into 1..200. Ask for 3 and you are served 3.');
 	note('So a page of 3 is a slice in your own code, not a smaller request.');
 	row('sliced to 3', titlesOf(small.slice(0, 3)));
 

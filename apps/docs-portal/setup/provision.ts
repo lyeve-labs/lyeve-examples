@@ -202,7 +202,7 @@ const pages: SeedPage[] = [
 		parent: 'content-api',
 		body: [
 			'    GET /api/v1/content/docs_pages?limit=200&filters[space_id]=<uuid>',
-			'The limit is clamped to the range 25 to 200. A request for three rows returns twenty five, so a short list is a slice in the caller rather than a smaller request.',
+			'The limit is clamped to the range 1 to 200, so a request for three rows returns three.',
 			'A filter written filters[col]=value is equality. Written filters[col][op]=value it takes ne, gt, gte, lt, lte, contains, ncontains, in, nin and empty, as the field\'s type allows. Every filter is ANDed with the others, and a filter naming a column the type does not have is rejected.',
 			'Rows come back newest first, ordered by the time they were created. The sort parameter orders by created_at, updated_at or a number or date field, written sort=field or sort=-field, and a text field is a 400. The fields parameter narrows each row to the fields it names.'
 		].join('\n\n')
