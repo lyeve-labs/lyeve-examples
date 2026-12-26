@@ -318,5 +318,7 @@ desk.
   in the log and the captures, but not in error tracking.
 
 The same limits of the engine's queries as in the helpdesk example hold here:
-no count route, so every inbox number is a full read, and a `PUT` replaces the
-body, so a status change sends every field back.
+no count route, so every inbox number is a full read. Sending a draft rewrites
+the reply through the admin route, which replaces the body. A status move goes
+through the content API, which writes only the status, so it keeps what the
+triage flow wrote.

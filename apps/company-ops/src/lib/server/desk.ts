@@ -247,25 +247,14 @@ export async function sendDraft(
 /**
  * Moves a ticket to another status. The caller checks the move first.
  *
- * The whole field set goes back on every edit, because the body is replaced
- * rather than merged, and that includes what the triage flow wrote.
+ * The content API's update writes only the fields it is sent, so the
+ * category and priority the triage flow may be writing at the same moment
+ * stay as the flow left them.
  */
 export async function setTicketStatus(ticket: Ticket, status: TicketStatus): Promise<void> {
-	const body: Record<string, unknown> = {
-		title: ticket.subject,
-		slug: ticket.slug,
-		body: ticket.body,
-		status,
-		requester_name: ticket.requesterName,
-		requester_email: ticket.requesterEmail
-	};
-	if (ticket.category) body.category = ticket.category;
-	if (ticket.priority) body.priority = ticket.priority;
-	if (ticket.triagedAt) body.triaged_at = ticket.triagedAt;
-
-	await lyeve.request('admin', `/api/admin/content/${ticket.id}`, {
+	await lyeve.request('api', `/api/v1/content/${TICKETS}/${ticket.id}`, {
 		method: 'PUT',
-		body: JSON.stringify({ title: ticket.subject, slug: ticket.slug, body })
+		body: JSON.stringify({ data: { status } })
 	});
 }
 
