@@ -1,0 +1,61 @@
+{
+  "app": "company-ops",
+  "captured": "2026-12-26",
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "scale": 2
+    },
+    "phone": {
+      "width": 390,
+      "height": 844,
+      "scale": 3
+    }
+  },
+  "shots": [
+    {
+      "file": "home.webp",
+      "route": "/",
+      "url": "/",
+      "title": "Inbox",
+      "viewport": "desktop"
+    },
+    {
+      "file": "kb.webp",
+      "route": "/kb",
+      "url": "/kb",
+      "title": "Knowledge base",
+      "viewport": "desktop"
+    },
+    {
+      "file": "new.webp",
+      "route": "/new",
+      "url": "/new",
+      "title": "Open a ticket",
+      "viewport": "desktop"
+    },
+    {
+      "file": "new-sent.webp",
+      "route": "/new/sent",
+      "url": "/new/sent",
+      "title": "Ticket received",
+      "viewport": "desktop"
+    },
+    {
+      "file": "tickets-slug.webp",
+      "route": "/tickets/[slug]",
+      "url": "/tickets/ops-charged-for-removed-staff",
+      "title": "Charged for staff who left in March",
+      "viewport": "desktop"
+    },
+    {
+      "file": "home-phone.webp",
+      "route": "/",
+      "url": "/",
+      "title": "Inbox",
+      "viewport": "phone"
+    }
+  ],
+  "skipped": []
+}

@@ -352,7 +352,7 @@ function writeSection(file, heading, body, { atEnd = false } = {}) {
 function summaries() {
   const out = {};
   const readme = readFileSync(join(REPO, 'README.md'), 'utf8');
-  for (const m of readme.matchAll(/^\| \[([a-z0-9-]+)\]\(apps\/[a-z0-9-]+\/\) \| (.+) \|$/gm)) out[m[1]] = m[2];
+  for (const m of readme.matchAll(/^\| \[([a-z0-9-]+)\]\(apps\/[a-z0-9-]+\/\) \| ([^|]+?) \|/gm)) out[m[1]] = m[2];
   return out;
 }
 
