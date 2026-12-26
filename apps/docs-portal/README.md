@@ -92,8 +92,8 @@ example.
    advantage and builds the navigation and the article from a single read. A
    space with a thousand long pages would want the opposite, and would narrow
    the navigation read with `fields=`.
-5. **Limit is clamped to 25..200.** Smaller requests are served larger, so a
-   short list is a slice. Deeper paging is offset paging with no total, and
+5. **Limit is clamped to 1..200.** Deeper paging is offset paging with no
+   total, and
    the only signal that a page was the last one is that it came back short.
 6. **A relation cannot be required.** A `required: true` belongs_to generates
    a second, unused NOT NULL column that the write path never fills, and every

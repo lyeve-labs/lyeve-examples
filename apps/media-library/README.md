@@ -144,7 +144,7 @@ the value a record is created with is the value it keeps forever. See below.
   `{data, total_count, limit, offset}`, while a v1 content list answers a bare
   array. Reading `.length` off the envelope gives `undefined` and the page
   renders empty with nothing to debug. Its `limit` defaults to 50 and clamps to
-  500, which is not the 25..200 clamp the content routes apply.
+  500, which is not the 1..200 clamp the content routes apply.
 - **An upload response carries no variants.** Generation is inline and finishes
   before the request returns, but the rows go straight into
   `sys_media_thumbnails` and are never attached to the record the handler
@@ -170,7 +170,7 @@ the value a record is created with is the value it keeps forever. See below.
   `unscannable`, because a missing scanner is not an outage the engine reports.
 - **No required relation.** A photograph with no album is a shape the database
   accepts, because declaring the relation required makes every insert fail.
-- **No page below 25 on the content routes.** Rows arrive `created_at DESC`
+- **No page above 200 on the content routes.** Rows arrive `created_at DESC`
   unless a list asks for `sort=created_at`. An album is sorted oldest-first in
   this app, in the app.
 

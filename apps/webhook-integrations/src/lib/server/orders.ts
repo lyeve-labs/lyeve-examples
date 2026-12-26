@@ -29,7 +29,7 @@ export interface Order {
 	placedAt: string;
 }
 
-/** The engine clamps a content page to 25..200 rows, so 200 is the largest useful ask. */
+/** The engine clamps a content page to 1..200 rows, so 200 is the largest useful ask. */
 const PAGE = 200;
 
 function toOrder(row: ContentEntry<OrderFields>): Order {

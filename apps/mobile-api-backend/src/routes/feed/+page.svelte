@@ -15,8 +15,8 @@
 <h1 class="text-2xl font-semibold tracking-tight">Notice feed</h1>
 <p class="mt-2 max-w-3xl text-slate-600">
 	The read the phone makes, made here with the console's session so the payload can be shown beside
-	its own caveats. It is the cursor route, which is the one built for a client that pages: it honors
-	a page of {data.pageSize} where the offset route would not.
+	its own caveats. It is the cursor route, which is the one built for a client that pages: it walks
+	the collection by cursor, where the offset route counts rows.
 </p>
 
 <p class="mt-4 overflow-x-auto rounded-md bg-slate-900 px-4 py-3 font-mono text-xs text-slate-100">
@@ -36,7 +36,7 @@
 		<p class="mt-1 text-lg font-medium">
 			asked {data.offset.asked}, got {data.offset.got}
 		</p>
-		<p class="mt-1 text-xs text-slate-400">clamped up to 25, so a small page is impossible there</p>
+		<p class="mt-1 text-xs text-slate-400">limit is honored from 1 to 200</p>
 	</div>
 </div>
 

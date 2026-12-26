@@ -220,8 +220,10 @@ const note =
 	'written twice, because writing them twice is how the previous version drifted into driving a query syntax the ' +
 	'engine does not have. ' +
 	'Path templates say what they sample: {id:type} and {slug:type} draw from that content type, {term} is a search word. ' +
-	'Queries use the syntax the engine really has: filters[column]=value for exact equality, filters[<relation>_id] for a ' +
-	'relation, no sort parameter (rows arrive created_at DESC), limit clamped to 25..200, and search on the admin router. ' +
+	'Queries use the syntax the engine really has: filters[column]=value for equality and filters[column][op]=value for an ' +
+	'operator, filters[<relation>_id] for a relation, sort=col or sort=-col on created_at, updated_at and number and date ' +
+	'fields (rows arrive created_at DESC without it), limit clamped to 1..200, and search on the admin router, with a ' +
+	'public search route only for the schemas a tenant lists as public. ' +
 	'Field types: string|text|integer|decimal|boolean|json|timestamp|media|relation(->to). ' +
 	'presets are schema plugin presets the seeder applies before it creates the types. seedValues fixes a field ' +
 	'for every seeded row of a type: a literal, null to leave it unset, or {id:type} for a seeded row of that type. ' +

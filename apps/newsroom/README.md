@@ -148,7 +148,7 @@ taken from the caller.
 **Pagination the public route does not offer.** The desk reads
 `GET /api/admin/content?schema=news_stories`, which takes a caller-chosen limit
 up to 500 and returns a real `total_count`. The public read route clamps to
-25..200 and returns a bare array.
+1..200 and returns a bare array.
 
 ## What this does not do
 

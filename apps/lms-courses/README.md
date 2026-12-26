@@ -138,8 +138,8 @@ around silently.
   and no `has_more`. The enrollment figure on a course page is the length of a
   capped page, so a course with more than 200 enrollments would understate it.
   Counting properly needs a count endpoint the engine does not have.
-- **`limit` is clamped to 25..200.** Asking for 3 returns 25. The shared helper
-  slices for you. The ceiling of 200 is real and bounds every read in this app.
+- **`limit` is clamped to 1..200.** The ceiling of 200 bounds every read in
+  this app.
 - **`default` on a field is accepted and then ignored.** No DEFAULT clause is
   emitted, so `progress` is written as `0` explicitly on every enrollment.
 - **Population is best effort.** A relation the engine cannot resolve comes back

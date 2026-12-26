@@ -106,10 +106,9 @@ and the id needs a slug lookup first, because the engine does not join and
 the row inside `data` and no `fields` parameter to narrow it. A GraphQL
 selection set is the payload, flat and picked.
 
-**A page smaller than 25 rows.** `limit` on a list field takes 1 to 500 and is
-clamped into that range. The REST route clamps to 25..200, so `?limit=3` there
-returns 25 rows and the shared client slices locally. `gql_products(limit: 3)`
-returns three.
+**A page larger than 200 rows.** `limit` on a list field takes 1 to 500 and is
+clamped into that range. The REST route clamps to 1..200, so `?limit=500` there
+returns 200 rows. `gql_products(limit: 500)` returns up to 500.
 
 Filtering favors REST. `where` is exact equality ANDed across the fields given.
 `filters[]` does the same and also takes operators, ranges and a text match

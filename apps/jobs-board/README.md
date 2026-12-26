@@ -80,7 +80,7 @@ changed how the app is written.
   searches and filters at the same time, the contract filter is applied to the
   results after they come back.
 - **No totals and no pages.** A content read returns a bare JSON array with no
-  `total` and no `has_more`, and `limit` is clamped to 25..200. The count on the
+  `total` and no `has_more`, and `limit` is clamped to 1..200. The count on the
   index page is the number of rows fetched, not the number that exist.
 - **Relations cannot be required.** A `required: true` relation makes every
   insert fail, so `jobs_listings.company` and `jobs_applications.listing` are

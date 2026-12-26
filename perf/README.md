@@ -96,12 +96,12 @@ were each verified by execution.
 
 | Shape | Note |
 |---|---|
-| `filters[column]=value` | exact equality, and the only filter form there is |
+| `filters[column]=value` | equality. `filters[column][op]=value` takes ne, gt, gte, lt, lte, contains, ncontains, in, nin and empty |
 | `filters[<rel>_id]=<uuid>` | a relation is filtered by its foreign key. The bare field name is a 400 |
 | `populate=*`, `depth=N` | inflate relations |
-| `limit` | clamped to 25..200, so a smaller page cannot be asked for |
-| no `sort` | rows are always newest-first. Any other order is the application's job |
-| `GET /api/admin/search` | search is on the admin router. There is no public search route |
+| `limit` | clamped to 1..200, and 25 when absent |
+| `sort=col`, `sort=-col` | orders by `created_at`, `updated_at` or a number or date field. Without it rows arrive newest-first |
+| `GET /api/admin/search` | search on the admin router. `GET /api/v1/search/{schema}` answers anyone for the schemas a tenant lists as public |
 | `GET /readyz` | the only probe that answers without a token |
 
 There is no way to filter by a related record's own field, because the engine

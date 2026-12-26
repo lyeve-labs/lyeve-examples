@@ -118,7 +118,7 @@ replies and grouping them in memory, which is what the front page does in one
 pass. A board with real volume would keep counters somewhere that can answer
 without it.
 
-**Lists clamp to 25..200 and carry no total.** Every read pages 200 at a time
+**Lists clamp to 1..200 and carry no total.** Every read pages 200 at a time
 until a short page comes back.
 
 **The admin list ignores filters.** `GET /api/admin/content?schema=comments`

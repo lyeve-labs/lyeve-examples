@@ -168,8 +168,8 @@ requirements instead.
   would not be for a chain.
 - **No aggregate.** "How many hours are free for each practitioner" is a count
   over fetched rows, not a query.
-- **`limit` is clamped to 25..200.** Asking for 3 returns 25. A diary longer
-  than 200 slots would have to page with `offset`.
+- **`limit` is clamped to 1..200.** A diary longer than 200 slots would have to
+  page with `offset`.
 - **No email.** Booking stores an appointment and shows a reference. Nothing is
   sent anywhere.
 - **No timezone.** A `datetime` field is a TIMESTAMPTZ, an instant with no zone

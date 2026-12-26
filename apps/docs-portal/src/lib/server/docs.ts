@@ -3,7 +3,7 @@ import { lyeve, PAGES, SPACES } from './lyeve';
 import type { DocPage } from '#lib/tree.ts';
 import { excerpt } from '#lib/prose.ts';
 
-/** The engine clamps a list request into 25..200, so this is the widest page. */
+/** The engine clamps a list request into 1..200, so this is the widest page. */
 const ENGINE_MAX_LIMIT = 200;
 
 /** An offset loop needs its own bound: a response that never comes back short

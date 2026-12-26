@@ -68,8 +68,8 @@ await run(async () => {
 	row('status', offset.status);
 	row('rows asked for', PAGE);
 	row('rows returned', Array.isArray(offset.body) ? offset.body.length : 'not an array');
-	note('The offset route clamps the page to 25 and answers with a bare array, no envelope');
-	note('and no total. A page of two is only available on the cursor route.');
+	note('The offset route clamps the page to 1..200 and answers with a bare array, no envelope');
+	note('and no total.');
 
 	step(5, 'What content types exist. GET /api/v1/schemas');
 	const schemas = await call(key, { path: '/api/v1/schemas' });
