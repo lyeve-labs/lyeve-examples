@@ -21,8 +21,8 @@ export const load: PageServerLoad = async ({ params }) => {
 	// The two searches answer one question. A frame can carry the large variant
 	// when it is wider than the box or taller than it, and the media filter has
 	// no way to express OR across two fields, so the union is taken here. The
-	// content routes cannot ask this at all: there is no operator beyond exact
-	// equality on them.
+	// content routes cannot ask this at all: their filters are ANDed across
+	// fields, and they hold no file dimensions.
 	const [photos, stored, wide, tall] = await Promise.all([
 		listAlbumPhotos(album.id),
 		listMediaPage({ folder, limit: 500 }),

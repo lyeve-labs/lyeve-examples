@@ -103,7 +103,8 @@ function toReader(row: ContentEntry<MemberData>): Reader {
 		name: row.data.title,
 		email: normalizeEmail(row.data.email ?? ''),
 		// A value the engine never constrained can be anything, so it is
-		// narrowed here rather than cast. The engine has no enum field type.
+		// narrowed here rather than cast. The engine has no enum field type, and
+		// these fields declare no options.
 		tier: isTier(row.data.tier) ? row.data.tier : 'free',
 		status: isMemberStatus(row.data.status) ? row.data.status : 'canceled'
 	};

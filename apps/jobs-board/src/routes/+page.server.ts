@@ -18,8 +18,9 @@ export const load: PageServerLoad = async ({ url }) => {
 	// filter that the engine applies on a browse has to be applied here.
 	if (query && type) jobs = jobs.filter((job) => job.employmentType === type);
 
-	// The engine has no sort parameter. Rows arrive created_at DESC, which is
-	// the newest-first order, and any other order is the app's job.
+	// Rows arrive created_at DESC, which is the newest-first order. The salary
+	// order falls back from salary_max to salary_min and also covers search
+	// hits, which no engine sort reaches, so it is the app's job.
 	if (sort === 'salary') jobs = [...jobs].sort((a, b) => b.salaryTop - a.salaryTop);
 
 	return { jobs, query, type, sort };

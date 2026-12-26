@@ -12,9 +12,9 @@ export const load: PageServerLoad = async ({ url }) => {
 
 	const [inbox, replies] = await Promise.all([loadInbox(), loadReplyCounts()]);
 
-	// "Active" is the view the engine cannot express. filters[] does equality
-	// and nothing else, so open and pending are two exact queries stitched back
-	// together here.
+	// "Active" is open and pending. The engine could ask for it with
+	// filters[status][ne]=closed, but the inbox already holds every status from
+	// one exact query each, so the two are stitched back together here.
 	const queue = view === 'active' ? sortForQueue([...inbox.open, ...inbox.pending]) : inbox[view];
 
 	return {

@@ -281,8 +281,8 @@ await applySchemas(client, [
 		fields: [
 			{ name: 'title', field_type: 'text', required: true },
 			{ name: 'slug', field_type: 'text', required: true, indexed: true },
-			// The engine takes no sort parameter, so navigation order is a field
-			// the application sorts on.
+			// Navigation order is a number field. The application sorts on it,
+			// with the title as a tiebreak.
 			{ name: 'position', field_type: 'number' }
 		]
 	},

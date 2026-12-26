@@ -3,12 +3,14 @@
  *
  *   pnpm authenticate
  *
- * There is no anonymous read anywhere on the engine. Two content routes, every
- * schema route, search, media: all of them sit behind a bearer token. The only
- * doors that open without one are the setup probe, the two login routes and the
- * health probes. That single fact decides the shape of every LyEve application:
- * the credential lives on a server, and a browser talks to that server instead
- * of to the engine.
+ * The content routes, every schema route, admin search and media all sit
+ * behind a bearer token. The engine reads anonymously only through its
+ * delivery routes, for the types a tenant marks for public delivery, and
+ * through public search, which needs the paid search capability. Besides
+ * those, the doors that open without a token are the setup probe, the two
+ * login routes and the health probes. This walkthrough reads through the
+ * credentialed routes, so the credential lives on a server, and a browser
+ * talks to that server instead of to the engine.
  */
 import { getSetupStatus, isMFAChallenge, login, type TokenResponse } from '@lyeve-labs/client-rest';
 import { cacheToken, credentials, endpoints, heading, note, publicClient, readClaims, row, run, section } from './lyeve.ts';

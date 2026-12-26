@@ -5,9 +5,10 @@ import type { PageServerLoad } from './$types';
 export const load: PageServerLoad = async ({ url }) => {
 	const query = url.searchParams.get('q') ?? '';
 
-	// Search lives on the admin router only. There is no public equivalent, so
-	// so this page is the reason the app proxies rather than letting the browser
-	// call the engine directly.
+	// This page searches through the admin route, which needs the credential.
+	// The public search route answers only for the types a tenant lists as
+	// public, and this app lists none, so the app proxies rather than letting
+	// the browser call the engine directly.
 	const results = await search(lyeve, query, { schema: POSTS, limit: 20 });
 
 	return {

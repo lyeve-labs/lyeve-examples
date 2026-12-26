@@ -36,7 +36,7 @@ await run(async () => {
 	const page = await listContent(ARTICLES, client, 25, 0);
 	row('rows returned', page.length);
 	row('response shape', 'a bare JSON array, with no total and no has_more');
-	row('order', 'created_at descending, always');
+	row('order', 'created_at descending, because this read sends no sort');
 
 	section('The limit is not yours to choose');
 	const small = await listContent(ARTICLES, client, 3, 0);
@@ -71,7 +71,8 @@ await run(async () => {
 	const matched = await client.get<Content[]>(contentPath(ARTICLES, { limit: '25', 'filters[slug]': slug }));
 	row('filters[slug]', slug);
 	row('matched', matched.length);
-	note('Filters are exact equality on one column. There is no LIKE, no range, no OR and no null test.');
+	note('filters[col]=value is equality. filters[col][op]=value takes ne, gt, gte, lt, lte, contains, ncontains, in, nin and empty, as the field type allows.');
+	note('Every filter is ANDed with the others, so there is no OR across fields.');
 	note('An unknown parameter is ignored in silence, so a typo in a filter name reads as no filter at all.');
 
 	section('Relations, unpopulated');
@@ -100,11 +101,12 @@ await run(async () => {
 	row('created_at', single.created_at);
 
 	section('Sorting');
-	// There is no sort parameter. Unknown parameters are dropped without
-	// comment, so ?sort=title looks like it worked and changes nothing.
-	// First three of each, so the difference is visible without a wall of titles.
+	// sort= orders by created_at, updated_at or a number or date field, and
+	// answers 400 for a text field such as title, so an order by title is
+	// applied here. First three of each, so the difference is visible without a
+	// wall of titles.
 	const byTitle = [...page].sort((a, b) => String(a.data.title).localeCompare(String(b.data.title)));
 	row('engine order', titlesOf(page.slice(0, 3)));
 	row('sorted by title here', titlesOf(byTitle.slice(0, 3)));
-	note('Sorting other than newest-first happens in your code, over a page you already hold.');
+	note('sort= orders by the timestamps and number or date fields. An order by a text field happens in your code, over a page you already hold.');
 });

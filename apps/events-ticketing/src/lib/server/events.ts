@@ -18,7 +18,7 @@ import { lyeve, EVENTS, REGISTRATIONS } from './lyeve';
  * it into something that takes money.
  */
 
-/** The engine clamps a page to 200 rows and offers no sort, so a full pass is one page. */
+/** The engine clamps a page to 200 rows, and this app sorts in memory, so a full pass is one page. */
 const PAGE_MAX = 200;
 
 interface EventData {
@@ -108,11 +108,11 @@ function shape(row: ContentEntry<EventData>): EventDetail {
 /**
  * Upcoming events, soonest first.
  *
- * Both halves of that sentence are the app's work. The engine has no sort
- * parameter and always answers created_at DESC, and its filters are exact
- * equality only, so there is no way to ask it for "starts_at in the future".
- * One page holds every event this example has. A real calendar with more than
- * 200 of them would have to read every page before it could order any of them.
+ * Both halves of that sentence are the app's work here. The engine could do
+ * both, with sort=starts_at and a gte bound on starts_at, but the shared list
+ * helper builds neither, so this reads one page and orders it in memory. One
+ * page holds every event this example has. A real calendar with more than 200
+ * of them would let the engine sort and bound the list.
  */
 export async function listUpcomingEvents(): Promise<EventSummary[]> {
 	const rows = await listContent<EventData>(lyeve, EVENTS, { limit: PAGE_MAX });
@@ -188,7 +188,7 @@ export async function register(
 	rawEmail: string
 ): Promise<RegisterOutcome> {
 	const name = rawName.trim();
-	// Filters are exact equality, so the duplicate check below only finds a
+	// The duplicate check below is an equality filter, so it only finds a
 	// second sign-up if both rows spell the address the same way.
 	const email = rawEmail.trim().toLowerCase();
 

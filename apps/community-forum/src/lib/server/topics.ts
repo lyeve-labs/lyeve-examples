@@ -82,8 +82,9 @@ export async function createTopic(input: NewTopic): Promise<string> {
 /**
  * Newest first inside each category, with pinned topics held at the top.
  *
- * The engine has no sort parameter: rows arrive created_at DESC and that is the
- * only order on offer, so anything else is applied here.
+ * Rows arrive created_at DESC. The engine sorts by the timestamps and by number
+ * or date fields, but not by a boolean such as pinned, so the board order is
+ * applied here.
  */
 export function sortForBoard(topics: Topic[]): Topic[] {
 	return [...topics].sort(

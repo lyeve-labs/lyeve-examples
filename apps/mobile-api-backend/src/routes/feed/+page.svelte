@@ -95,9 +95,8 @@
 		<strong class="font-medium text-slate-900">The order is the row id.</strong> Not created_at, not
 		effective_from. The id is a random UUID, so the sequence above is arbitrary and stable, which is
 		exactly what a cursor needs and exactly not what a newest-first feed needs. Compare the written
-		timestamps: they are not in order. A feed that must be chronological either sorts a whole page
-		in the app or uses the offset route, which orders created_at descending and cannot page below
-		twenty-five.
+		timestamps: they are not in order. A feed that must be chronological sends sort=-created_at,
+		which the cursor route takes as long as every page sends the same sort. This page sends none.
 	</p>
 	<p>
 		<strong class="font-medium text-slate-900">next_cursor is set when the page came back full.</strong

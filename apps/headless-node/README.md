@@ -243,8 +243,9 @@ named beside it.
   reads as no filter, which is a full page of the wrong rows.
 - **A slug is unique per tenant across every content type at once** (03), not
   per type. Two examples that both seed `welcome` collide with a 409.
-- **Search is admin-only** (05). There is no `/api/v1/search`, so a public
-  search box is always proxied by your own server.
+- **Search needs a license with the search capability** (05). The admin
+  route needs a token. `/api/v1/search/{schema}` answers anyone, for the types
+  a tenant lists as public. This walkthrough uses the admin route.
 - **Media needs a token to download** (06). Pointing an `img` tag at the engine
   gives a 401 and a broken image. Serve media from a route of your own and hold
   the credential there.

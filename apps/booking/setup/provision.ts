@@ -37,9 +37,10 @@ await applySchemas(client, [
 			{ name: 'slug', field_type: 'text', required: true, indexed: true },
 			{ name: 'starts_at', field_type: 'datetime', indexed: true },
 			{ name: 'duration_minutes', field_type: 'number' },
-			// Plain indexed text. The engine has no enum column and no check
-			// constraint, so open/held/booked is a convention the application
-			// keeps, not a rule the database enforces.
+			// Plain indexed text with no options. The engine has no enum field
+			// type, and a text field's options would be enforced on every write,
+			// but this type declares none, so open/held/booked is a convention
+			// the application keeps, not a rule the engine enforces.
 			{ name: 'state', field_type: 'text', indexed: true },
 			belongsTo('practitioner', PRACTITIONERS)
 		]

@@ -10,8 +10,9 @@ import type { CollectionCard, ProductCard, ProductDetail, Review } from '#lib/ty
  *
  * Sorting happens here. A list field always comes back `ORDER BY id`, which on
  * a UUID primary key is an arbitrary order, and there is no sort argument to
- * ask for another. The REST route is at least `created_at DESC`, so this is one
- * of the places where the GraphQL surface is behind it.
+ * ask for another. The REST route answers `created_at DESC` and takes `sort=`
+ * on date and number fields, so this is one of the places where the GraphQL
+ * surface is behind it.
  */
 
 export async function loadCollectionIndex(): Promise<CollectionCard[]> {

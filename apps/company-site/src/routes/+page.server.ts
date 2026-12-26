@@ -8,8 +8,8 @@ export const load: PageServerLoad = async () => {
 	return {
 		home,
 		// The teaser shows the first three in the site's own running order. The
-		// engine has no sort parameter and no way to ask for three rows, so both
-		// happen here.
+		// list helper sends no sort, and the engine serves at least 25 rows a
+		// page, so both happen here.
 		featuredRoles: roles.slice(0, 3),
 		openRoleCount: roles.length
 	};

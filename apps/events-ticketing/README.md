@@ -54,13 +54,15 @@ subtraction the server does on the way to the page, and "sold out" is an `if`
 in `src/lib/server/events.ts`. Nothing below the app knows those three fields
 are related.
 
-**The engine cannot sort, so the app does.** Content comes back `created_at
-DESC` and there is no `sort` parameter to ask for anything else. An events site
-needs the opposite order, by a field that is not `created_at`, so the upcoming
-list reads a page, drops anything that has already started, and sorts by
-`starts_at` in `listUpcomingEvents`. That works because one page holds every
-event here. Past 200 events it stops working, and the fix is to read every page
-before ordering any of it.
+**The app sorts, though the engine could.** Content comes back `created_at
+DESC` when a list sends no `sort`. An events site needs the opposite order, by
+`starts_at`, which the engine orders with `sort=starts_at` and bounds with
+`filters[starts_at][gte]=` because it is a date field. This app keeps to the
+shared list helper, which builds neither, so the upcoming list reads a page,
+drops anything that has already started, and sorts by `starts_at` in
+`listUpcomingEvents`. That works because one page holds every event here. Past
+200 events it stops working, and the fix is to let the engine sort and bound
+the list.
 
 **Two writes, no transaction.** Registering does two things: it creates a
 registration entry, then it writes the event back with the count raised by one.

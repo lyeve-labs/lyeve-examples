@@ -19,7 +19,7 @@ export const load: PageServerLoad = async ({ params }) => {
 
 	// Previous and next follow the reading order of the tree, which is the
 	// order field applied depth first. The engine cannot express that ordering:
-	// it returns rows newest first and takes no sort parameter.
+	// a sort orders the whole list by one field, not siblings within a tree.
 	const { prev, next } = neighbors(tree, current.slug);
 	const trail = pathTo(tree, current.slug).slice(0, -1);
 

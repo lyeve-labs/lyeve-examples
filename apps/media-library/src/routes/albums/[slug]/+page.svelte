@@ -65,7 +65,7 @@
 		A frame qualifies when it is wider than {data.largeBox} pixels or taller than {data.largeBox},
 		and <code class="rounded bg-white px-1 py-0.5">POST /api/admin/media/search</code> has no way to
 		express OR across two fields. That count is two searches and a union taken in this app. The
-		content routes cannot ask the question at all: their only operator is exact equality, and they
+		content routes cannot ask the question at all: their filters are ANDed across fields, and they
 		know nothing about a file's dimensions in the first place.
 	</p>
 </section>

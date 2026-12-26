@@ -2,9 +2,11 @@ import { LyeveClient } from '#lib/lyeve/index.ts';
 import * as env from '$app/env/private';
 
 /**
- * The engine has no anonymous read, so the credential lives here and never
- * reaches the browser. Importing this module from anything but server code is a
- * build error in SvelteKit, which is exactly the guard rail we want.
+ * The engine reads anonymously only through its delivery routes, for the types
+ * a tenant marks for public delivery, and this app uses none of them. So the
+ * credential lives here and never reaches the browser. Importing this module
+ * from anything but server code is a build error in SvelteKit, which is exactly
+ * the guard rail we want.
  */
 export const lyeve = new LyeveClient({
 	apiUrl: env.LYEVE_API_URL ?? 'http://localhost:4402',

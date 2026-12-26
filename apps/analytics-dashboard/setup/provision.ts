@@ -22,9 +22,9 @@ await applySchemas(client, [
 			{ name: 'title', field_type: 'text', required: true },
 			{ name: 'slug', field_type: 'text', required: true, indexed: true },
 			{ name: 'body', field_type: 'text' },
-			// Free text rather than an enumeration. The engine accepts a default
-			// on a field and then ignores it, emitting no DEFAULT clause, so a
-			// constrained set would have to be enforced in the app anyway.
+			// Free text rather than a fixed set. The engine has no enum field
+			// type, and a text field's options would be enforced on every write,
+			// but this field declares none, so any kind is accepted.
 			{ name: 'kind', field_type: 'text', indexed: true }
 		]
 	}

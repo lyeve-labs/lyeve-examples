@@ -268,8 +268,8 @@ It is safe to run again. Every stage passes `--resume`.
   of an editor's paste buffer is not trusted input.
 - **It does not preserve created dates.** The engine sets `created_at` itself, so
   the original publication date survives only because it was mapped into a field
-  of our own, `published_at`. The list route cannot sort on that either, so the
-  report page sorts in the app.
+  of our own, `published_at`. The list route can sort on that date field, but
+  the shared list helper sends no sort, so the report page sorts in the app.
 - **It does not handle a target schema the export does not cover.** A required
   target field with no mapping fails every row, one row at a time, and the
   failures land in the summary rather than stopping the run.

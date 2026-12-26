@@ -58,7 +58,7 @@ export async function loadSeller(slug: string): Promise<SellerCard | null> {
 }
 
 /**
- * Lists products, letting the engine apply whatever exact-equality filters the
+ * Lists products, letting the engine apply whatever equality filters the
  * caller has.
  *
  * `populate` inflates the seller and category ids into whole records in the
@@ -87,7 +87,7 @@ export type ProductDetail = {
  * Reads one product with everything its page shows.
  *
  * There is no get-by-slug route on the engine, so this is a filtered list of
- * one. Exact equality is all a slug lookup needs.
+ * one. An equality filter is all a slug lookup needs.
  */
 export async function loadProductDetail(slug: string): Promise<ProductDetail | null> {
 	const row = await getContentBySlug<ProductRow>(lyeve, PRODUCTS, slug, {

@@ -7,10 +7,10 @@ export const load: PageServerLoad = async ({ params }) => {
 	const person = await getPractitionerBySlug(params.slug);
 	if (!person) error(404, 'No such practitioner');
 
-	// Filtering by the FK column keeps the whole diary off the wire. It is exact
-	// equality, which is all a relation lookup needs, and the only filter the
-	// engine has: there is no range operator, so "this week only" is decided
-	// here rather than in the query.
+	// Filtering by the FK column keeps the whole diary off the wire. Equality is
+	// all a relation lookup needs. The engine could also bound starts_at with
+	// gte and lt, but the shared list helper builds equality only, so "this
+	// week only" is decided here rather than in the query.
 	const slots = upcoming(await listSlots(person.id));
 
 	return {

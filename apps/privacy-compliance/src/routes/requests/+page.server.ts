@@ -6,10 +6,9 @@ export const load: PageServerLoad = async () => {
 	const requests = await loadRequests();
 	const now = new Date().toISOString();
 
-	// The engine returns rows created_at DESC and offers no sort parameter, so
-	// grouping and ordering by deadline both happen here. One read covers every
-	// column. Asking per state would be one request per column and the same
-	// rows.
+	// Grouping by state happens here, so ordering by deadline does too. The
+	// engine could sort by due_at, but one read already covers every column.
+	// Asking per state would be one request per column and the same rows.
 	return {
 		columns: REQUEST_STATES.map((state) => ({
 			state,

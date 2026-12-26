@@ -118,7 +118,7 @@
 	<section class="rounded-lg border border-slate-200 bg-white">
 		<header class="border-b border-slate-100 px-5 py-4">
 			<h2 class="font-semibold tracking-tight">Timeline</h2>
-			<p class="mt-1 text-sm text-slate-500">Newest first, which is the only order the engine offers.</p>
+			<p class="mt-1 text-sm text-slate-500">Newest first, the engine's order when a list asks for no other.</p>
 		</header>
 
 		{#if data.notes.length === 0}

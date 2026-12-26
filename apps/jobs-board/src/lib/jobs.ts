@@ -8,8 +8,8 @@
 /**
  * The stored value is a fixed token, not the label.
  *
- * `filters[]` on the engine is exact string equality, so a filter can only ever
- * match what was written. Storing "Full time" would make the filter depend on
+ * The board filters with `filters[]` equality, which only ever matches what
+ * was written. Storing "Full time" would make the filter depend on
  * the exact wording of the seed, and on nobody ever editing it in the admin UI.
  */
 export const EMPLOYMENT_TYPES = [

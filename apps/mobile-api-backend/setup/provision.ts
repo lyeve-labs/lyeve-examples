@@ -30,8 +30,9 @@ await applySchemas(client, [
 		fields: [
 			{ name: 'title', field_type: 'text', required: true },
 			{ name: 'slug', field_type: 'text', required: true, indexed: true },
-			// No enum column exists, so the mode is plain indexed text and the
-			// application decides what values are legal.
+			// The engine has no enum field type, and this field declares no
+			// options, so the mode is plain indexed text and the application
+			// decides what values are legal.
 			{ name: 'mode', field_type: 'text', indexed: true },
 			{ name: 'headway_minutes', field_type: 'number' }
 		]
