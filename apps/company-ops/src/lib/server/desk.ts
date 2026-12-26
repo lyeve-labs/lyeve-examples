@@ -178,7 +178,7 @@ export async function loadArticles(): Promise<Article[]> {
  * Category and priority are left empty on purpose. Writing the ticket starts
  * the triage flow, which fills both and drafts a reply.
  */
-export async function createTicket(input: NewTicket): Promise<string> {
+export async function createTicket(input: NewTicket): Promise<void> {
 	const slug = uniqueSlug(input.subject);
 	await createContent(lyeve, {
 		schema: TICKETS,
@@ -192,7 +192,6 @@ export async function createTicket(input: NewTicket): Promise<string> {
 			requester_email: input.requesterEmail
 		}
 	});
-	return slug;
 }
 
 export async function addReply(

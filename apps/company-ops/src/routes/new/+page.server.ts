@@ -31,20 +31,18 @@ export const actions: Actions = {
 		)
 			return fail(400, { ...values, message: 'That ticket is too long. Shorten it and send it again.' });
 
-		let slug: string;
+		// The visitor is anonymous, so a refusal gets a fixed sentence. The
+		// engine's own message and request id go to the server log, where the
+		// team can find the request.
 		try {
-			slug = await createTicket(values);
+			await createTicket(values);
 		} catch (err) {
-			return fail(502, { ...values, message: describe(err, 'The ticket was not saved.') });
+			console.error('ticket not saved', err instanceof LyeveError ? `request ${err.requestId}: ${err.message}` : err);
+			return fail(502, { ...values, message: 'The ticket was not saved. Try again in a few minutes.' });
 		}
 
-		redirect(303, `/tickets/${slug}`);
+		// The filer sees a receipt and nothing of the desk. The thread, its draft
+		// and the inbox are staff pages.
+		redirect(303, '/new/sent');
 	}
 };
-
-/** A refusal names the engine's request id, which finds it in the engine's log. */
-function describe(err: unknown, fallback: string): string {
-	if (!(err instanceof LyeveError)) return fallback;
-	const message = err.fieldErrors[0]?.message || err.message || fallback;
-	return err.requestId ? `${message} (request ${err.requestId})` : message;
-}

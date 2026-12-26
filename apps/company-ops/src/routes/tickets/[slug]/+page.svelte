@@ -124,8 +124,8 @@
 		<input type="hidden" name="draft_id" value={draft.id} />
 		<h2 class="font-medium">Draft reply</h2>
 		<p class="mt-1 text-sm text-slate-600">
-			Written by the assistant from: {draft.sources || 'no article'}. Nothing reaches the customer
-			until a person sends it.
+			Written by the assistant from: {draft.sources || 'no article'}. Only the team sees it, and it
+			joins the thread when a person sends it.
 		</p>
 
 		<label class="mt-4 block text-sm">

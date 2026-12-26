@@ -22,9 +22,10 @@ Every page of this example, captured from a running stack with its seeded conten
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="screenshots/new.webp"><img src="screenshots/new.webp" width="420" alt="company-ops: Open a ticket"></a><br><b>Open a ticket</b><br><code>/new</code></td>
-    <td width="50%" valign="top"><a href="screenshots/tickets-slug.webp"><img src="screenshots/tickets-slug.webp" width="420" alt="company-ops: Charged for staff who left in March"></a><br><b>Charged for staff who left in March</b><br><code>/tickets/[slug]</code></td>
+    <td width="50%" valign="top"><a href="screenshots/new-sent.webp"><img src="screenshots/new-sent.webp" width="420" alt="company-ops: Ticket received"></a><br><b>Ticket received</b><br><code>/new/sent</code></td>
   </tr>
   <tr>
+    <td width="50%" valign="top"><a href="screenshots/tickets-slug.webp"><img src="screenshots/tickets-slug.webp" width="420" alt="company-ops: Charged for staff who left in March"></a><br><b>Charged for staff who left in March</b><br><code>/tickets/[slug]</code></td>
     <td width="50%" valign="top"><a href="screenshots/home-phone.webp"><img src="screenshots/home-phone.webp" width="200" alt="company-ops: On a phone"></a><br><b>On a phone</b><br><code>/</code></td>
   </tr>
 </table>
@@ -142,14 +143,17 @@ About two minutes, with the stack, the model and the app running.
 
 2. Open http://localhost:5196/new and file a ticket without signing in, for
    example "We were charged twice for March" with a message about two charges
-   on one card statement.
+   on one card statement. The form answers with a receipt and shows nothing
+   of the desk.
 
-3. The form lands on the ticket. Within about ten seconds the page shows the
-   priority and the category the model chose, here Urgent and Billing, and
-   says the assistant is drafting a reply.
+3. Open the ticket from the inbox at http://localhost:5196, as the team
+   would. Within about ten seconds the page shows the priority and the
+   category the model chose, here Urgent and Billing, and says the assistant
+   is drafting a reply.
 
 4. Within about a minute a **Draft reply** box appears, written from the five
-   billing articles it names. Nothing has reached the customer.
+   billing articles it names. The filer saw only the receipt, so nothing has
+   reached the customer.
 
 5. Edit the draft if it needs it, type your name and choose **Send reply**.
    The reply joins the thread as sent by you, and the inbox drops its
@@ -296,12 +300,14 @@ desk.
 - **Thirty seconds per event flow.** The worker pool ends an event flow's run
   after 30 seconds whatever its timeout, so long model work goes in a child
   flow started without waiting.
-- **A flow's write starts no event flow.** An update a flow writes does not
-  start a flow that listens for updates, so one flow starts the next with
-  `flow.call`.
-- **No requester sign-in.** The app holds one credential, so a requester
-  cannot sign in and see only their own tickets, and the reply forms ask who
-  is writing.
+- **No sign-in.** The app holds one engine credential, which signs the app
+  in to the engine and no reader in to the app. The inbox and every ticket
+  page answer anyone who reaches the app, with requesters' names and email
+  addresses, so a real deployment puts its own sign-in in front of `/` and
+  `/tickets/*` and keeps the engine credential on the server as this app
+  does. Only the form, its receipt and the knowledge base are for the public.
+  A requester cannot see their own tickets, and the reply forms ask who is
+  writing.
 - **Error tracking sees flows and panics.** A request the engine refuses is
   in the log and the captures, but not in error tracking.
 

@@ -36,6 +36,13 @@
       "viewport": "desktop"
     },
     {
+      "file": "new-sent.webp",
+      "route": "/new/sent",
+      "url": "/new/sent",
+      "title": "Ticket received",
+      "viewport": "desktop"
+    },
+    {
       "file": "tickets-slug.webp",
       "route": "/tickets/[slug]",
       "url": "/tickets/ops-charged-for-removed-staff",

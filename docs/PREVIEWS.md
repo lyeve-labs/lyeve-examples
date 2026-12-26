@@ -63,7 +63,7 @@ The first page of every example. Each one links to all of its pages.
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="../apps/community-forum/#preview"><img src="../apps/community-forum/screenshots/home.webp" width="420" alt="community-forum: Lanternfish Community"></a><br><b><a href="../apps/community-forum/">community-forum</a></b>, 4 pages<br>Threaded discussion and a moderation queue on the schema plugin's comments preset.</td>
-    <td width="50%" valign="top"><a href="../apps/company-ops/#preview"><img src="../apps/company-ops/screenshots/home.webp" width="420" alt="company-ops: Inbox"></a><br><b><a href="../apps/company-ops/">company-ops</a></b>, 4 pages<br>A help desk a model triages in flows, with tours of AI, debugging and an agent over MCP.</td>
+    <td width="50%" valign="top"><a href="../apps/company-ops/#preview"><img src="../apps/company-ops/screenshots/home.webp" width="420" alt="company-ops: Inbox"></a><br><b><a href="../apps/company-ops/">company-ops</a></b>, 5 pages<br>A help desk a model triages in flows, with tours of AI, debugging and an agent over MCP.</td>
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="../apps/company-site/#preview"><img src="../apps/company-site/screenshots/home.webp" width="420" alt="company-site: Basalt Networks"></a><br><b><a href="../apps/company-site/">company-site</a></b>, 6 pages<br>A contact form on the schema plugin's forms preset, and a generated sitemap.</td>
