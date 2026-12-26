@@ -21,9 +21,10 @@ await applySchemas(client, [
 			{ name: 'slug', field_type: 'text', required: true, indexed: true },
 			{ name: 'excerpt', field_type: 'text' },
 			{ name: 'body', field_type: 'text' },
-			// The engine has no enum type, so the two allowed values are a
-			// convention the application enforces. Indexed because the tier is
-			// the one column a listing filters on.
+			// The engine has no enum type, and this field declares no options,
+			// so the two allowed values are a convention the application
+			// enforces. Indexed because the tier is the one column a listing
+			// filters on.
 			{ name: 'tier', field_type: 'text', indexed: true }
 		]
 	},

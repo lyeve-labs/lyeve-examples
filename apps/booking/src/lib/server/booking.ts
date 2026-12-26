@@ -143,8 +143,9 @@ export async function getPractitioner(id: string): Promise<Practitioner | null> 
 }
 
 /**
- * Lists slots, newest-created first, because that is the only order the engine
- * offers. Callers that want schedule order run the result through `upcoming`.
+ * Lists slots, newest-created first, which is the engine's order when a list
+ * sends no sort parameter. Callers that want schedule order run the result
+ * through `upcoming`.
  *
  * 200 is the engine's ceiling on `limit`. A practice with a longer diary than
  * that pages with `offset`, which is the only other lever there is.
@@ -152,8 +153,8 @@ export async function getPractitioner(id: string): Promise<Practitioner | null> 
 export async function listSlots(practitionerId?: string): Promise<Slot[]> {
 	const rows = await listContent<SlotRow>(lyeve, SLOTS, {
 		limit: 200,
-		// filters[] is exact equality against a column, so the physical FK
-		// column name goes here, not the field name.
+		// filters[] names a column, so the physical FK column name goes here,
+		// not the field name.
 		filters: practitionerId ? { practitioner_id: practitionerId } : undefined
 	});
 	return rows.map((row) => toSlot(row.id, row.data, row.created_at));

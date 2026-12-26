@@ -104,9 +104,9 @@ export const load: PageServerLoad = async () => {
 				publishedAt: row.data.published_at ?? null,
 				author: related<{ title: string }>(row.data, 'author')?.title ?? null
 			}))
-			// Sorted here because the engine offers no sort parameter and always
-			// answers created_at DESC, which is insertion order, not publication
-			// order.
+			// Sorted here because the list sends no sort parameter, so the
+			// engine answers created_at DESC, which is insertion order, not
+			// publication order.
 			.sort((a, b) => (a.publishedAt ?? '').localeCompare(b.publishedAt ?? '')),
 		authors: authors.map((row) => ({
 			id: row.id,

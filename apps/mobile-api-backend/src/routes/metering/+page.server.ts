@@ -55,8 +55,8 @@ export const load: PageServerLoad = async () => {
 				requests: perKey[i]?.requests ?? 0,
 				bytesOut: perKey[i]?.bytes_out ?? 0
 			}))
-			// The engine has no sort parameter, so the order an operator wants
-			// is applied here: the busiest key first.
+			// The order an operator wants comes from the usage merged in above,
+			// so it is applied here: the busiest key first.
 			.sort((a, b) => b.requests - a.requests || a.name.localeCompare(b.name))
 	};
 };

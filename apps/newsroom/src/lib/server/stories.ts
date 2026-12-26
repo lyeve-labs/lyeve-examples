@@ -151,9 +151,9 @@ export async function getDeskStory(id: string): Promise<DeskEntry | null> {
 /**
  * Maps every story id to the `_status` the public read table holds for it.
  *
- * There is no way to ask the public route for rows of any status: the filter is
- * exact equality, so this asks once per value. Three requests is the honest
- * cost of reading a column the route is built to hide.
+ * A filter on `_status` takes equality only, and an operator on it is refused,
+ * so this asks the public route once per status value. Three requests is the
+ * honest cost of reading a column the route is built to hide.
  */
 export async function readPublicStatuses(): Promise<Map<string, PublicStatus>> {
 	const pages = await Promise.all(

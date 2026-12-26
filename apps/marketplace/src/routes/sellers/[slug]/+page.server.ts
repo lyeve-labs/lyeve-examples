@@ -6,7 +6,7 @@ export const load: PageServerLoad = async ({ params }) => {
 	const seller = await loadSeller(params.slug);
 	if (!seller) error(404, 'No such seller');
 
-	// The same exact-equality filter the category chips use, on the other
+	// The same equality filter the category chips use, on the other
 	// relation. The engine stores a belongs_to under `<field>_id`, so a seller's
 	// products are the rows whose seller_id is this row's id.
 	const products = await loadProducts({ seller_id: seller.id });

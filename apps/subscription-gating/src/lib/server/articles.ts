@@ -23,9 +23,9 @@ export interface Article {
 export async function listArticles(): Promise<Article[]> {
 	const rows = await listContent<ArticleData>(lyeve, ARTICLES, { limit: 25 });
 
-	// The engine takes no sort parameter and returns created_at DESC. The order
-	// is applied here anyway: an ordering the API does not promise is not one to
-	// build a page on, and this is the only place it would have to change.
+	// The list sends no sort parameter, so the engine returns created_at DESC.
+	// The order is applied here anyway, so the page does not lean on a default,
+	// and this is the only place it would have to change.
 	return rows
 		.map(toArticle)
 		.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));

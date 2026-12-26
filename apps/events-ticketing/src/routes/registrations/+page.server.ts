@@ -2,8 +2,8 @@ import { listRegistrations } from '#lib/server/events.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {
-	// Newest first, which is the one order the engine does give you: rows come
-	// back created_at DESC and there is no sort parameter to ask for another.
+	// Newest first, which is the engine's order when a list sends no sort
+	// parameter: rows come back created_at DESC.
 	const registrations = await listRegistrations();
 
 	return {

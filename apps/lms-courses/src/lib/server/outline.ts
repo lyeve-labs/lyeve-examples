@@ -12,10 +12,11 @@ import { lyeve, COURSES, MODULES, LESSONS, ENROLLMENTS } from './lyeve';
  * no combination of populate and depth returns them.
  *
  * The other direction is reachable, just not through populate. filters[col]
- * does exact equality on any column, module_id included, so the children of a
- * parent are one filtered list away. What is missing is a set filter: a comma
- * separated list of ids returns 422 and filters[module_id][in] returns 400, so
- * the lessons of twelve modules are twelve requests, issued together.
+ * does equality on any column, module_id included, so the children of a
+ * parent are one filtered list away. The engine also takes a set filter,
+ * filters[module_id][in], with up to 50 ids, but the shared list helper builds
+ * equality only, so the lessons of twelve modules are twelve requests, issued
+ * together.
  */
 
 export interface Lesson {
@@ -213,8 +214,8 @@ function toModule(row: ContentEntry<ModuleData>, lessonRows: ContentEntry<Lesson
 	};
 }
 
-// Rows arrive created_at DESC and the engine has no sort parameter, so
-// curriculum order is restored here rather than asked for.
+// Rows arrive created_at DESC because the shared list helper sends no sort, so
+// curriculum order is restored here from sort_order rather than asked for.
 function byOrder(a: { order: number }, b: { order: number }): number {
 	return a.order - b.order;
 }

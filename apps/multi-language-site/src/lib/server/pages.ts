@@ -113,8 +113,9 @@ function toPage(row: ContentEntry<PageData>): SitePage {
 }
 
 /**
- * The engine takes no sort parameter and always answers created_at DESC, so a
- * navigation order has to be a field the site sorts on itself.
+ * Without a sort parameter the engine answers created_at DESC, so navigation
+ * order is a number field the site sorts on itself, with the title as a
+ * tiebreak.
  */
 function byPosition(a: { position: number; title: string }, b: { position: number; title: string }) {
 	return a.position - b.position || a.title.localeCompare(b.title);

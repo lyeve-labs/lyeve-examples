@@ -60,7 +60,7 @@ export interface Day<T> {
 /**
  * Groups already-sorted items into consecutive days.
  *
- * The engine has no sort parameter and always answers created_at DESC, so
+ * Slots are listed with no sort parameter, so they arrive created_at DESC, and
  * callers put the list in schedule order before this runs.
  */
 export function groupByDay<T extends { startsAt: string }>(items: T[]): Day<T>[] {

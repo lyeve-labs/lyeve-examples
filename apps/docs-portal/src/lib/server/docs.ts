@@ -54,7 +54,7 @@ export async function listSpaces(): Promise<DocSpace[]> {
 
 export async function findSpace(slug: string): Promise<DocSpace | null> {
 	// The engine has no get-by-slug route, so a slug lookup is a list filtered
-	// down to one row. filters[] is exact equality, which is all a slug needs.
+	// down to one row. An equality filter is all a slug needs.
 	const rows = await listContent<SpaceFields>(lyeve, SPACES, { filters: { slug }, limit: 25 });
 	const row = rows.find((entry) => entry.data.slug === slug);
 	return row ? toSpace(row) : null;

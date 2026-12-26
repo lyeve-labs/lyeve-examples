@@ -46,8 +46,8 @@ export const load: PageServerLoad = async ({ url }) => {
 				blocked: Boolean(quota?.blocked_at)
 			};
 		})
-		// No sort parameter exists on the engine, so the ordering an operations
-		// view wants is applied here: the biggest bill first.
+		// The ordering an operations view wants comes from the usage merged in
+		// above, so it is applied here: the biggest bill first.
 		.sort((a, b) => b.apiCalls - a.apiCalls || a.slug.localeCompare(b.slug));
 
 	return {

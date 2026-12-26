@@ -3,9 +3,10 @@
  *
  *   pnpm search
  *
- * Search lives on the admin router. There is no /api/v1/search, so a public
- * search box is always proxied by your own server, which it would have to be
- * anyway because the engine reads nothing without a token.
+ * This script searches on the admin router, behind a token. The public route,
+ * /api/v1/search/{schema}, answers anyone, but only for the types a tenant
+ * lists as public. Both need a license with the search capability, because at
+ * the free tier the search plugin does not start.
  *
  * It reads the catalog table, which means it only sees content written
  * through POST /api/admin/content. This script writes one entry the other way,

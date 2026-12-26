@@ -8,10 +8,10 @@
 	let sort = $state('newest');
 	let inStockOnly = $state(false);
 
-	// Neither of these could be asked of the engine. It has no sort parameter,
-	// so rows arrive created_at DESC and every other order is the app's own
-	// work. Its filters are exact equality, so "in stock", which means stock
-	// greater than zero, is not a question it can be asked at all.
+	// Both run in the browser over the rows already loaded, so changing the
+	// order or the stock toggle sends no request. The engine could answer both,
+	// with sort=price_cents and filters[stock][gt]=0, but rows arrive
+	// created_at DESC and this page orders and narrows them itself.
 	const visible = $derived.by(() => {
 		const rows = data.products.filter((product) => !inStockOnly || product.stock > 0);
 		if (sort === 'price-asc') return [...rows].sort((a, b) => a.priceCents - b.priceCents);

@@ -99,11 +99,11 @@ async function readAll<T>(
 /**
  * Loads the whole desk, one query per status.
  *
- * filters[] is exact equality and the engine has no negation, so "everything
- * that is not closed" cannot be asked for. Running the exact queries and
- * merging here is the workaround, and it is the cheaper of the two: the
- * alternative is to read every ticket and drop the closed ones in memory,
- * which pulls rows the view is never going to show.
+ * The engine could answer "everything that is not closed" with
+ * filters[status][ne]=closed, but the shared list helper builds equality only,
+ * and the inbox counts every status anyway. One exact query per status, merged
+ * here, reads each ticket once. Reading every ticket and dropping the closed
+ * ones in memory would pull rows the view is never going to show.
  */
 export async function loadInbox(): Promise<Inbox> {
 	const pages = await Promise.all(

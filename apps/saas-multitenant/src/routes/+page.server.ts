@@ -43,8 +43,8 @@ export const load: PageServerLoad = async () => {
 				blocked: Boolean(quota?.blocked_at)
 			};
 		})
-		// The engine has no sort parameter and returns rows created_at DESC.
-		// Alphabetical is what an operations list wants, so it is applied here.
+		// Alphabetical is what an operations list wants, and a name is text,
+		// which no engine sort orders, so it is applied here.
 		.sort((a, b) => a.name.localeCompare(b.name));
 
 	return {

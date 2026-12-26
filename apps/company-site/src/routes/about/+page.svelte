@@ -32,8 +32,8 @@
 <section class="mt-16 border-t border-slate-200 pt-10">
 	<h2 class="text-xl font-semibold tracking-tight">The team</h2>
 	<p class="mt-2 text-slate-600">
-		Ordered by the sort field on each record, because the engine always returns rows newest first
-		and takes no sort parameter.
+		Ordered by the sort field on each record. The engine returns rows newest first unless a list
+		asks for another order, and this page puts them in order itself.
 	</p>
 
 	<ul class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">

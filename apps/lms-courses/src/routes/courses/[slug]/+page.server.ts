@@ -46,8 +46,8 @@ export const actions: Actions = {
 		const course = await getContentBySlug<{ title: string }>(lyeve, COURSES, params.slug);
 		if (!course) error(404, 'No such course');
 
-		// filters are exact equality, and several of them are combined with AND,
-		// which is enough to ask whether this student already holds a place.
+		// Two equality filters, combined with AND, are enough to ask whether
+		// this student already holds a place.
 		const existing = await listContent(lyeve, ENROLLMENTS, {
 			limit: 25,
 			filters: { course_id: course.id, student_email: email }

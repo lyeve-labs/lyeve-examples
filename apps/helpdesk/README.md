@@ -119,8 +119,10 @@ These are real limits, not gaps in the example.
   pointed at it gets a 401 and a broken image. `/media/[id]` is the credential
   boundary. Upload with `POST /api/admin/media` and store the id it returns.
   The seed leaves the field empty.
-- **Search is admin-only.** There is no `/api/v1/search`, so a search box has
-  to be proxied. The blog example shows that path.
+- **Search runs through the admin route here.** It needs a token, so the
+  search box is proxied. The public search route answers only for the types a
+  tenant lists as public, and both need a license with the search capability.
+  The blog example shows the proxied path.
 
 ## Running it
 

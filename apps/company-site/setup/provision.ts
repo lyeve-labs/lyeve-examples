@@ -37,8 +37,8 @@ await applySchemas(client, [
 		fields: [
 			{ name: 'title', field_type: 'text', required: true },
 			{ name: 'slug', field_type: 'text', required: true, indexed: true },
-			// The app groups pages by section to build the footer, and the engine
-			// filters on exact equality, so the column is indexed.
+			// The app groups pages by section to build the footer with an
+			// equality filter on this column, so the column is indexed.
 			{ name: 'section', field_type: 'text', indexed: true },
 			{ name: 'summary', field_type: 'text' },
 			{ name: 'body', field_type: 'text' },
@@ -55,9 +55,9 @@ await applySchemas(client, [
 			{ name: 'location', field_type: 'text' },
 			{ name: 'bio', field_type: 'text' },
 			{ name: 'photo_media_id', field_type: 'text' },
-			// The engine returns rows created_at DESC and takes no sort
-			// parameter, so a running order has to be stored and applied by the
-			// app.
+			// The engine returns rows created_at DESC unless a list asks for
+			// another order, so the running order is stored here. The app
+			// applies it, with the name as a tiebreak.
 			{ name: 'sort_order', field_type: 'number' }
 		]
 	},

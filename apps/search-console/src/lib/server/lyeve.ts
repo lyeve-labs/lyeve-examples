@@ -2,9 +2,11 @@ import { LyeveClient } from '#lib/lyeve/index.ts';
 import * as env from '$app/env/private';
 
 /**
- * The engine has no anonymous read, and search is on the admin router only, so
+ * The console searches through the admin route, which needs a credential, so
  * every query on every page in this app is made by this process with this
- * credential. There is no arrangement in which the browser talks to search.
+ * credential. The engine also answers anonymous searches on its public search
+ * route, but only for the types a tenant lists as public, and this app uses
+ * none of them.
  */
 export const lyeve = new LyeveClient({
 	apiUrl: env.LYEVE_API_URL ?? 'http://localhost:4402',

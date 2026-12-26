@@ -30,7 +30,7 @@ const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 export const load: PageServerLoad = async ({ params }) => {
 	// The engine has no "get by slug" route, so this is a filtered list of one.
-	// filters[] is exact equality, which is all a slug lookup needs.
+	// An equality filter is all a slug lookup needs.
 	const row = await getContentBySlug<ListingData>(lyeve, LISTINGS, params.slug, {
 		populate: ['company']
 	});

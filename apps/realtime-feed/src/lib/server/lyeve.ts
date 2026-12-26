@@ -2,9 +2,11 @@ import { LyeveClient } from '#lib/lyeve/index.ts';
 import * as env from '$app/env/private';
 
 /**
- * The engine has no anonymous read, so the credential lives here and never
- * reaches the browser. That applies to the event stream too: the browser opens
- * an EventSource against this app, and this app opens the engine's stream.
+ * The engine reads anonymously only through its delivery routes, for the types
+ * a tenant marks for public delivery, and this app uses none of them. So the
+ * credential lives here and never reaches the browser. That applies to the
+ * event stream too: the browser opens an EventSource against this app, and
+ * this app opens the engine's stream.
  */
 export const lyeve = new LyeveClient({
 	apiUrl: env.LYEVE_API_URL ?? 'http://localhost:4402',

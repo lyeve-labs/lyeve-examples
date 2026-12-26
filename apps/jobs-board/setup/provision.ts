@@ -36,8 +36,9 @@ await applySchemas(client, [
 			{ name: 'summary', field_type: 'text' },
 			{ name: 'body', field_type: 'text' },
 			{ name: 'location', field_type: 'text' },
-			// Indexed because the board filters on it. filters[] is exact
-			// equality, so the column carries a token and the app owns the label.
+			// Indexed because the board filters on it. The filter is an
+			// equality match, so the column carries a token and the app owns
+			// the label.
 			{ name: 'employment_type', field_type: 'text', indexed: true },
 			{ name: 'salary_min', field_type: 'number' },
 			{ name: 'salary_max', field_type: 'number' },

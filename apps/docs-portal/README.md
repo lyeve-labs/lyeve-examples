@@ -33,10 +33,10 @@ Hierarchical content works on an engine that has no concept of a hierarchy.
 
 A page belongs to a space and, optionally, to another page. Both links are
 plain `belongs_to` relations, and the second one points `docs_pages` at itself.
-The engine stores those edges and nothing more. It cannot return a tree, it
-cannot order a response by anything but the row creation time, and it cannot
-say how many rows matched. Everything a documentation site needs from a
-hierarchy is assembled in the SvelteKit server after one flat read.
+The engine stores those edges and nothing more. It cannot return a tree, its
+sort orders a whole list by one field rather than siblings under a parent, and
+it cannot say how many rows matched. Everything a documentation site needs
+from a hierarchy is assembled in the SvelteKit server after one flat read.
 
 That work is deliberately visible. `src/lib/tree.ts` holds all of it, a hundred
 lines including the comments, and the note above `buildTree` says which engine
@@ -86,11 +86,12 @@ example.
    every page through `readAll` before the tree is built.
 3. **No count and no total.** A list response is a bare JSON array. The page
    count on the landing page is the length of a response, not an aggregate.
-4. **No field projection.** There is no `fields` parameter, so reading the
-   pages of a space returns every body whether the view renders one or not.
-   The page view turns that into an advantage and builds the navigation and
-   the article from a single read. A space with a thousand long pages would
-   want the opposite, and the engine offers no way to ask for it.
+4. **Every field comes back.** The engine narrows rows with `fields=`, and
+   this example does not use it, so reading the pages of a space returns every
+   body whether the view renders one or not. The page view turns that into an
+   advantage and builds the navigation and the article from a single read. A
+   space with a thousand long pages would want the opposite, and would narrow
+   the navigation read with `fields=`.
 5. **Limit is clamped to 25..200.** Smaller requests are served larger, so a
    short list is a slice. Deeper paging is offset paging with no total, and
    the only signal that a page was the last one is that it came back short.

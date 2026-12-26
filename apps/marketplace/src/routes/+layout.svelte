@@ -18,6 +18,7 @@
 
 	<footer class="mx-auto max-w-5xl px-6 py-10 text-sm text-slate-500">
 		Every product, seller and review is stored in LyEve. The browser never talks to the engine:
-		it has no anonymous read, so this server holds the credential and the pages hold the markup.
+		these types are not delivered publicly, so this server holds the credential and the pages hold
+		the markup.
 	</footer>
 </div>

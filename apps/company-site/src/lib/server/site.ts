@@ -150,8 +150,9 @@ export async function pagesInSection(section: string): Promise<Page[]> {
 }
 
 /**
- * The engine returns rows created_at DESC and takes no sort parameter, so the
- * running order the site wants is carried in a field and applied here.
+ * The running order the site wants is carried in a number field. The engine
+ * could sort by it, but the shared list helper sends no sort, so the order is
+ * applied here, with the name as a tiebreak.
  */
 export async function team(): Promise<TeamMember[]> {
 	const rows = await listContent<TeamFields>(lyeve, TEAM, { limit: 200 });

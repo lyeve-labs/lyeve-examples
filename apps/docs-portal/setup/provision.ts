@@ -166,7 +166,7 @@ const pages: SeedPage[] = [
 		parent: null,
 		body: [
 			'The token route exchanges an email and a password for a bearer token. It is one of the few routes that answers without one. The health and readiness probes are the others.',
-			'There is no anonymous read. Every content route requires a token, including a list of published pages, so a browser cannot call the engine directly and a public site has to put a server in front of it. This portal is that server: the browser talks to SvelteKit, and only SvelteKit holds the credential.',
+			'The content routes require a token, including a list of published pages. The engine reads anonymously only through its delivery routes, for the published entries of the types a tenant marks for public delivery. This portal uses none of them, so it puts a server in front of the engine: the browser talks to SvelteKit, and only SvelteKit holds the credential.',
 			'Point a load balancer at /readyz. The route named /api/v1/health sounds public and is not.'
 		].join('\n\n')
 	},
@@ -202,9 +202,9 @@ const pages: SeedPage[] = [
 		parent: 'content-api',
 		body: [
 			'    GET /api/v1/content/docs_pages?limit=200&filters[space_id]=<uuid>',
-			'The limit is clamped to the range 25 to 200. A request for three rows returns twenty five, so a short list is a slice in the caller rather than a smaller request.',
-			'A filter is exact equality. There are no operators, no ranges, no partial matches and no OR, and a filter naming a column the type does not have is rejected.',
-			'Rows come back newest first, ordered by the time they were created. There is no sort parameter. Any other order is applied after the response arrives, which also means it can only order the rows that response contained.'
+			'The limit is clamped to the range 1 to 200, so a request for three rows returns three.',
+			'A filter written filters[col]=value is equality. Written filters[col][op]=value it takes ne, gt, gte, lt, lte, contains, ncontains, in, nin and empty, as the field\'s type allows. Every filter is ANDed with the others, and a filter naming a column the type does not have is rejected.',
+			'Rows come back newest first, ordered by the time they were created. The sort parameter orders by created_at, updated_at or a number or date field, written sort=field or sort=-field, and a text field is a 400. The fields parameter narrows each row to the fields it names.'
 		].join('\n\n')
 	},
 	{
@@ -243,7 +243,7 @@ const pages: SeedPage[] = [
 			'    GET /api/admin/search?q=relations&schema=docs_pages&limit=20',
 			'Search runs over recorded entries rather than the generated tables, so it sees exactly the content that was written through the admin content route and nothing else.',
 			'A hit carries the entry id, the slug, the title and the body as it was stored. The body is the write shape, which is why a relation appears there under its own name while a content read returns it under name_id.',
-			'There is no public search route. A search box on a public site is a request to your own server, which holds the credential and forwards the query.'
+			'The public search route, /api/v1/search/{type}, answers anyone, but only for the types a tenant lists as public. This portal lists none, so its search box is a request to its own server, which holds the credential and forwards the query. Both routes need a license with the search capability.'
 		].join('\n\n')
 	},
 	{

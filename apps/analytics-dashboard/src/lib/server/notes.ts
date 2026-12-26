@@ -42,8 +42,8 @@ function toNote(row: ContentEntry<NoteFields>): Note {
 /**
  * Lists notes newest first.
  *
- * The engine has no sort parameter and always returns created_at DESC, which is
- * the order a timeline wants, so nothing is re-sorted here.
+ * Without a sort parameter the engine returns created_at DESC, which is the
+ * order a timeline wants, so this sends none and nothing is re-sorted here.
  */
 export async function listNotes(limit = 50): Promise<Note[]> {
 	const rows = await listContent<NoteFields>(lyeve, NOTES, { limit });

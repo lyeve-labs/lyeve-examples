@@ -20,11 +20,11 @@ export interface DocNode extends DocPage {
 /**
  * Builds the page tree.
  *
- * The engine has no tree query and no sort parameter. A list request returns
- * one flat page of rows in created_at DESC order, so both the nesting and the
- * ordering are the application's job. Every parent link is resolved against
- * the rows already in hand, which keeps this to a single read instead of one
- * request per level.
+ * The engine has no tree query. A list request returns one flat page of rows,
+ * and a sort orders the whole list by one field, never siblings under their
+ * parent, so both the nesting and the ordering are the application's job.
+ * Every parent link is resolved against the rows already in hand, which keeps
+ * this to a single read instead of one request per level.
  *
  * A parent id that is not in the list becomes a root. That covers a page whose
  * parent sits in another space and a page whose parent was deleted, and it is

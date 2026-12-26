@@ -13,7 +13,7 @@ interface Post {
 
 export const load: PageServerLoad = async ({ params }) => {
 	// There is no "get by slug" route on the engine, so this is a filtered list
-	// of one. filters[] is exact equality, which is all a slug lookup needs.
+	// of one. An equality filter is all a slug lookup needs.
 	const row = await getContentBySlug<Post>(lyeve, POSTS, params.slug, {
 		populate: ['author', 'category']
 	});

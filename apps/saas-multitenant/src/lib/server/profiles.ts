@@ -76,7 +76,7 @@ export async function getProfile(
 	client: LyeveClient,
 	tenantSlug: string
 ): Promise<Profile | null> {
-	// filters[] is exact equality, which is all a lookup by join key needs.
+	// An equality filter is all a lookup by join key needs.
 	const [row] = await listContent<ProfileData>(client, PROFILES, {
 		limit: 25,
 		filters: { tenant_slug: tenantSlug },

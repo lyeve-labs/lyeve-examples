@@ -3,8 +3,8 @@ import type { LayoutServerLoad } from './$types';
 
 /**
  * The footer column is content, not markup, so it is loaded once for every page
- * rather than restated in each route. filters[section] is the engine's only
- * server-side narrowing: exact equality on one column, no operators.
+ * rather than restated in each route. filters[section] narrows the list on the
+ * server, with an equality match on one column.
  */
 export const load: LayoutServerLoad = async () => {
 	const resources = await pagesInSection('resources');
