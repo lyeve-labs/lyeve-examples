@@ -27,11 +27,11 @@ DB="${LYEVE_DB:-postgres}"
 DB_NAME="$PG_DB"
 case "$DB" in
   postgres) DB_CONTAINER="$PG_CONTAINER"; DB_PORT="$PG_PORT" ;;
-  mysql)    DB_CONTAINER="examples-mysql"; DB_PORT="${LYEVE_MYSQL_PORT:-4403}" ;;
-  mssql)    DB_CONTAINER="examples-mssql"; DB_PORT="${LYEVE_MSSQL_PORT:-4404}" ;;
+  mysql)    DB_CONTAINER="lyeve-examples-mysql"; DB_PORT="${LYEVE_MYSQL_PORT:-4403}" ;;
+  mssql)    DB_CONTAINER="lyeve-examples-mssql"; DB_PORT="${LYEVE_MSSQL_PORT:-4404}" ;;
   *) printf 'LYEVE_DB is postgres, mysql or mssql, not %s\n' "$DB" >&2; exit 1 ;;
 esac
-DB_CONTAINERS="$PG_CONTAINER examples-mysql examples-mssql"
+DB_CONTAINERS="$PG_CONTAINER lyeve-examples-mysql lyeve-examples-mssql"
 # A local password only, for databases that listen on this machine. SQL Server
 # refuses a password without upper case, lower case and digits.
 DB_PASSWORD="Examples12345"
