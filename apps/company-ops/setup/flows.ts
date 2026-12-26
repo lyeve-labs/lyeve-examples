@@ -27,7 +27,14 @@ export const triageFlow = {
 	trigger: {
 		type: 'trigger.event',
 		position: { x: 0, y: 160 },
-		config: { kind: 'content', event: 'after_create', schema: 'ops_tickets' }
+		config: {
+			kind: 'content',
+			event: 'after_create',
+			schema: 'ops_tickets',
+			// A ticket written with a category, as a seeded one is, needs no
+			// triage, so a rerun of the seed starts no run.
+			filter: "trigger.data.category not in ['billing', 'account', 'bug', 'how_to']"
+		}
 	},
 	settings: { timeout: '30s', step_timeout: '30s', on_error: 'stop' },
 	nodes: [

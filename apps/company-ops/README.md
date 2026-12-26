@@ -52,14 +52,17 @@ Then provision this example and run it:
     pnpm run setup
     pnpm dev
 
-The desk is on http://localhost:5196. `make setup` at the root provisions it
-along with every other example.
+Setup reads the root `.env` that `make up` wrote, so a clean clone needs no
+other file. The desk is on http://localhost:5196. `make setup` at the root
+provisions it along with every other example and reads the same files.
 
 `setup/provision.ts` is safe to run again. It creates the content types, seeds
 20 knowledge articles, 12 tickets and 30 replies, points the AI plugin at the
-model and publishes the flows. Seeding is skipped when the desk has tickets,
-the provider is updated in place, and each flow's draft is replaced and
-published again.
+model and publishes the flows. Each seed record is written only when its slug
+is missing, so a run that stopped partway carries on where it stopped. A
+ticket written with a category, as every seeded one is, starts no triage, so
+seeding again runs no model. Each flow's draft is replaced and published
+again.
 
 `docker stop examples-ollama` stops the model and keeps the volume, so
 `docker start examples-ollama` brings it back without a second download.
@@ -67,16 +70,19 @@ published again.
 ### Another provider
 
 Any endpoint that speaks the OpenAI chat API works: OpenAI, Azure, OpenRouter,
-Groq, vLLM or LM Studio. Set it in `apps/company-ops/.env` before setup:
+Groq, vLLM or LM Studio. Copy `.env.example` to `apps/company-ops/.env` and
+set the provider there before setup:
 
     AI_BASE_URL=https://api.openai.com/v1
     AI_MODEL=gpt-4o-mini
     AI_API_KEY=<your key>
     AI_ALLOW_PRIVATE=false
 
-Without these, setup uses `http://localhost:11434/v1` with `qwen2.5:3b` and no
-key. The free tier holds one AI provider per tenant, and setup keeps updating
-the one it wrote.
+`pnpm run setup` and `make setup` both read this file first and the root
+`.env` after it, so either one sets the same provider. Without these, the
+first setup adds `http://localhost:11434/v1` with `qwen2.5:3b` and no key. The
+free tier holds one AI provider per tenant. A later setup updates it only
+when this file names a provider, so one you set in the console stays.
 
 The flows send the provider each new ticket's subject, body and requester
 name. A hosted provider then processes that personal data for you, so it needs

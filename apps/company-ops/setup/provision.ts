@@ -3,12 +3,24 @@
  * and the flows that triage a new ticket and draft its reply.
  *
  * Safe to run more than once. Applying a schema that exists is accepted,
- * seeding stops when the desk already has tickets, the provider is updated in
- * place and each flow's draft is replaced and published again.
+ * each seed record is written only when its slug is missing, the provider is
+ * left as it is unless this app's .env names one, and each flow's draft is
+ * replaced and published again.
  */
-import { lyeveFromEnv, applySchemas, belongsTo, listContent, createContent, LyeveError } from '../src/lib/lyeve/index.ts';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { lyeveFromEnv, applySchemas, belongsTo, getContentBySlug, createContent, LyeveError } from '../src/lib/lyeve/index.ts';
 import { articles, tickets } from './seed.ts';
 import { draftFlow, failureFlow, triageFlow, TRIAGE_SLUG } from './flows.ts';
+
+// `pnpm run setup` and a root `make setup` read the same two files: this
+// app's .env, which holds the provider, then the root .env that `make up`
+// writes. A value already in the environment wins, and so does the first file
+// that sets it.
+for (const file of ['../.env', '../../../.env']) {
+	const path = fileURLToPath(new URL(file, import.meta.url));
+	if (existsSync(path)) process.loadEnvFile(path);
+}
 
 const client = lyeveFromEnv();
 
@@ -17,6 +29,9 @@ const REPLIES = 'ops_replies';
 const ARTICLES = 'ops_articles';
 
 const CATEGORIES = ['billing', 'account', 'bug', 'how_to'];
+
+// Ten tickets a minute at three calls each.
+const AI_CALLS_PER_MINUTE = 30;
 
 // A relation emits a foreign key against its target's table, so tickets come
 // before the replies that point at them.
@@ -72,23 +87,26 @@ await applySchemas(client, [
 ]);
 console.log('content types ready');
 
-// Seeding comes before the flows are published. Every ticket written after
-// that starts a triage run, and the seed tickets are triaged already.
-if ((await listContent(client, TICKETS, { limit: 25 })).length > 0) {
-	console.log('desk already seeded');
-} else {
-	for (const article of articles) {
-		await createContent(client, {
-			schema: ARTICLES,
-			slug: article.slug,
-			title: article.title,
-			body: { slug: article.slug, body: article.body, category: article.category }
-		});
-	}
+// Each record is looked up by its slug before it is written, so a run that
+// stopped partway carries on where it stopped. A seeded ticket carries its
+// category, and the triage flow skips a ticket written with one, so seeding
+// starts no run even when the flows are published.
+const added = { articles: 0, tickets: 0, replies: 0 };
+for (const article of articles) {
+	if (await getContentBySlug(client, ARTICLES, article.slug)) continue;
+	await createContent(client, {
+		schema: ARTICLES,
+		slug: article.slug,
+		title: article.title,
+		body: { slug: article.slug, body: article.body, category: article.category }
+	});
+	added.articles++;
+}
 
-	let replyCount = 0;
-	for (const ticket of tickets) {
-		const { id } = await createContent(client, {
+for (const ticket of tickets) {
+	let id = (await getContentBySlug(client, TICKETS, ticket.slug))?.id;
+	if (!id) {
+		({ id } = await createContent(client, {
 			schema: TICKETS,
 			slug: ticket.slug,
 			title: ticket.subject,
@@ -101,28 +119,30 @@ if ((await listContent(client, TICKETS, { limit: 25 })).length > 0) {
 				requester_name: ticket.name,
 				requester_email: ticket.email
 			}
-		});
-		// One at a time, so the thread reads in the order it happened.
-		for (const [i, reply] of ticket.replies.entries()) {
-			const slug = `${ticket.slug}-r${i + 1}`;
-			await createContent(client, {
-				schema: REPLIES,
-				slug,
-				title: `Re: ${ticket.subject}`.slice(0, 200),
-				body: {
-					slug,
-					body: reply.body,
-					author_name: reply.author,
-					author_role: reply.role,
-					state: 'sent',
-					ticket: id
-				}
-			});
-			replyCount++;
-		}
+		}));
+		added.tickets++;
 	}
-	console.log(`seeded ${articles.length} articles, ${tickets.length} tickets and ${replyCount} replies`);
+	// One at a time, so the thread reads in the order it happened.
+	for (const [i, reply] of ticket.replies.entries()) {
+		const slug = `${ticket.slug}-r${i + 1}`;
+		if (await getContentBySlug(client, REPLIES, slug)) continue;
+		await createContent(client, {
+			schema: REPLIES,
+			slug,
+			title: `Re: ${ticket.subject}`.slice(0, 200),
+			body: {
+				slug,
+				body: reply.body,
+				author_name: reply.author,
+				author_role: reply.role,
+				state: 'sent',
+				ticket: id
+			}
+		});
+		added.replies++;
+	}
 }
+console.log(`seed: added ${added.articles} articles, ${added.tickets} tickets and ${added.replies} replies`);
 
 await configureProvider();
 await publishFlow(triageFlow);
@@ -134,20 +154,27 @@ console.log(`flows published: a new ticket now starts ${TRIAGE_SLUG}`);
  * Points the AI plugin at an OpenAI-compatible endpoint. Without settings it
  * is the local model the README starts, which needs no key. The free tier
  * holds one provider per tenant, so the row is found by name and updated
- * rather than added again.
+ * rather than added again. A row that exists is updated only when this app's
+ * .env names a provider, so a rerun keeps one set in the console.
  */
 async function configureProvider(): Promise<void> {
+	const named = ['AI_BASE_URL', 'AI_MODEL', 'AI_API_KEY', 'AI_ALLOW_PRIVATE'].some((key) => process.env[key]);
 	const baseUrl = process.env.AI_BASE_URL || 'http://localhost:11434/v1';
 	const row = {
 		name: 'company-ops',
 		kind: 'openai_compatible',
 		base_url: baseUrl,
 		default_model: process.env.AI_MODEL || 'qwen2.5:3b',
+		// An empty key keeps the one the row holds.
 		api_key: process.env.AI_API_KEY ?? '',
 		// A provider on a loopback or private address is refused unless a
 		// super admin allows it on the row, which is how a local model is
 		// reached. A hosted provider can set this to false.
 		allow_private: process.env.AI_ALLOW_PRIVATE !== 'false',
+		// The public form costs three model calls a ticket. The provider
+		// refuses a call past this many in a minute, so a flood of tickets
+		// fails triage instead of spending on the model.
+		rate_limit_rpm: AI_CALLS_PER_MINUTE,
 		enabled: true,
 		priority: 0,
 		modalities: ['text']
@@ -155,6 +182,10 @@ async function configureProvider(): Promise<void> {
 
 	const list = await client.request<{ data: { id: string; name: string }[] }>('admin', '/api/admin/ai/providers');
 	const ours = list.data.find((p) => p.name === row.name);
+	if (ours && !named) {
+		console.log('AI provider kept as it is: this app\'s .env names none');
+		return;
+	}
 	if (ours) {
 		await client.request('admin', `/api/admin/ai/providers/${ours.id}`, { method: 'PUT', body: JSON.stringify(row) });
 		console.log(`AI provider updated: ${baseUrl} ${row.default_model}`);
