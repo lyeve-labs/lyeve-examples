@@ -58,7 +58,7 @@ round it.
 |---|---|
 | Content types with relations | `setup/provision.ts` |
 | Admin content writes | `setup/provision.ts`, through `createContent` |
-| `filters[]` exact equality | `src/routes/+page.server.ts`, `src/routes/sellers/[slug]/+page.server.ts`, `loadReviews` |
+| `filters[]` equality | `src/routes/+page.server.ts`, `src/routes/sellers/[slug]/+page.server.ts`, `loadReviews` |
 | `populate` on a list read | `loadProducts` in `src/lib/server/catalog.ts` |
 | Media upload | `setup/provision.ts`, through `uploadMedia` |
 | Media download behind a token | `src/routes/media/[id]/+server.ts` |
@@ -89,22 +89,21 @@ are enforced in the app instead: the seed writes no product without a seller.
 Everything in this list is done in the app instead, and the code says so where
 it happens.
 
-- **Sorting.** There is no `sort` or `order` parameter. Rows always come back
-  `created_at DESC`. Price sorting happens in the browser, category names are
-  alphabetised in the load, and sellers are ordered by rating in the load.
-- **Ranges and comparisons.** `filters[]` is exact equality and nothing else.
-  "In stock" means `stock > 0`, which is not an equality, so the browse page
-  filters that in the browser. A price band would be the same problem.
-- **Text matching.** No `LIKE`, no prefix match. Full-text search exists, but
-  only on the admin router, so a public search box has to be proxied by the app.
-  This example does not have one.
+- **Sorting on text.** `sort=` takes `created_at`, `updated_at` and number and
+  date fields, so category names are alphabetized in the load. Price sorting
+  happens in the browser and sellers are ordered by rating in the load.
+- **Prefix match.** `filters[field][contains]=` matches a substring, and there
+  is no prefix match. Full-text search needs a license with the search
+  capability. This example has no search box.
 - **Aggregates.** No counts, no averages, no minimums. The average review score,
   the in-stock count and the "from $X" price on a seller page are all computed
   over rows the app already fetched.
 - **Small pages.** `limit` is clamped to 25 at the bottom and 200 at the top,
   and a list response carries no total and no has-more flag.
-- **Anonymous reads.** Every content route needs a token, so the browser never
-  talks to the engine. This app is the credential boundary.
+- **Anonymous reads of anything but delivered types.** The engine reads
+  anonymously only through its delivery routes, for types marked for public
+  delivery, and this example uses none, so the browser never talks to the
+  engine. This app is the credential boundary.
 - **Public image URLs.** A media record has no URL a browser can use, and the
   engine's download route 401s without a bearer token. `/media/[id]` in this app
   fetches the bytes server-side and streams them back.

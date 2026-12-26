@@ -34,15 +34,17 @@ Two listeners, and the split matters more than it looks:
 | `ADMIN_LISTEN_ADDR` | admin | schemas, content writes, search, media, most plugins |
 | `API_LISTEN_ADDR` | public v1 | content reads, `/api/v1/auth/token` |
 
-## 2. There is no anonymous read
+## 2. Reads need a credential, except delivery
 
 `POST /api/v1/auth/token` and the unauthenticated probes (`/healthz`, `/readyz`)
-are the only doors. Every content and schema route sits behind `requireAuth`.
+answer without one. Every content and schema route sits behind `requireAuth`.
 `/api/v1/health` is **not** public despite the name, so point load balancers at
-`/readyz`.
+`/readyz`. The anonymous read is `GET /api/v1/delivery/{schema}`, which serves
+the published entries of the types a tenant marks for public delivery, and no
+example uses it.
 
-This is the single fact that decides the architecture of every example: a
-browser cannot talk to the engine. Each app is a **backend-for-frontend**: the
+This is the fact that decides the architecture of every example: a browser
+does not talk to the engine. Each app is a **backend-for-frontend**: the
 SvelteKit server holds the credential and the browser only ever talks to
 SvelteKit.
 
@@ -135,9 +137,12 @@ you the slug is free when it is not.
 Returns a **bare JSON array**, with no envelope, no total and no has_more.
 
 - `limit` is clamped to **25..200**. `?limit=3` returns 25 rows. Slice in the app.
-- `filters[col]=value` is exact equality only. There is **no** `sort`, `order`,
-  `fields`, `page` or `status` parameter. Unknown params are ignored silently.
-  Rows always come back `created_at DESC`.
+- `filters[col]=value` is equality. `filters[col][op]=value` takes ne, gt, gte,
+  lt, lte, contains, ncontains, in, nin and empty, as the field's type allows.
+- `sort=col` or `sort=-col` orders by `created_at`, `updated_at` or a number or
+  date field, and a text field is a 400. Without it rows come back
+  `created_at DESC`. There is **no** `order`, `fields`, `page` or `status`
+  parameter. Unknown params are ignored silently.
 - **A relation is filtered by its foreign key, not its field name.**
   `filters[author_id]=<uuid>` narrows the list. `filters[author]=<uuid>` is a
   400, as is any column that does not exist. And because the engine does not
@@ -154,8 +159,11 @@ Ignore it unless you populated.
 
 ## 7. Search
 
-`GET /api/admin/search?q=` on the admin port only. There is no `/api/v1/search`, so a
-public search box is necessarily proxied through the BFF.
+`GET /api/admin/search?q=` on the admin port, with a credential, so the
+examples proxy it through the BFF. `GET /api/v1/search/{schema}?q=` answers
+anyone, for the schemas a tenant lists as public. Both need a license with the
+search capability: at the free tier the search plugin does not start and its
+routes answer 404.
 
 ## 8. Media
 

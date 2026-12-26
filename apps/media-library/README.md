@@ -168,8 +168,9 @@ the value a record is created with is the value it keeps forever. See below.
   `unscannable`, because a missing scanner is not an outage the engine reports.
 - **No required relation.** A photograph with no album is a shape the database
   accepts, because declaring the relation required makes every insert fail.
-- **No sorting, and no page below 25, on the content routes.** Rows arrive
-  `created_at DESC`. An album is sorted oldest-first in this app, in the app.
+- **No page below 25 on the content routes.** Rows arrive `created_at DESC`
+  unless a list asks for `sort=created_at`. An album is sorted oldest-first in
+  this app, in the app.
 
 ## The storage driver
 

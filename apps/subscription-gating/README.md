@@ -67,7 +67,7 @@ the result in its own content type.
 | Schema apply, two content types | `setup/provision.ts` |
 | Content writes through the admin router | `createContent` in `setup/provision.ts` |
 | Content updates through `PUT /api/admin/content/{id}` | `setSubscription` in `src/lib/server/members.ts` |
-| Public reads with `filters[]` exact equality | `findReaderByEmail`, `listArticles` |
+| Public reads with `filters[]` equality | `findReaderByEmail`, `listArticles` |
 | Single-entry read by id | `findReaderById` |
 | License entitlements | `src/lib/server/entitlements.ts`, rendered on `/account` |
 | Media proxy, present but unexercised by the seed | `src/routes/media/[id]/+server.ts` |
@@ -78,19 +78,20 @@ Everything here is a property of the product, not of this example.
 
 - **No card processing of any kind.** See the section above. If you need
   checkout, you integrate the provider yourself and point its webhook here.
-- **No enum field type.** `tier` is a `text` column, and `free` / `member` is a
-  convention the application enforces. The engine will happily store `mmeber`.
-- **No `sort` parameter on any read.** Rows come back `created_at DESC` and
-  nothing else. `listArticles` sorts in the app.
+- **No enum field type.** `tier` is a `text` column with no `options`, and
+  `free` / `member` is a convention the application enforces. The engine will
+  happily store `mmeber`. Listing the values in `options` would make every
+  write check them.
 - **`limit` is clamped to 25..200.** Asking for 8 returns 25. The shared client
   slices for you.
-- **Filters are exact equality with no case folding.** No operators, no ranges,
-  no LIKE. Every email is lower-cased on write and on lookup for that reason
-  alone. Skip it and a provider that capitalizes the local part matches
-  nothing.
-- **No anonymous read.** Every content route sits behind auth, so the browser
-  never talks to the engine. This app is a backend-for-frontend and the
-  credential stays in `src/lib/server/`.
+- **Equality filters do no case folding.** Every email is lower-cased on write
+  and on lookup for that reason alone. Skip it and a provider that capitalizes
+  the local part matches nothing.
+- **Reads need a credential here.** The engine reads anonymously only through
+  its delivery routes, for types marked for public delivery, and gated content
+  is exactly what those routes must not serve. The browser never talks to the
+  engine. This app is a backend-for-frontend and the credential stays in
+  `src/lib/server/`.
 - **`PUT /api/admin/content/{id}` replaces the body, it does not merge it.**
   `setSubscription` reads the entry first and writes it back whole. Sending
   only the changed keys drops the rest and returns 422 for whichever of them

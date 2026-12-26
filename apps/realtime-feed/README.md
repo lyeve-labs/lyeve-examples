@@ -182,10 +182,9 @@ live stream included.
 
 ## What the engine does not do
 
-- **No sorting and no filtering by anything but exact equality.** Every count and
-  every ordering on this board is computed after a full read. `filters[state]=`
-  narrows by state, but "everything not resolved" cannot be asked for, so the
-  board reads all incidents and splits them here.
+- **No counts.** Every count and every ordering on this board is computed
+  after a full read. `filters[state][ne]=resolved` could narrow the read, and
+  this example reads all incidents and splits them here.
 - **No aggregate.** A service's color is the worst severity among its open
   incidents, computed in the page. Nothing below the app knows that an
   unresolved critical incident should turn a service red.

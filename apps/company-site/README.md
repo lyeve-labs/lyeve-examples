@@ -117,11 +117,12 @@ All three are prefixed, because every example in this repo shares one engine.
 
 ## What this example does not do, because the product does not
 
-- **There is no anonymous read.** Every content and schema route sits behind
-  auth, so no page here can be rendered by the browser. This app is a
-  backend-for-frontend and the credential never leaves the server. That is not a
-  stylistic choice.
-- **The contact form has no anonymous route either.** Reading the form,
+- **Reads need a credential here.** The engine reads anonymously only through
+  its delivery routes, for the published entries of types marked for public
+  delivery, and this example uses none of them. No page here is rendered by the
+  browser. This app is a backend-for-frontend and the credential never leaves
+  the server.
+- **The contact form has no anonymous route.** Reading the form,
   writing a submission and listing submissions all need a credential, so the
   form posts to this app's own action and the app writes the record.
 - **No JSON-LD.** The app ships the repo's `script-src 'self'` policy, and
@@ -129,13 +130,12 @@ All three are prefixed, because every example in this repo shares one engine.
   SvelteKit's CSP handling only nonces the scripts it generates itself, not ones
   written in `<svelte:head>`, so structured data would need a relaxed policy or
   a nonce the framework does not expose.
-- **No sort parameter anywhere.** The engine always returns rows `created_at
-  DESC` and ignores `sort`, `order` and `fields` without complaining. The
-  running order of the team and the roles is stored in a `sort_order` field and
-  applied by the app.
-- **Filters are exact equality only.** `filters[department]=Security` works.
-  There is no `LIKE`, no range, no `IN`, and no way to ask for two departments
-  at once. A misspelled department returns an empty list rather than an error.
+- **Order and narrowing are done in the app.** The engine returns rows
+  `created_at DESC` unless asked for `sort=` on a date or number field, and
+  takes operators such as `filters[department][in]=`. This example uses
+  neither. The running order of the team and the roles is stored in a
+  `sort_order` field and applied by the app, and a misspelled department
+  returns an empty list rather than an error.
 - **`limit` is clamped to 25..200.** Asking for three rows returns twenty five.
   The shared helper slices for you when you ask for fewer. The careers teaser on
   the home page reads the whole list, sorts it and takes three, because it needs

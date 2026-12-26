@@ -56,8 +56,9 @@ desk is then one kind of object that one set of rules applies to.
 
 `status` is `open`, `pending` or `closed`, and `priority` is `urgent`, `high`,
 `normal` or `low`. Both are plain text columns. The engine has no enum field
-type, so `src/lib/desk.ts` is the only definition of a valid value and every
-write goes through it.
+type. A text field can list its allowed values in `options`, which every write
+is checked against, and this example sets none, so `src/lib/desk.ts` is the
+only definition of a valid value and every write goes through it.
 
 `requester_email` is text rather than the engine's `email` type on purpose. An
 email column carries a database CHECK constraint on Postgres, and an admin write
@@ -90,13 +91,11 @@ every read. The app validates the address before it writes instead.
 
 These are real limits, not gaps in the example.
 
-- **No negation, no OR, no ranges.** `filters[col]=value` is exact equality.
-  There is no way to ask for "status is not closed", so the Active tab is two
-  exact queries merged in `loadInbox`. The same limit rules out "opened in the
-  last 7 days" and "priority is urgent or high" as server-side queries.
-- **No sort parameter.** Every read comes back `created_at DESC`. A ticket
-  thread reads oldest first, so the app reverses the page, and the queue orders
-  by priority in memory.
+- **The app narrows and orders in memory.** The engine takes
+  `filters[status][ne]=closed`, `filters[priority][in]=` and `sort=created_at`,
+  and this example uses none of them. The Active tab is two exact queries
+  merged in `loadInbox`, a ticket thread is the page reversed, and the queue
+  orders by priority in memory.
 - **No count and no aggregate.** Nothing returns a total, so every number on
   the inbox tabs is a full read of the rows behind it. A desk with real volume
   would keep its counters somewhere that can answer without one.
@@ -107,8 +106,8 @@ These are real limits, not gaps in the example.
   post cannot share a slug, and every example in this repo shares one engine.
   Everything the desk writes is prefixed `desk-` for that reason, and a random
   suffix keeps two tickets with the same subject apart.
-- **No anonymous read.** The public form is public because SvelteKit serves it,
-  not because the engine allows it. Every content route sits behind auth.
+- **The public form goes through the app.** It is public because SvelteKit
+  serves it, and the app writes the ticket with its own credential.
 - **No per-user identity.** The credential belongs to the app, so the desk has
   no idea who is looking at it. The reply form asks who is replying because
   nothing else can tell it. Real deployments put their own sign-in in front and

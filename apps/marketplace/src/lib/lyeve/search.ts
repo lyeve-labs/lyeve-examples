@@ -20,8 +20,10 @@ export interface SearchResponse {
 /**
  * Full-text search.
  *
- * The engine exposes this on the admin router only. There is no `/api/v1`
- * equivalent, so a public search box is necessarily proxied by the app.
+ * This calls the admin route, which needs a credential, so a search box is
+ * proxied by the app. The engine also serves `/api/v1/search/{schema}` to
+ * anyone, for the schemas a tenant lists as public. Both need a license with
+ * the search capability.
  *
  * It reads `sys_content_entries`, which means it only ever sees content written
  * through `createContent`. Entries written to the public v1 endpoint are

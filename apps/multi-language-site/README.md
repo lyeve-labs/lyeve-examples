@@ -40,8 +40,8 @@ Every page of this example, captured from a running stack with its seeded conten
   locales to write to: `PUT /api/admin/localization/locales` accepts a body,
   answers a fixed message and stores nothing. The list lives in
   `src/lib/locales.ts`.
-- **It has no search, no media and no anonymous access.** Every page is rendered
-  by the SvelteKit server, which holds the credential.
+- **It has no search, no media and no anonymous engine reads.** Every page is
+  rendered by the SvelteKit server, which holds the credential.
 
 ## Run it
 

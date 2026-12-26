@@ -147,7 +147,7 @@ round for the one route whose purpose is handing over personal data.
 /api/admin/audit-log` reads `actor`, `action`, `resource_type`, `resource_id`,
 `from`, `to`, `tenant_id`, `limit` and `offset`, and ignores everything else. A
 filter named `resource` or `type` returns the whole log and reads as a filter
-that matched everything. Every one of them is exact equality, so "every
+that matched everything. Every one of them is equality, so "every
 `gdpr.*` action" is not one request: `/audit` filters on
 `resource_type=gdpr_dsar`, which both DSAR handlers file under, and the counters
 on the front page are one request per action name.

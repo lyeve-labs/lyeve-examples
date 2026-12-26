@@ -15,7 +15,11 @@ export interface ListOptions {
 	 */
 	limit?: number;
 	offset?: number;
-	/** Exact equality only. The engine supports no operators, ranges or LIKE. */
+	/**
+	 * Equality on each named field. The engine also takes an operator written
+	 * `filters[field][op]` (ne, gt, gte, lt, lte, contains, ncontains, in, nin
+	 * and empty), which this option does not build.
+	 */
 	filters?: Record<string, string | number | boolean>;
 	/** Field names to inflate from an id into the full related object. */
 	populate?: string[];
@@ -38,8 +42,10 @@ export function buildContentQuery(opts: ListOptions = {}): string {
 }
 
 /**
- * Lists entries newest-first. The engine has no sort parameter and always
- * orders by created_at DESC, so any other ordering is applied here.
+ * Lists entries newest-first, the engine's default order. The engine also
+ * takes `sort=<field>` or `sort=-<field>` on created_at, updated_at and number
+ * and date fields, which this helper does not send, so an app orders the rows
+ * itself.
  */
 export async function listContent<T = Record<string, unknown>>(
 	client: LyeveClient,
