@@ -3,6 +3,11 @@
 # exactly what the engine is run with.
 . "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 stack_secrets
+case "$DB" in
+  postgres) DATABASE_URL="postgres://postgres:postgres@localhost:$DB_PORT/$DB_NAME?sslmode=disable" ;;
+  mysql)    DATABASE_URL="mysql://root:$DB_PASSWORD@tcp(localhost:$DB_PORT)/$DB_NAME" ;;
+  mssql)    DATABASE_URL="sqlserver://sa:$DB_PASSWORD@localhost:$DB_PORT?database=$DB_NAME" ;;
+esac
 cat <<EOF
 APP_ENV=development
 
@@ -12,7 +17,7 @@ APP_ENV=development
 # tenant admin API surface, not request-level isolation.
 MULTI_TENANT=false
 
-DATABASE_URL=postgres://postgres:postgres@localhost:$PG_PORT/$PG_DB?sslmode=disable
+DATABASE_URL=$DATABASE_URL
 ADMIN_LISTEN_ADDR=0.0.0.0:$ADMIN_PORT
 API_LISTEN_ADDR=0.0.0.0:$API_PORT
 

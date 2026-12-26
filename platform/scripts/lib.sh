@@ -20,6 +20,22 @@ API_PORT="${LYEVE_API_PORT:-4402}"
 PG_CONTAINER="lyeve-examples-postgres"
 PG_DB="lyeve_examples"
 
+# The database the engine runs on. LYEVE_DB=mysql runs the stack on MySQL 8.4
+# and LYEVE_DB=mssql on SQL Server 2022. Each has its own container and port,
+# so switching keeps the data of the others.
+DB="${LYEVE_DB:-postgres}"
+DB_NAME="$PG_DB"
+case "$DB" in
+  postgres) DB_CONTAINER="$PG_CONTAINER"; DB_PORT="$PG_PORT" ;;
+  mysql)    DB_CONTAINER="examples-mysql"; DB_PORT="${LYEVE_MYSQL_PORT:-4403}" ;;
+  mssql)    DB_CONTAINER="examples-mssql"; DB_PORT="${LYEVE_MSSQL_PORT:-4404}" ;;
+  *) printf 'LYEVE_DB is postgres, mysql or mssql, not %s\n' "$DB" >&2; exit 1 ;;
+esac
+DB_CONTAINERS="$PG_CONTAINER examples-mysql examples-mssql"
+# A local password only, for databases that listen on this machine. SQL Server
+# refuses a password without upper case, lower case and digits.
+DB_PASSWORD="Examples12345"
+
 ADMIN_EMAIL="${LYEVE_EMAIL:-admin@lyeve.example}"
 ADMIN_PASSWORD="${LYEVE_PASSWORD:-Admin12345678}"
 

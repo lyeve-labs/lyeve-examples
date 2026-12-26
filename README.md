@@ -28,6 +28,13 @@ before it writes anything.
    it stops and names what is missing. The image tag is pinned in
    `platform/scripts/lib.sh`, and `LYEVE_ENGINE_IMAGE` runs another one.
 
+   `make up LYEVE_DB=mysql` runs the engine on MySQL 8.4 on port 4403, and
+   `make up LYEVE_DB=mssql` on SQL Server 2022 on port 4404. Each database
+   has its own container and its own first admin, so switching back keeps
+   the data of the others. Run `make setup` again after a switch, with the
+   same `LYEVE_DB` on every `make up` and `make fresh`. `make down` stops
+   whichever database runs.
+
 2. Read which examples run free. The [table below](#the-examples) marks the
    ones that need a paid capability. Their setup or their pages refuse, and
    the others are not affected.
