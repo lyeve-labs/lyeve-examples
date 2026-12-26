@@ -33,6 +33,11 @@ esac
 
 DB="${2:?usage: perf/bench-stack.sh up <database>}"
 [ -x "$STACK/bin/lyeve" ] || die "no engine binary; run make up LYEVE_ENGINE=source first"
+# The binary is linked with the public key of the license make up wrote. An
+# image boot rewrites stack.env without it, so the license comes from its own
+# file, and without one the engine would measure the free tier in silence.
+[ -f "$STACK/license.env" ] \
+  || die "no development license for the source engine: run make up LYEVE_ENGINE=source with LYEVE_LICENSE_KEY and LICENSE_PUBLIC_KEY_HEX set"
 mkdir -p "$DIR/logs"
 stop_ports
 
@@ -54,7 +59,7 @@ createServer((req, res) => {
 PROXY
 
 (
-  set -a; . "$STACK/stack.env"
+  set -a; . "$STACK/stack.env"; . "$STACK/license.env"
   # A stack.env written before the setup token existed lacks it. This makes
   # sure the engine and the setup call below agree on one value.
   stack_secrets

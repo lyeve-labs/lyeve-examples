@@ -44,7 +44,14 @@ host_facts() {
   # long-running engine keeps serving the build it started with. A figure was
   # once attributed to a commit that had nothing to do with the running process.
   # The binary fingerprint is what actually identifies the thing under test.
-  local engine_commit binary bin_hash bin_built
+  # When make up runs the published image, the image digest identifies it.
+  local engine_commit binary bin_hash bin_built image=none image_digest=none
+  if docker container inspect lyeve-examples-engine >/dev/null 2>&1; then
+    image="$(docker container inspect -f '{{.Config.Image}}' lyeve-examples-engine)"
+    image_digest="$(docker image inspect -f '{{join .RepoDigests " "}}' \
+      "$(docker container inspect -f '{{.Image}}' lyeve-examples-engine)" 2>/dev/null | grep -oE 'sha256:[0-9a-f]{64}' | head -1)"
+    image_digest="${image_digest:-unknown}"
+  fi
   engine_commit="$(git -C "${LYEVE_CORE_SRC:-$REPO/../lyeve-core}" rev-parse --short HEAD 2>/dev/null || echo unknown)"
   binary="$(readlink -f /proc/"$(pgrep -f "$REPO/.stack/bin/lyeve" | head -1)"/exe 2>/dev/null || echo unknown)"
   if [ -f "$binary" ]; then
@@ -60,11 +67,13 @@ host_facts() {
   "kernel": "$(uname -r)",
   "docker": "$(docker --version | sed 's/,.*//')",
   "k6_image": "$K6_IMAGE",
+  "engine_image": "$image",
+  "engine_image_digest": "$image_digest",
   "engine_binary": "$(basename "$binary")",
   "engine_binary_sha256": "$bin_hash",
   "engine_binary_built": "$bin_built",
   "source_checkout_commit": "$engine_commit",
-  "note": "a development machine, not a dedicated reference host; comparable only with other runs recorded here. source_checkout_commit is a hint; engine_binary_sha256 identifies what ran."
+  "note": "a development machine, not a dedicated reference host; comparable only with other runs recorded here. source_checkout_commit is a hint; engine_image_digest or engine_binary_sha256 identifies what ran."
 }
 EOF
 }
@@ -140,7 +149,7 @@ measure() { # measure <layer> <name> <target-url> <k6-script> <extra k6 env...>
     const pct=(x)=>x==null?"-":(x*100).toFixed(2)+"%";
     const ms=(x)=>x==null?"-":x.toFixed(2);
     const breach = rec.thresholds_breached.length ? `${rec.thresholds_breached.length} breached` : "met";
-    console.log(`| ${name} | ${layer} | ${stamp} | ${rec.requests ?? "-"} | ${rec.rate_achieved==null?"-":rec.rate_achieved.toFixed(1)} | ${ms(rec.p50_ms)} | ${ms(rec.p95_ms)} | ${ms(rec.p99_ms)} | ${pct(rec.ok_rate)} | ${breach} | ${host.engine_binary_sha256} |`);
+    console.log(`| ${name} | ${layer} | ${stamp} | ${rec.requests ?? "-"} | ${rec.rate_achieved==null?"-":rec.rate_achieved.toFixed(1)} | ${ms(rec.p50_ms)} | ${ms(rec.p95_ms)} | ${ms(rec.p99_ms)} | ${pct(rec.ok_rate)} | ${breach} | ${host.engine_image_digest && host.engine_image_digest !== "none" ? host.engine_image_digest.slice(7, 19) : host.engine_binary_sha256} |`);
   ' "$summary" "$base.host.json" "$base.json" "$name" "$layer" "$stamp" > "$base.row" || {
     rm -f "$base.row"; warn "$name ($layer): no measured request or an unreadable summary (see $(basename "$base").log); nothing recorded"; return 1; }
 

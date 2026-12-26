@@ -69,13 +69,18 @@ die()  { printf '\033[31mxx\033[0m %s\n' "$*" >&2; exit 1; }
 need() { command -v "$1" >/dev/null 2>&1 || die "$1 is required but not installed"; }
 
 # The engine's log, from the container when the image runs it and from the
-# file the source build writes otherwise.
+# file the source build writes otherwise. Following needs a running engine,
+# because a log file left by an earlier boot describes nothing that runs. A
+# boot that just failed still reads the file it wrote.
 engine_log() {
     if docker container inspect "$ENGINE_CONTAINER" >/dev/null 2>&1; then
         docker logs "$@" "$ENGINE_CONTAINER" 2>&1
-    elif [ "${1:-}" = -f ]; then
+    elif [ "${1:-}" != -f ]; then
+        cat "$STACK/logs/engine.log"
+    elif pgrep -f "$STACK/bin/lyeve" >/dev/null 2>&1; then
         tail -f "$STACK/logs/engine.log"
     else
-        cat "$STACK/logs/engine.log"
+        echo "no engine is running: make up starts one" >&2
+        return 1
     fi
 }

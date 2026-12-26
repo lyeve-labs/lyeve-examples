@@ -32,10 +32,12 @@ CORS_ORIGINS=http://localhost:5173,http://localhost:5174,http://localhost:$ADMIN
 RATE_LIMIT_RPS=0
 TRUSTED_PROXIES=127.0.0.1/32,::1/128
 
-# The login route is rate limited per address, which is right in production and
-# wrong for a machine that seeds thirteen examples in a row. This raises the
-# ceiling for the local stack only. The shared client still backs off and
-# retries a 429, because a real deployment will return one.
+# The engine's public routes carry per-route caps, which are right in
+# production and tight for a machine that seeds every example in a row. This
+# raises those caps for the local stack only. It does not move the sign-in
+# limit, which belongs to the rate-limit plugin's protection (see up.sh). The
+# shared client still backs off and retries a 429, because a real deployment
+# will return one.
 PUBLIC_RATE_LIMITS=POST:/api/admin/auth/login=2000:4000,POST:/api/v1/auth/token=2000:4000
 STORAGE_DRIVER=local
 
