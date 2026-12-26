@@ -9,6 +9,8 @@ starting point, not a feature: it creates two content types and nothing else,
 so moderation, voting and the rule that a visitor's reply waits for a human
 are this app's code. Seeing exactly where that line falls is the point.
 
+It runs at the free tier, on the engine image `make up` starts, with no license.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.
@@ -68,8 +70,8 @@ second run reports it as already applied.
                     author_name, author_email, body, status
     comment_votes   the preset: comment (comment_id), voter_key, value
 
-`forum_topics` is this app's own type. `category` is a plain text column: the
-engine has no enum type and no grouping, so `src/lib/forum.ts` is the only
+`forum_topics` is this app's own type. `category` is a plain text column with
+no `options`, and the engine has no grouping, so `src/lib/forum.ts` is the only
 definition of a valid category and the grouping on the front page is done in
 the app.
 
@@ -83,7 +85,7 @@ orphan its replies. `src/lib/server/comments.ts` owns that convention.
 
 - **Replies as content records.** A reply is written with
   `POST /api/admin/content` like any other record, and read back with
-  `GET /api/v1/content/comments` and three exact-equality filters:
+  `GET /api/v1/content/comments` and three equality filters:
   `target_schema`, `target_id` and `status`. That is a thread read, and the
   same read with `status=pending` is the moderation queue. Because a reply is a
   content record, search and the admin UI see it too.

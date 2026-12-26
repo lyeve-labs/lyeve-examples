@@ -3,6 +3,8 @@
 A consultation booking site for a small clinic. Four practitioners, a week of
 appointment times, and a form that turns one of those times into an appointment.
 
+It runs at the free tier, on the engine image `make up` starts, with no license.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.
@@ -36,8 +38,10 @@ transactional protection against double booking.**
 Concretely:
 
 - A slot is an ordinary content entry with a `state` field holding the text
-  `open`, `held` or `booked`. The engine has no enum type and no check
-  constraint on it, so any other string would be stored just as happily.
+  `open`, `held` or `booked`. The engine has no enum field type. A text field
+  can list its allowed values in `options`, which every write is checked
+  against, and this example sets none, so any other string would be stored
+  just as happily.
 - Nothing expires a hold. There is no TTL on a content field and no scheduler
   that moves a custom field from one value to another, so a slot left in `held`
   stays there until something writes over it.
@@ -153,14 +157,15 @@ requirements instead.
 
 ## Other things the product does not do here
 
-- **No anonymous read.** The engine has no public door, so the browser never
-  talks to it. Every page renders from `+page.server.ts` and the credential
-  stays in `src/lib/server/`.
-- **No sort parameter.** Rows come back `created_at DESC` and nothing else, so
-  the schedule is sorted by `starts_at` in the app after the fetch.
-- **No range filter.** `filters[col]=value` is exact equality. "Upcoming only"
-  is decided in the app over rows it already fetched, which is fine for a
-  four-person clinic and would not be for a chain.
+- **Reads need a credential here.** The engine reads anonymously only through
+  its delivery routes, for types marked for public delivery, and this example
+  uses none. The browser never talks to the engine. Every page renders from
+  `+page.server.ts` and the credential stays in `src/lib/server/`.
+- **Sorting and ranges are done in the app.** The engine takes `sort=` on date
+  fields and `filters[col][gte]=` bounds, and this example uses neither. The
+  schedule is sorted by `starts_at` and "upcoming only" is decided in the app
+  over rows it already fetched, which is fine for a four-person clinic and
+  would not be for a chain.
 - **No aggregate.** "How many hours are free for each practitioner" is a count
   over fetched rows, not a query.
 - **`limit` is clamped to 25..200.** Asking for 3 returns 25. A diary longer

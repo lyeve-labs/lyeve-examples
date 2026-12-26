@@ -9,27 +9,27 @@ importers:
   .:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
 
   apps/analytics-dashboard:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -61,18 +61,18 @@ importers:
   apps/blog:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -104,18 +104,18 @@ importers:
   apps/booking:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -147,18 +147,18 @@ importers:
   apps/cms-migration:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -190,18 +190,18 @@ importers:
   apps/community-forum:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -233,18 +233,18 @@ importers:
   apps/company-site:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -276,18 +276,18 @@ importers:
   apps/docs-portal:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -319,18 +319,18 @@ importers:
   apps/events-ticketing:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -362,18 +362,18 @@ importers:
   apps/graphql-storefront:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -405,11 +405,11 @@ importers:
   apps/headless-node:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@types/node':
         specifier: ^26.6.5
@@ -421,18 +421,18 @@ importers:
   apps/helpdesk:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -464,18 +464,18 @@ importers:
   apps/jobs-board:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -507,18 +507,18 @@ importers:
   apps/lms-courses:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -550,18 +550,18 @@ importers:
   apps/marketplace:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -593,18 +593,18 @@ importers:
   apps/media-library:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -636,18 +636,18 @@ importers:
   apps/mobile-api-backend:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -682,18 +682,18 @@ importers:
   apps/multi-language-site:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -725,18 +725,18 @@ importers:
   apps/newsroom:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -768,18 +768,18 @@ importers:
   apps/privacy-compliance:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -814,18 +814,18 @@ importers:
   apps/realtime-feed:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -857,18 +857,18 @@ importers:
   apps/saas-multitenant:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -900,18 +900,18 @@ importers:
   apps/search-console:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -943,18 +943,18 @@ importers:
   apps/subscription-gating:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -989,18 +989,18 @@ importers:
   apps/webhook-integrations:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
     devDependencies:
       '@lucide/svelte':
         specifier: ^0.577.0
         version: 0.577.0(svelte@5.57.3)
       '@lyeve-labs/ui-kit':
-        specifier: ^0.70.0
-        version: 0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
+        specifier: ^0.74.1
+        version: 0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)
       '@sveltejs/adapter-node':
         specifier: ^6.0.2
         version: 6.0.2(@sveltejs/kit@3.2.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))(svelte@5.57.3)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.5)(jiti@2.7.0)))
@@ -1035,11 +1035,11 @@ importers:
   packages/lyeve:
     dependencies:
       '@lyeve-labs/client':
-        specifier: ^0.3.3
-        version: 0.3.3
+        specifier: ^0.9.0
+        version: 0.9.0
       '@lyeve-labs/client-rest':
-        specifier: ^0.2.0
-        version: 0.2.0(@lyeve-labs/client@0.3.3)
+        specifier: ^0.3.2
+        version: 0.3.2(@lyeve-labs/client@0.9.0)
 
 packages:
 
@@ -1073,18 +1073,18 @@ packages:
     peerDependencies:
       svelte: ^5
 
-  '@lyeve-labs/client-rest@0.2.0':
-    resolution: {integrity: sha512-WAx5UcvW3/P9P73nFTHX15QTbSJj/CPdkj/tw5o+Dvl9ucO3EAOoFALLoxqCuCTlcACRh9U5sSVf61FtBHN6lQ==}
-    engines: {node: '>=20'}
+  '@lyeve-labs/client-rest@0.3.2':
+    resolution: {integrity: sha512-frzEa2gysticVcnDFM48OF8If9BXbNIZqriOgw1hvDzH5LmnhO5G5u6FaQtr6xDAJcUk0IYg1YGxKuYTzNVOUw==}
+    engines: {node: '>=24'}
     peerDependencies:
       '@lyeve-labs/client': '>=0.2.1'
 
-  '@lyeve-labs/client@0.3.3':
-    resolution: {integrity: sha512-kvxIviYErEpiEd6UDvM9NuL8ih/6b0uoYKuW/2eTF5SwnCfGLWQpfhBsSL7C0o6yvTs1W3HjkBYlxV+3uyBvRg==}
-    engines: {node: '>=20'}
+  '@lyeve-labs/client@0.9.0':
+    resolution: {integrity: sha512-PrAkUf95+3iEQmoylW2+n6J5l5i4GqfI9O70AkKTCOajEBtE9bLpVpJmHIBm89GTqix0+762aLwp8TqVYjSTFw==}
+    engines: {node: '>=24'}
 
-  '@lyeve-labs/ui-kit@0.70.0':
-    resolution: {integrity: sha512-k2vvFNfA5znbM+yMwXPeCBhPrbV5bSTF2+AvAzB9SqSLeZzhOFNWelJtYPZkV0wj/GvpwC7vInGhql/b0+yXyA==}
+  '@lyeve-labs/ui-kit@0.74.1':
+    resolution: {integrity: sha512-DpxOPt8nK67Eez4RwdPAP/UT8b7J+ot/v9dcWjYFI1OHAZ58HJDTA91VcHOybCc+KG78zU3fOgXkWP/3htVTdQ==}
     engines: {node: '>=24'}
     peerDependencies:
       '@lucide/svelte': '>=0.511.0 <2'
@@ -1890,13 +1890,13 @@ snapshots:
     dependencies:
       svelte: 5.57.3
 
-  '@lyeve-labs/client-rest@0.2.0(@lyeve-labs/client@0.3.3)':
+  '@lyeve-labs/client-rest@0.3.2(@lyeve-labs/client@0.9.0)':
     dependencies:
-      '@lyeve-labs/client': 0.3.3
+      '@lyeve-labs/client': 0.9.0
 
-  '@lyeve-labs/client@0.3.3': {}
+  '@lyeve-labs/client@0.9.0': {}
 
-  '@lyeve-labs/ui-kit@0.70.0(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)':
+  '@lyeve-labs/ui-kit@0.74.1(@lucide/svelte@0.577.0(svelte@5.57.3))(svelte@5.57.3)(tailwindcss@4.3.3)':
     dependencies:
       '@lucide/svelte': 0.577.0(svelte@5.57.3)
       svelte: 5.57.3

@@ -25,11 +25,12 @@ export interface LyeveConfig {
  * renewed. Both are solved by wrapping `fetch` instead of passing headers: the
  * wrapper resolves the base URL and asks for a live token on every call.
  *
- * The engine also has no anonymous read. Apart from the token endpoint and the
- * health probes, every content route requires authentication, so a browser
- * cannot call it. This holds the credential, and an example exposes only its
- * own routes. Never construct it in code that ships to the client: in SvelteKit
- * that means `+page.server.ts`, `+server.ts` and `hooks.server.ts` only.
+ * The routes it calls need a credential. The engine reads anonymously only
+ * through its delivery routes, for the published entries of the types a
+ * tenant marks for public delivery, and the examples use none of them. This
+ * holds the credential, and an example exposes only its own routes. Never
+ * construct it in code that ships to the client: in SvelteKit that means
+ * `+page.server.ts`, `+server.ts` and `hooks.server.ts` only.
  */
 export class LyeveClient {
 	readonly api: HttpClient;

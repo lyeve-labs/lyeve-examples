@@ -7,6 +7,9 @@ rather than what a GraphQL endpoint is usually assumed to offer.
 
 Read the next section before the rest. The gaps are not small.
 
+It needs a license with the `graphql` capability. At the free tier the GraphQL
+plugin does not start, so setup seeds the catalog and every page fails.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.
@@ -48,9 +51,9 @@ denormalization forced by the transport, not by the domain, and `/graphql` in
 the running app points at them and says so.
 
 **There is no search field.** `/api/admin/search` has no GraphQL counterpart on
-either router. REST has no public search either, so both surfaces need the app
-to proxy it, but a GraphQL client has nothing to proxy to. This example has no
-search page for that reason.
+either router. REST has the admin route and a public route for the schemas a
+tenant lists, both behind the search capability, but a GraphQL client has
+nothing to call. This example has no search page for that reason.
 
 **Draft status is invisible.** A content type declared `with_draft_publish` gets
 a `_status` column, and the REST list adds `(_status = 'published' OR _status IS
@@ -72,9 +75,9 @@ rather than executed here.
 **There is no total and no cursor.** A list field returns a bare list. Neither
 surface offers a count, so neither can page against one.
 
-**Ordering is worse, not merely absent.** Neither surface has a sort parameter.
-REST always returns `created_at DESC`, which is at least an order. A GraphQL
-list field is `ORDER BY id`, which on a UUID primary key is arbitrary. Every
+**Ordering is worse on GraphQL.** REST returns `created_at DESC` by default and
+takes `sort=` on date and number fields. A GraphQL list field has no sort
+argument and is `ORDER BY id`, which on a UUID primary key is arbitrary. Every
 list in this app is sorted in `src/lib/server/storefront.ts` for that reason.
 
 **No media.** Media bytes come from `GET /api/admin/media/{id}/download`, which
@@ -108,12 +111,12 @@ clamped into that range. The REST route clamps to 25..200, so `?limit=3` there
 returns 25 rows and the shared client slices locally. `gql_products(limit: 3)`
 returns three.
 
-Everything else is a draw. `where` is exact equality ANDed across the fields
-given, which is what `filters[]` is, and neither offers an operator, a range or
-a text match. `where` covers a type's scalar fields plus `id`, and omits
-every relation, media and json field. `filters[]` covers all of those and
-`created_at`, `updated_at`, `deleted_at`, `_status` and any relation's foreign
-key besides.
+Filtering favors REST. `where` is exact equality ANDed across the fields given.
+`filters[]` does the same and also takes operators, ranges and a text match
+written `filters[field][op]=`. `where` covers a type's scalar fields plus
+`id`, and omits every relation, media and json field. `filters[]` covers all of
+those and `created_at`, `updated_at`, `deleted_at`, `_status` and any
+relation's foreign key besides.
 
 ## The limits on the endpoint
 

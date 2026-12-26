@@ -3,6 +3,10 @@
 A two space documentation site: nested pages, a navigation tree, previous and
 next links in reading order, and a search box.
 
+It needs a license with the `search` capability for its search page. At the free
+tier the search plugin does not start, so that page fails, and the other pages
+work.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.
@@ -62,7 +66,8 @@ repository shares one engine.
   have.
 - **Offset paging** to read past the 200 row cap, in `readAll()`.
 - **Search**, scoped to `docs_pages` and proxied through the app because the
-  route exists on the admin router only.
+  admin route needs a credential. It needs a license with the search
+  capability.
 - **Media**, proxied at `/media/[id]`. The portal seeds no images, but a
   documentation site grows diagrams and screenshots, and the engine download route
   answers 401 to a browser, so the route is here and wired.
@@ -74,10 +79,11 @@ example.
 
 1. **No tree query.** A list request returns a flat page of rows. Nesting is
    built in `buildTree`.
-2. **No sort parameter.** Rows always arrive newest first. `order_index` is
-   applied in the application, so it can only order the rows a response
-   happened to contain. That is why the space read pulls every page through
-   `readAll` before the tree is built.
+2. **Order is applied to the rows a response holds.** Rows arrive newest
+   first unless a list asks for `sort=` on a date or number field. This
+   example orders by `order_index` in the application, so it can only order
+   the rows a response happened to contain. That is why the space read pulls
+   every page through `readAll` before the tree is built.
 3. **No count and no total.** A list response is a bare JSON array. The page
    count on the landing page is the length of a response, not an aggregate.
 4. **No field projection.** There is no `fields` parameter, so reading the
@@ -100,9 +106,10 @@ example.
 8. **Search scopes to a type, not to a space.** The search route filters by
    content type, status and tags. There is no filter on an arbitrary field, so
    a per space search box means filtering hits after they arrive.
-9. **No anonymous read.** Every content route needs a token, so the browser
-   never talks to the engine. All engine access lives in `src/lib/server/`,
-   and the pages are backend for frontend.
+9. **Reads need a token here.** The engine reads anonymously only through its
+   delivery routes, for types marked for public delivery, and this example
+   uses none. The browser never talks to the engine. All engine access lives
+   in `src/lib/server/`, and the pages are backend for frontend.
 10. **Media needs a token.** Pointing an image tag at the engine download
     route yields 401 and a broken image, which is why `/media/[id]` exists.
 

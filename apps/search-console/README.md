@@ -6,6 +6,9 @@ instant search, reindexing and analytics. Six other examples call
 `GET /api/admin/search?q=` and render the hits. This one uses everything else,
 and most of what it found is a limit rather than a feature.
 
+It needs a license with the `search` capability. At the free tier the search
+plugin does not start, so setup and every page fail.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.
@@ -28,11 +31,12 @@ Every page of this example, captured from a running stack with its seeded conten
 
 ## Read this first
 
-**Search has no public route.** `/api/admin/search` is on the admin router
-behind auth, and there is no `/api/v1` equivalent. Every query on the public
-knowledge base page was made by the SvelteKit server with a credential the
-browser never sees. A public search box is necessarily a proxy, and that is
-architecture rather than preference.
+**Search here runs on the admin route.** `/api/admin/search` is on the admin
+router behind auth. Every query on the public knowledge base page was made by
+the SvelteKit server with a credential the browser never sees. The engine also
+serves `/api/v1/search/{schema}` to anyone, for the schemas a tenant lists as
+public, which this example does not use. Both need a license with the search
+capability.
 
 **Search only sees content written through the admin route.** It reads
 `sys_content_entries`, and only `POST /api/admin/content` puts a row there. An
@@ -268,7 +272,6 @@ ignoring the parameter.
 
 ## What the product does not do
 
-- **No public search route**, so a search box on a public site is a proxy.
 - **No filter on a relation.** The criteria are `q`, `schema`, `status`, `tags`
   and a `published_at` range. The category filter on the front page runs in this
   process over the page that came back, which is why the total stays the

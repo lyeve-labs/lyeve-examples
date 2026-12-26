@@ -4,6 +4,8 @@ The content lifecycle: drafts, publishing, numbered revisions with restore, an
 embargo, and a three-stage review on the review plugin. A public front page that shows only
 published stories, and a desk that shows every story at every status.
 
+It runs at the free tier, on the engine image `make up` starts, with no license.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

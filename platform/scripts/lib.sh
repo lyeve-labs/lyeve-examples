@@ -7,6 +7,11 @@ ENGINE_SRC="${LYEVE_CORE_SRC:-$REPO/../lyeve-core}"
 # A development license comes from LYEVE_LICENSE_KEY and LICENSE_PUBLIC_KEY_HEX
 # in the environment. See up.sh.
 
+# The published engine `make up` runs by default. Moving the examples to a new
+# engine release is this one line.
+ENGINE_IMAGE="${LYEVE_ENGINE_IMAGE:-ghcr.io/lyeve-labs/lyeve-core:0.69.2}"
+ENGINE_CONTAINER="lyeve-examples-engine"
+
 # Ports sit in their own block, clear of the defaults other local development
 # servers and databases commonly use, so this stack can run beside them.
 PG_PORT="${LYEVE_PG_PORT:-4400}"
@@ -62,3 +67,20 @@ warn() { printf '\033[33m!!\033[0m %s\n' "$*" >&2; }
 die()  { printf '\033[31mxx\033[0m %s\n' "$*" >&2; exit 1; }
 
 need() { command -v "$1" >/dev/null 2>&1 || die "$1 is required but not installed"; }
+
+# The engine's log, from the container when the image runs it and from the
+# file the source build writes otherwise. Following needs a running engine,
+# because a log file left by an earlier boot describes nothing that runs. A
+# boot that just failed still reads the file it wrote.
+engine_log() {
+    if docker container inspect "$ENGINE_CONTAINER" >/dev/null 2>&1; then
+        docker logs "$@" "$ENGINE_CONTAINER" 2>&1
+    elif [ "${1:-}" != -f ]; then
+        cat "$STACK/logs/engine.log"
+    elif pgrep -f "$STACK/bin/lyeve" >/dev/null 2>&1; then
+        tail -f "$STACK/logs/engine.log"
+    else
+        echo "no engine is running: make up starts one" >&2
+        return 1
+    fi
+}

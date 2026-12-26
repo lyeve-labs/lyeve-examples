@@ -4,6 +4,10 @@ A four-locale site on the localization plugin: per-entry translations, locale
 fallback with a visible notice, and a translation-status view that edits the
 rows behind it.
 
+It needs a license that allows more than two locales. At the free tier setup
+adds English and German, then stops with `needs a license that allows more than
+2 localization.locales`, and the site serves those two.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.
@@ -40,8 +44,8 @@ Every page of this example, captured from a running stack with its seeded conten
   locales to write to: `PUT /api/admin/localization/locales` accepts a body,
   answers a fixed message and stores nothing. The list lives in
   `src/lib/locales.ts`.
-- **It has no search, no media and no anonymous access.** Every page is rendered
-  by the SvelteKit server, which holds the credential.
+- **It has no search, no media and no anonymous engine reads.** Every page is
+  rendered by the SvelteKit server, which holds the credential.
 
 ## Run it
 

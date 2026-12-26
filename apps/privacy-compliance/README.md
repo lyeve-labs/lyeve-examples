@@ -4,6 +4,10 @@ A privacy desk: data-subject requests come in on a public form, an officer
 verifies who sent them, and export, erasure and the masking rules run from the
 officer view against the engine's own DSAR routes.
 
+It needs a license with the `audit` and `pii-mask` capabilities. At the free
+tier neither plugin starts, so the front page, the audit trail and the masking
+rules fail.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.
@@ -147,7 +151,7 @@ round for the one route whose purpose is handing over personal data.
 /api/admin/audit-log` reads `actor`, `action`, `resource_type`, `resource_id`,
 `from`, `to`, `tenant_id`, `limit` and `offset`, and ignores everything else. A
 filter named `resource` or `type` returns the whole log and reads as a filter
-that matched everything. Every one of them is exact equality, so "every
+that matched everything. Every one of them is equality, so "every
 `gdpr.*` action" is not one request: `/audit` filters on
 `resource_type=gdpr_dsar`, which both DSAR handlers file under, and the counters
 on the front page are one request per action name.

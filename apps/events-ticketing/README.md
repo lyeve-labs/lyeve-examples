@@ -12,7 +12,7 @@ guarantees the app is on the hook for. Read it before lifting any of this.
 Run it from the repo root:
 
 ```bash
-make up                        # build and boot the engine, once
+make up                        # boot the engine, once
 make install                   # dependencies for every example
 make setup                     # provision and seed every example
 make dev-events-ticketing      # http://localhost:5181
@@ -24,6 +24,8 @@ To seed this example on its own, with the stack already up:
 set -a; . ./.env; set +a
 cd apps/events-ticketing && node --experimental-strip-types setup/provision.ts
 ```
+
+It runs at the free tier, on the engine image `make up` starts, with no license.
 
 ## Preview
 
@@ -79,8 +81,8 @@ conditional on the value the first one read.
 | Server-proxied media bytes | `src/routes/media/[id]/+server.ts` |
 
 Every one of those calls happens in `+page.server.ts`, a form action, or
-`src/lib/server/`. The engine has no anonymous read, so the browser never sees
-it and never holds a credential.
+`src/lib/server/`. Those routes need a credential, so the browser never sees
+the engine and never holds one.
 
 ## What the product does not support
 
@@ -107,8 +109,9 @@ Read this section before lifting any of this into something that sells tickets.
   same content type, the admin UI included, bypasses them.
 - **The duplicate check is racy too.** It reads, then writes. Two submissions
   of the same address at the same moment both see no match.
-- **No range or comparison filters.** `filters[col]=value` is exact equality.
-  "Events after today" is not expressible, so the cut happens in the app.
+- **The date cut happens in the app.** The engine takes bounds such as
+  `filters[starts_at][gte]=`, and this example reads every event and decides
+  "events after today" itself.
 - **No aggregate on the read API.** `/api/v1` answers with a bare JSON array:
   no total, no has_more, no count endpoint. The number of registrations for an
   event is the length of a page of rows, and a page holds at most 200.

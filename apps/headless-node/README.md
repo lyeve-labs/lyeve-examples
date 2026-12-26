@@ -22,6 +22,12 @@ src/05-search.ts          search, and the content search cannot see
 src/06-media.ts           upload a file and fetch the bytes back
 ```
 
+Steps 01 to 04 and 06 run at the free tier, on the engine image `make up`
+starts, with no license. Step 05 needs a license with the `search` capability:
+at the free tier the search plugin does not start, so it answers 404. Each step
+signs in, and the free tier allows five sign-ins per address every fifteen
+minutes, so `pnpm tour` can stop at its sixth step with a 429.
+
 ## What this example proves
 
 - The published SDK works, directly, with nothing wrapped around it. It is two
@@ -29,8 +35,9 @@ src/06-media.ts           upload a file and fetch the bytes back
   `@lyeve-labs/client-rest` for typed functions over the routes.
 - The one piece of glue the SDK does not ship, a base URL, is a dozen lines of
   code, and this shows exactly which dozen.
-- The engine has no anonymous read. Everything here is server code because
-  there is no other kind of LyEve client.
+- Everything here is server code, because the routes it calls need a
+  credential. The engine reads anonymously only through its delivery routes,
+  which this example does not call.
 - The rules that decide whether a LyEve application works are engine rules, not
   framework rules. They are the same whether you build on SvelteKit, Express, a
   cron job or nothing at all.
@@ -76,9 +83,8 @@ attached. Everything else in this example is the SDK doing its job.
 
 ## Run it
 
-Boot the engine once from the repo root. It builds from the sibling
-`lyeve-core` checkout, sets up a development license and creates the first admin
-account.
+Boot the engine once from the repo root. It runs the published engine image at
+the free tier and creates the first admin account.
 
 ```sh
 cd /path/to/lyeve-examples
@@ -197,9 +203,10 @@ reactive client-side store has nothing to talk to.
 Honest limits, all of them load-bearing. Each one is demonstrated by the script
 named beside it.
 
-- **No anonymous read at all** (01). Content, schemas, search and media are
-  behind a bearer token. A browser cannot talk to the engine, so every LyEve
-  application is a backend for a frontend, whether or not it wanted to be.
+- **The routes here need a bearer token** (01). Content, schemas, search and
+  media are behind one. The engine reads anonymously only through its delivery
+  routes, for the published entries of types marked for public delivery, so
+  an application that reads anything else is a backend for a frontend.
 - **No refresh on this path** (01). The admin login issues no refresh token to
   a server-side client. A process that outlives its token logs in again.
 - **Logging in is rate limited hard** (01). A seeded rule allows a burst of five
@@ -224,10 +231,14 @@ named beside it.
   share a reader.
 - **No total, and no `has_more`** (04). The offset route answers a bare array.
   The last page is a short page.
-- **No sort parameter** (04). Rows come back `created_at` descending. Any other
-  order is yours to apply, over a page you already hold.
-- **Filters are exact equality on one column** (04). No ranges, no LIKE, no OR,
-  no null test, and no field selection.
+- **Sorting reaches a few fields** (04). Rows come back `created_at`
+  descending unless `sort=` names `created_at`, `updated_at` or a number or
+  date field, with a leading `-` for descending.
+- **Filters take operators, ANDed across fields** (04). `filters[field]=` is
+  equality, and `filters[field][op]=` takes ne, gt, gte, lt, lte, contains,
+  ncontains, in, nin and empty. There is no OR across fields.
+- **`fields=` narrows each row** to the named fields. The entry keeps its id
+  and timestamps, and a name the type lacks is a 400.
 - **Unknown query parameters are ignored in silence** (04). A misspelled filter
   reads as no filter, which is a full page of the wrong rows.
 - **A slug is unique per tenant across every content type at once** (03), not

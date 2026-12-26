@@ -154,7 +154,7 @@ for (const seed of tenantSeeds) {
 	} catch (err) {
 		if (err instanceof LyeveError && err.status === 402) {
 			console.error(
-				`tenant ${slug} refused: this license does not grant tenant provisioning, or its tenant ceiling is reached`
+				`tenant ${slug} refused: ${err.message}`
 			);
 			process.exit(1);
 		}

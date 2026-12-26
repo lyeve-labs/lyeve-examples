@@ -12,6 +12,10 @@ Three pages:
 | `/tenants/<slug>` | One tenant: its keys, a mint form, a revoke action, and a one-shot request that spends the key |
 | `/usage` | Live usage per tenant for a billing period, and the action that freezes it into a snapshot |
 
+It needs a license with the `multitenant-provisioning` capability. At the free
+tier setup creates the plans and stops at the first tenant with `needs a license
+with multitenant_provisioning`.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.
@@ -128,9 +132,6 @@ Everything here was checked against the engine, not inferred from documentation.
 - **No lookup by slug.** `GET /api/admin/tenants/{id}` takes a UUID, while every
   tenant-scoped table keys off the slug. The app routes by slug and pages the
   roster to resolve it.
-- **No sort parameter, anywhere.** Rows come back `created_at DESC`. The
-  alphabetical roster and the largest-bill-first usage table are both sorted in
-  the app.
 - **`GET /api/admin/api-keys/{id}/usage` answers 501.** Per-key metering is not
   available from the key plugin. The usage plugin owns that table and answers at
   `GET /api/admin/usage/api-key/{id}` instead. This example reads tenant-level

@@ -1,6 +1,6 @@
 {
   "app": "booking",
-  "captured": "2026-10-11",
+  "captured": "2026-12-26",
   "viewports": {
     "desktop": {
       "width": 1440,
@@ -24,7 +24,7 @@
     {
       "file": "book-slug.webp",
       "route": "/book/[slug]",
-      "url": "/book/booking-slot-callum-wright-20261012T1630",
+      "url": "/book/booking-slot-callum-wright-20261228T1630",
       "title": "Confirm your appointment",
       "viewport": "desktop"
     },

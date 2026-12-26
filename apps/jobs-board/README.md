@@ -4,6 +4,10 @@ A public job board with a working application form. Fifteen roles from five
 employers, a search box, a contract type filter, and an application that accepts
 a CV file and stores it in the engine's media library.
 
+Browsing and applying run at the free tier, on the engine image `make up`
+starts, with no license. The search box needs a license with the `search`
+capability, and a search fails without it.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.
@@ -24,10 +28,10 @@ Every page of this example, captured from a running stack with its seeded conten
 
 Two things the other examples do not cover together:
 
-1. **Search that a member of the public can use.** Full-text search lives on the
-   admin router. There is no public equivalent, so the search box on the index
-   page is proxied by this app's server, which is the only party holding a
-   credential the engine accepts.
+1. **Search that a member of the public can use.** The search box on the index
+   page calls the admin search route through this app's server, which holds the
+   credential. The engine also serves a public search route for the schemas a
+   tenant lists. Both need a license with the search capability.
 2. **A public write path that carries a file.** An applicant uploads a CV, the
    app puts it in the media library, and the returned media id is recorded on
    the application. Nothing about the upload is anonymous from the engine's
@@ -56,7 +60,7 @@ is for.
 | Three content types, applied in dependency order | `setup/provision.ts` |
 | `belongs_to` relations (listing to employer, application to listing) | `setup/provision.ts` |
 | `populate` to inflate a relation in one round trip | `src/routes/+page.server.ts` |
-| `filters[]` exact-match filtering on an indexed column | `src/routes/+page.server.ts` |
+| `filters[]` equality filtering on an indexed column | `src/routes/+page.server.ts` |
 | Full-text search on the admin router | `src/routes/+page.server.ts` |
 | Writes through `POST /api/admin/content` | `setup/provision.ts`, the apply action |
 | Multipart upload to `POST /api/admin/media` | `src/routes/jobs/[slug]/+page.server.ts` |
@@ -68,19 +72,13 @@ is for.
 Everything below is a limitation of the engine, not of this example. Each one
 changed how the app is written.
 
-- **No anonymous read.** Every page here is server rendered because a browser
-  cannot authenticate to the engine at all.
-- **No public search route.** `GET /api/admin/search` is admin-only, so a public
-  search box always costs you a proxy.
-- **`filters[]` is exact equality and nothing else.** No ranges, no `LIKE`, no
-  OR. That is why the contract type filter works (the column stores a fixed
-  token) and why there is no minimum salary filter (that would need `>=`).
+- **No OR across fields.** `filters[]` takes equality and operators such as
+  `gte` and `contains`, ANDed together. The contract type filter is equality on
+  a column that stores a fixed token. This example has no minimum salary
+  filter, which `filters[salary_min][gte]=` could serve.
 - **No filter on search.** Search takes a query and a schema. When a visitor
   searches and filters at the same time, the contract filter is applied to the
   results after they come back.
-- **No sort parameter.** Rows always arrive `created_at DESC`. Ordering by
-  salary is done in the app, over the rows already fetched, so it is a sort of
-  the page rather than of the table.
 - **No totals and no pages.** A content read returns a bare JSON array with no
   `total` and no `has_more`, and `limit` is clamped to 25..200. The count on the
   index page is the number of rows fetched, not the number that exist.

@@ -8,6 +8,8 @@ content tree on an engine whose relation support only walks one way?**
 
 Runs on port 5182.
 
+It runs at the free tier, on the engine image `make up` starts, with no license.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.
@@ -48,7 +50,7 @@ around, and naming a relation that does not exist is ignored without an error,
 so a typo in `populate` reads as a record with no relations.
 
 The direction that is missing is still reachable, just not through `populate`.
-`filters[col]=value` does exact equality on any column, `module_id` included, so
+`filters[col]=value` does equality on any column, `module_id` included, so
 a parent's children are one filtered list away. That is the whole technique:
 
 1. Fetch the course by slug.
@@ -100,7 +102,7 @@ reserved word makes every later query against it a quoting exercise for no gain.
   relation emits a foreign key against the target's generated table.
 - `belongsTo()` relations, written under the field name and read back under
   `<field>_id`.
-- `filters[col]` exact equality, including several filters combined with AND:
+- `filters[col]` equality, including several filters combined with AND:
   the enroll action asks for an enrollment matching both `course_id` and
   `student_email` before writing a new one.
 - Media upload and retrieval. The seed generates a real PNG cover per course,
@@ -117,20 +119,21 @@ reserved word makes every later query against it a quoting exercise for no gain.
 Everything here was verified against a running engine. None of it is worked
 around silently.
 
-- **No anonymous read.** Every content route sits behind auth, so the browser
-  cannot call the engine. This app is a backend for frontend: the credential
-  lives in `src/lib/server/`, and the browser only ever talks to SvelteKit.
+- **Reads need a credential here.** The engine reads anonymously only through
+  its delivery routes, for types marked for public delivery, and this example
+  uses none. This app is a backend for frontend: the credential lives in
+  `src/lib/server/`, and the browser only ever talks to SvelteKit.
 - **Populate has one direction.** A child can be asked for its parent. A parent
   cannot be asked for its children. These examples declare relations with
   `belongsTo()` only, because a relation marked `required: true` generates a
   second, dead NOT NULL column that no write path ever fills, and every insert
   then fails with a 422 naming nothing.
-- **No set filter.** `filters[module_id]=a,b` returns 422 and
-  `filters[module_id][in]=a` returns 400, so a course with three modules costs
-  three lesson requests. A single IN clause would make it one, and its absence
-  is the real cost of the technique above.
-- **No sort parameter.** Rows always arrive `created_at DESC`. Curriculum order
-  is restored in the app from `sort_order`, which is why that field exists.
+- **One request per module.** A course with three modules costs three lesson
+  requests. The engine takes `filters[module_id][in]=` with each id repeated,
+  which would make it one, and this example has not moved to it.
+- **Curriculum order is restored in the app.** Rows arrive `created_at DESC`
+  unless a list asks for `sort=` on a date or number field. This example sorts
+  by `sort_order` in the app.
 - **No total, no aggregate.** A list response is a bare JSON array with no count
   and no `has_more`. The enrollment figure on a course page is the length of a
   capped page, so a course with more than 200 enrollments would understate it.
@@ -152,9 +155,9 @@ around silently.
   unauthenticated request, so pointing an `<img src>` at it shows a broken
   image. Covers are proxied through `/media/[id]`, which is the credential
   boundary.
-- **Search is on the admin router only.** There is no public search route, so a
-  search box has to be proxied by the app. The `blog` example demonstrates that.
-  This one stays on the read paths the catalog needs.
+- **No search here.** Search needs a license with the search capability. The
+  `blog` example proxies it. This one stays on the read paths the catalog
+  needs.
 
 ## Running it
 

@@ -9,6 +9,9 @@ engine. Every other app here is a backend-for-frontend because a browser cannot
 be given a credential. A native client can be given a key, and a key is the
 credential the engine designs for that.
 
+It needs a license with the `apikey-pro` capability. At the free tier setup
+mints the reader key and then stops with `needs a license with apikey-pro`.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

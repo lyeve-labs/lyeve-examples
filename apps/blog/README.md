@@ -7,6 +7,10 @@ A small publication: a post list, a post page with its author and category
 inflated from relations, and a search box. Roughly two hundred lines of
 application code.
 
+It needs a license with the `search` capability for its search page. At the free
+tier the search plugin does not start, so that page fails, and the other pages
+work.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.
@@ -45,10 +49,12 @@ does this for the list, and `relationId()` and `related()` in the shared client
 hide the asymmetry.
 
 **Search, which is not where you would look for it.** `/api/admin/search` is on
-the admin router, and there is no public equivalent, so `src/routes/search/`
-proxies it. It also only ever sees content written through the admin route,
-which is why `setup/provision.ts` seeds with `createContent` rather than the
-public write endpoint.
+the admin router and needs a credential, so `src/routes/search/` proxies it. The
+engine also has a public route for the schemas a tenant lists, which this
+example does not use. Both need a license with the search capability. Search
+only ever sees content written through the admin route, which is why
+`setup/provision.ts` seeds with `createContent` rather than the public write
+endpoint.
 
 **Media, which a browser cannot fetch.** The engine's download route wants a
 bearer token and answers 401 without one, so an `<img>` pointed at it shows a
@@ -60,9 +66,9 @@ browser asks this app, and this app asks the engine.
 
 ## What the engine does not do
 
-- **No sorting.** Rows arrive `created_at DESC` and nothing else is offered. A
-  blog wants that order anyway, which is the only reason this example gets away
-  with it.
+- **Sorting reaches a few fields.** `sort=` orders by `created_at`,
+  `updated_at` and number and date fields. Rows arrive `created_at DESC` by
+  default, which is the order a blog wants, so this example sends no sort.
 - **No page size below 25.** `?limit=3` returns 25 rows. The shared client asks
   for the floor and slices.
 - **No total.** A list response is a bare array, so there is no count to page
