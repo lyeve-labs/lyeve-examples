@@ -6,10 +6,12 @@ or the benchmark profiles suggest, the engine wins and the difference is noted.
 
 ## 1. Boot
 
-The published container images are not anonymously pullable, so the engine is
-built from the sibling `lyeve-core/` checkout. The license public key must be
-injected at link time. A binary linked without it boots at the free tier, and
-says so only in its log (`license: no public key was linked into this build`).
+`make up` runs the published engine image, which pulls without an account and
+runs at the free tier. The examples that need a paid capability run on an
+engine built from a `lyeve-core/` checkout (`make up LYEVE_ENGINE=source`), and
+there the license public key must be injected at link time. A binary linked
+without it boots at the free tier, and says so only in its log
+(`license: no public key was linked into this build`).
 
     cd cmd/lyeve                   # cmd/lyeve is its own Go module
     go list -deps -f '{{if eq .Name "license"}}{{.ImportPath}}{{end}}' .

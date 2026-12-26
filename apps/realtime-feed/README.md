@@ -4,6 +4,8 @@ A live incident board. The page is server-rendered in full, then kept current by
 one `EventSource` pointed at this app, which holds one upstream connection per
 watched content type to the engine's server-sent events stream.
 
+It runs at the free tier, on the engine image `make up` starts, with no license.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

@@ -5,6 +5,10 @@ requests in. The point of the example is the verification: a webhook receiver
 that does not check the signature is an unauthenticated write endpoint with
 extra steps.
 
+It needs a license with the `webhook-pro` capability. At the free tier setup
+seeds the orders and stops at the inbound endpoint with `needs a license with
+webhook-pro`.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

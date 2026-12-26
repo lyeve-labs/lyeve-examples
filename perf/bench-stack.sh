@@ -32,7 +32,7 @@ case "${1:-}" in
 esac
 
 DB="${2:?usage: perf/bench-stack.sh up <database>}"
-[ -x "$STACK/bin/lyeve" ] || die "no engine binary; run make up first"
+[ -x "$STACK/bin/lyeve" ] || die "no engine binary; run make up LYEVE_ENGINE=source first"
 mkdir -p "$DIR/logs"
 stop_ports
 

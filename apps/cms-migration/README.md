@@ -8,6 +8,9 @@ This is a runbook. The findings below were established by reading the tool's
 source and running it against a live engine, and they are the reason the
 migration here takes three invocations rather than one.
 
+It needs a license with the `search` capability. At the free tier the search
+plugin does not start, so its pages, which search the migrated content, fail.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

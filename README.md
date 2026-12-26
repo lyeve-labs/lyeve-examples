@@ -4,35 +4,33 @@ Runnable applications built on LyEve. Every one boots against a real engine,
 provisions its own content types, seeds its own data, and serves pages you can
 open.
 
-Nothing here is a sketch. The engine is built from source, the recipe every app
-follows was verified by executing it, and the traps that recipe warns about were
-each reproduced before they were written down.
+Nothing here is a sketch. Every example runs against the published engine, the
+recipe every app follows was verified by executing it, and the traps that recipe
+warns about were each reproduced before they were written down.
 
 ## Start here
 
-You need Docker, Go 1.27, Node 26, pnpm 11 (the versions `mise.toml` pins),
-curl, and a checkout of `lyeve-core` beside this repo (or set `LYEVE_CORE_SRC`
-to one). You also need a development license: this repository issues none.
+You need Docker, Node 26, pnpm 11 (the versions `mise.toml` pins) and curl.
 Install with pnpm only. An install through any other package manager stops
 before it writes anything.
 
-1. Export the license and its public key:
-
-       export LYEVE_LICENSE_KEY=<your-license>
-       export LICENSE_PUBLIC_KEY_HEX=<its-public-key>
-
-2. Boot the stack:
+1. Boot the stack:
 
        make up
 
-   It builds the engine and its 53 plugins, starts Postgres on port 4400,
-   starts the engine, creates the first admin and writes `.env` for the apps.
-   The first build takes a few minutes. Later ones come from the Go build
-   cache. It ends with `ok stack is up`, the admin API on
-   `http://localhost:4401` and the public API on `http://localhost:4402`.
-   When Docker, Go, curl, the engine checkout or the license is missing, it
-   stops and names what is missing. It also stops when the engine boots
-   without the license.
+   It pulls the published engine image, starts Postgres on port 4400, starts
+   the engine, creates the first admin and writes `.env` for the apps. The
+   image pulls without an account and runs at the free tier with no license.
+   The engine runs on the host network, which Docker on Linux supports and
+   Docker Desktop supports once host networking is turned on in its settings.
+   It ends with `ok stack is up`, the admin API on `http://localhost:4401` and
+   the public API on `http://localhost:4402`. When Docker or curl is missing,
+   it stops and names what is missing. The image tag is pinned in
+   `platform/scripts/lib.sh`, and `LYEVE_ENGINE_IMAGE` runs another one.
+
+2. Read which examples run free. The [table below](#the-examples) marks the
+   ones that need a paid capability. Their setup or their pages refuse, and
+   the others are not affected.
 
 3. Install the dependencies of every example at once:
 
@@ -43,7 +41,9 @@ before it writes anything.
        make setup
 
    An example that fails does not stop the others. The failures are listed
-   at the end, and the target then fails.
+   at the end, and the target then fails. At the free tier the engine allows
+   five sign-ins per address every fifteen minutes, and every example signs
+   in, so a full run waits for the limit and takes about an hour.
 
 5. Run one app:
 
@@ -58,7 +58,26 @@ before it writes anything.
        make preview
 
    Each built app gets a port from 4700 up. `make preview-stop` stops them,
-   and `make down` stops the engine and the database.
+   and `make down` stops the engine and the database. Each app signs in on
+   its first request, so at the free tier the first page of an app opened
+   after the first five can wait a few minutes for the sign-in limit.
+
+### Building the engine with a license
+
+The examples that need a paid capability run on an engine built from source
+with a development license:
+
+    export LYEVE_LICENSE_KEY=<your-license>
+    export LICENSE_PUBLIC_KEY_HEX=<its-public-key>
+    make up LYEVE_ENGINE=source
+
+This needs Go 1.27 and a `lyeve-core` checkout beside this repo (or set
+`LYEVE_CORE_SRC` to one), with the plugin modules its build needs. It builds
+the engine and its 53 plugins, links the license key into the build and stops
+when the engine boots without the license. The first build takes a few
+minutes. Later ones come from the Go build cache. `LYEVE_ENGINE_BIN` runs a
+binary built elsewhere instead, linked with the same key. This repository
+issues no licenses.
 
 A feature the license lacks does not stop the stack. Its plugin starts without
 it, and only that example's paid routes refuse.
@@ -75,32 +94,38 @@ or from the one `LYEVE_BENCHMARKS` names.
 
 ## The examples
 
-| Example | What it proves |
-|---|---|
-| [blog](apps/blog/) | Relations, `populate`, full-text search, media. The reference implementation. |
-| [docs-portal](apps/docs-portal/) | Hierarchical content and a page tree the app builds itself. |
-| [company-site](apps/company-site/) | A contact form on the schema plugin's forms preset, and a generated sitemap. |
-| [marketplace](apps/marketplace/) | Multi-relation catalog, filtering, and what the engine cannot filter. |
-| [booking](apps/booking/) | Scheduling modeled entirely in the application, and why it is not race-free. |
-| [subscription-gating](apps/subscription-gating/) | Gating content on entitlements and receiving provider webhooks. |
-| [saas-multitenant](apps/saas-multitenant/) | Tenant provisioning, scoped API keys, usage metering. |
-| [helpdesk](apps/helpdesk/) | Ticket status workflow and threaded replies. |
-| [events-ticketing](apps/events-ticketing/) | Capacity as application state. |
-| [lms-courses](apps/lms-courses/) | Three levels of nesting and walking relations upward. |
-| [jobs-board](apps/jobs-board/) | Public submissions with a file upload. |
-| [community-forum](apps/community-forum/) | Threaded discussion and a moderation queue on the schema plugin's comments preset. |
-| [multi-language-site](apps/multi-language-site/) | Per-entry translations, locale fallback and translation status. |
-| [realtime-feed](apps/realtime-feed/) | A live status board pushed over the events stream, with no credential in the browser. |
-| [webhook-integrations](apps/webhook-integrations/) | Deliveries out with the signature verified, and signed requests in. |
-| [privacy-compliance](apps/privacy-compliance/) | Data-subject export and erasure, masking rules, an audit trail. |
-| [mobile-api-backend](apps/mobile-api-backend/) | Scoped API keys, quota and metering, with a non-browser client. |
-| [newsroom](apps/newsroom/) | Drafts, publishing, revisions with restore, and a staged approval on the review plugin. |
-| [cms-migration](apps/cms-migration/) | Migrating in from a CSV export using the real command-line tool. |
-| [search-console](apps/search-console/) | The rest of the search plugin: synonyms, ranking, instant search, reindexing and caller-reported analytics. |
-| [headless-node](apps/headless-node/) | The published SDKs used directly, with no framework. |
-| [graphql-storefront](apps/graphql-storefront/) | The GraphQL transport end to end, and where it is thinner than REST. |
-| [media-library](apps/media-library/) | The media pipeline itself: uploads, folders, variants and storage keys. |
-| [analytics-dashboard](apps/analytics-dashboard/) | A console over the engine's own telemetry, each panel naming its route. |
+| Example | What it proves | Free tier |
+|---|---|---|
+| [blog](apps/blog/) | Relations, `populate`, full-text search, media. The reference implementation. | needs `search` |
+| [docs-portal](apps/docs-portal/) | Hierarchical content and a page tree the app builds itself. | needs `search` |
+| [company-site](apps/company-site/) | A contact form on the schema plugin's forms preset, and a generated sitemap. | runs |
+| [marketplace](apps/marketplace/) | Multi-relation catalog, filtering, and what the engine cannot filter. | runs |
+| [booking](apps/booking/) | Scheduling modeled entirely in the application, and why it is not race-free. | runs |
+| [subscription-gating](apps/subscription-gating/) | Gating content on entitlements and receiving provider webhooks. | runs |
+| [saas-multitenant](apps/saas-multitenant/) | Tenant provisioning, scoped API keys, usage metering. | needs `multitenant_provisioning` |
+| [helpdesk](apps/helpdesk/) | Ticket status workflow and threaded replies. | runs |
+| [events-ticketing](apps/events-ticketing/) | Capacity as application state. | runs |
+| [lms-courses](apps/lms-courses/) | Three levels of nesting and walking relations upward. | runs |
+| [jobs-board](apps/jobs-board/) | Public submissions with a file upload. | needs `search` for its search box |
+| [community-forum](apps/community-forum/) | Threaded discussion and a moderation queue on the schema plugin's comments preset. | runs |
+| [multi-language-site](apps/multi-language-site/) | Per-entry translations, locale fallback and translation status. | needs more than two locales |
+| [realtime-feed](apps/realtime-feed/) | A live status board pushed over the events stream, with no credential in the browser. | runs |
+| [webhook-integrations](apps/webhook-integrations/) | Deliveries out with the signature verified, and signed requests in. | needs `webhook-pro` |
+| [privacy-compliance](apps/privacy-compliance/) | Data-subject export and erasure, masking rules, an audit trail. | needs `audit`, `pii_mask` |
+| [mobile-api-backend](apps/mobile-api-backend/) | Scoped API keys, quota and metering, with a non-browser client. | needs `apikey-pro` |
+| [newsroom](apps/newsroom/) | Drafts, publishing, revisions with restore, and a staged approval on the review plugin. | runs |
+| [cms-migration](apps/cms-migration/) | Migrating in from a CSV export using the real command-line tool. | needs `search` |
+| [search-console](apps/search-console/) | The rest of the search plugin: synonyms, ranking, instant search, reindexing and caller-reported analytics. | needs `search` |
+| [headless-node](apps/headless-node/) | The published SDKs used directly, with no framework. | needs `search` for step 05 |
+| [graphql-storefront](apps/graphql-storefront/) | The GraphQL transport end to end, and where it is thinner than REST. | needs `graphql` |
+| [media-library](apps/media-library/) | The media pipeline itself: uploads, folders, variants and storage keys. | runs |
+| [analytics-dashboard](apps/analytics-dashboard/) | A console over the engine's own telemetry, each panel naming its route. | needs `apianalytics` |
+
+The last column says what the free tier lacks. "runs" means the example works
+on the image `make up` starts. "needs" names the capability a license has to
+carry, and that example's setup or page refuses without it, naming the
+capability where the engine does. The examples marked for `search` use the
+search plugin, which does not start at the free tier, so its routes answer 404.
 
 Each example with pages shows a picture of every page in its README. The
 [gallery](docs/PREVIEWS.md) gathers them and says how they are taken and how to
@@ -140,7 +165,7 @@ credential: content reads and writes, search and media. Without one, the engine
 answers its sign-in routes and health probes, and a few public routes that a
 tenant opens one item at a time. Those serve the published entries of the
 content types it marks for delivery, search over the schemas it lists as
-public, and media files it publishes. The examples use none of them. So the
+public (with a license that carries search), and media files it publishes. The examples use none of them. So the
 SvelteKit server holds the credential, and the browser only ever talks to
 SvelteKit.
 
@@ -159,7 +184,9 @@ Two of them cost an afternoon when missed:
 - An `<img>` pointed at the engine's media download gets a 401, because that
   route needs a credential. Serve images through the app.
 - Sign-in allows five attempts per client IP address every fifteen minutes.
-  `make up` raises that limit on the local stack.
+  `make up LYEVE_ENGINE=source` raises that limit on the local stack, because
+  changing it needs a license with the paid rate limit capability. At the free
+  tier the limit stays, so `make setup` waits between examples.
 
 [docs/APP-TEMPLATE.md](docs/APP-TEMPLATE.md) is the checklist for adding one.
 
@@ -177,7 +204,7 @@ Two of them cost an afternoon when missed:
 `main` holds releases and `dev` collects the work between them. Cut your branch
 from `dev` and open the pull request against `dev`. Both branches take merge
 commits only. `make verify` is the check a change has to pass, and it needs the
-stack from `make up`.
+stack from `make up LYEVE_ENGINE=source`, because its smoke check searches.
 
 ## Honesty
 

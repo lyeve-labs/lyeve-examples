@@ -12,7 +12,7 @@ guarantees the app is on the hook for. Read it before lifting any of this.
 Run it from the repo root:
 
 ```bash
-make up                        # build and boot the engine, once
+make up                        # boot the engine, once
 make install                   # dependencies for every example
 make setup                     # provision and seed every example
 make dev-events-ticketing      # http://localhost:5181
@@ -24,6 +24,8 @@ To seed this example on its own, with the stack already up:
 set -a; . ./.env; set +a
 cd apps/events-ticketing && node --experimental-strip-types setup/provision.ts
 ```
+
+It runs at the free tier, on the engine image `make up` starts, with no license.
 
 ## Preview
 

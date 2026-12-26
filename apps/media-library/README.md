@@ -5,6 +5,8 @@ variants, storage keys, and the record the engine keeps about every file. Where
 the other examples store a media id on an entry and proxy the bytes, this one
 works the pipeline itself.
 
+It runs at the free tier, on the engine image `make up` starts, with no license.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.
@@ -176,7 +178,8 @@ the value a record is created with is the value it keeps forever. See below.
 
 `STORAGE_DRIVER=local`, which is what the examples stack runs. The bytes land
 under `STORAGE_LOCAL_PATH`, which defaults to `./uploads` relative to the
-engine's working directory and in the local setup resolves to `lyeve-core/uploads/`.
+engine's working directory. The local stack sets it to `.stack/uploads/` when it
+runs the image, and the source build leaves the default, `lyeve-core/uploads/`.
 Keys are `<folder>/<uuid>_<sanitized filename>`, and a variant is the original
 key with its extension replaced by `_<preset>.<format>`, so the whole set sits
 beside each other in one directory listing. A file uploaded with the default folder of

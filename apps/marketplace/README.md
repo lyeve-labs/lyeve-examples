@@ -8,6 +8,8 @@ awkward shape: products point at two different content types, reviews point back
 at products, and the browse page needs a filter the engine can do and an order
 it cannot.
 
+It runs at the free tier, on the engine image `make up` starts, with no license.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

@@ -9,6 +9,8 @@ by several people, and moved through a workflow, and every one of those is a
 write. This app is where the engine's write paths, its relation model and the
 narrow edge of its query language all show up at once.
 
+It runs at the free tier, on the engine image `make up` starts, with no license.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

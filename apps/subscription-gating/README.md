@@ -10,6 +10,8 @@ the shipped engine, charges a card, creates a customer, opens a checkout
 session or issues a refund. The example is a subscription-state receiver, and
 the section below says exactly how far the product goes.
 
+It runs at the free tier, on the engine image `make up` starts, with no license.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

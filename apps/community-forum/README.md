@@ -9,6 +9,8 @@ starting point, not a feature: it creates two content types and nothing else,
 so moderation, voting and the rule that a visitor's reply waits for a human
 are this app's code. Seeing exactly where that line falls is the point.
 
+It runs at the free tier, on the engine image `make up` starts, with no license.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

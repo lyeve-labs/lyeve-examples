@@ -6,6 +6,9 @@ instant search, reindexing and analytics. Six other examples call
 `GET /api/admin/search?q=` and render the hits. This one uses everything else,
 and most of what it found is a limit rather than a feature.
 
+It needs a license with the `search` capability. At the free tier the search
+plugin does not start, so setup and every page fail.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

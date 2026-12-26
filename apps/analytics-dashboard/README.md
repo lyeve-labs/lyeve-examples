@@ -4,6 +4,10 @@ An operations console that reads the engine's own telemetry instead of content.
 The other examples in this repository are things you build **with** LyEve. This
 one is a view **of** LyEve.
 
+It needs a license with the `apianalytics` capability for its request panels. At
+the free tier that plugin does not start, so those panels show its route
+answering 404, and the other panels work.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

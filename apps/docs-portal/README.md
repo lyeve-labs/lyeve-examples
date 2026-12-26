@@ -3,6 +3,10 @@
 A two space documentation site: nested pages, a navigation tree, previous and
 next links in reading order, and a search box.
 
+It needs a license with the `search` capability for its search page. At the free
+tier the search plugin does not start, so that page fails, and the other pages
+work.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

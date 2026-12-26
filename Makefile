@@ -10,17 +10,19 @@ help: ## List the targets
 	@grep -hE '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
 
-up: ## Boot postgres and the engine, and create the first admin
-	@bash platform/scripts/up.sh
+# LYEVE_ENGINE=source builds the engine from a lyeve-core checkout with a
+# development license instead of running the published image.
+up: ## Boot postgres and the engine image, and create the first admin (LYEVE_ENGINE=source builds it)
+	@LYEVE_ENGINE="$(LYEVE_ENGINE)" bash platform/scripts/up.sh
 
 fresh: ## Boot with an empty database
-	@bash platform/scripts/up.sh --fresh
+	@LYEVE_ENGINE="$(LYEVE_ENGINE)" bash platform/scripts/up.sh --fresh
 
 down: ## Stop the engine and the database
 	@bash platform/scripts/down.sh
 
 logs: ## Follow the engine log
-	@tail -f .stack/logs/engine.log
+	@bash -c '. platform/scripts/lib.sh && engine_log -f'
 
 print-env: ## Show the environment the engine runs with
 	@bash platform/scripts/env.sh

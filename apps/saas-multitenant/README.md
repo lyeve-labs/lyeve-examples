@@ -12,6 +12,10 @@ Three pages:
 | `/tenants/<slug>` | One tenant: its keys, a mint form, a revoke action, and a one-shot request that spends the key |
 | `/usage` | Live usage per tenant for a billing period, and the action that freezes it into a snapshot |
 
+It needs a license with the `multitenant_provisioning` capability. At the free
+tier setup creates the plans and stops at the first tenant with `needs a license
+with multitenant_provisioning`.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

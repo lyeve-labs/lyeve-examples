@@ -4,6 +4,10 @@ A public job board with a working application form. Fifteen roles from five
 employers, a search box, a contract type filter, and an application that accepts
 a CV file and stores it in the engine's media library.
 
+Browsing and applying run at the free tier, on the engine image `make up`
+starts, with no license. The search box needs a license with the `search`
+capability, and a search fails without it.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

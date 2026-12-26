@@ -8,6 +8,8 @@ content tree on an engine whose relation support only walks one way?**
 
 Runs on port 5182.
 
+It runs at the free tier, on the engine image `make up` starts, with no license.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

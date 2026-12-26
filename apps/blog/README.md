@@ -7,6 +7,10 @@ A small publication: a post list, a post page with its author and category
 inflated from relations, and a search box. Roughly two hundred lines of
 application code.
 
+It needs a license with the `search` capability for its search page. At the free
+tier the search plugin does not start, so that page fails, and the other pages
+work.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

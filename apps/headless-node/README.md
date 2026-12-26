@@ -22,6 +22,12 @@ src/05-search.ts          search, and the content search cannot see
 src/06-media.ts           upload a file and fetch the bytes back
 ```
 
+Steps 01 to 04 and 06 run at the free tier, on the engine image `make up`
+starts, with no license. Step 05 needs a license with the `search` capability:
+at the free tier the search plugin does not start, so it answers 404. Each step
+signs in, and the free tier allows five sign-ins per address every fifteen
+minutes, so `pnpm tour` can stop at its sixth step with a 429.
+
 ## What this example proves
 
 - The published SDK works, directly, with nothing wrapped around it. It is two
@@ -77,9 +83,8 @@ attached. Everything else in this example is the SDK doing its job.
 
 ## Run it
 
-Boot the engine once from the repo root. It builds from the sibling
-`lyeve-core` checkout, sets up a development license and creates the first admin
-account.
+Boot the engine once from the repo root. It runs the published engine image at
+the free tier and creates the first admin account.
 
 ```sh
 cd /path/to/lyeve-examples

@@ -3,6 +3,8 @@
 A consultation booking site for a small clinic. Four practitioners, a week of
 appointment times, and a form that turns one of those times into an appointment.
 
+It runs at the free tier, on the engine image `make up` starts, with no license.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

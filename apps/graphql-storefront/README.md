@@ -7,6 +7,9 @@ rather than what a GraphQL endpoint is usually assumed to offer.
 
 Read the next section before the rest. The gaps are not small.
 
+It needs a license with the `graphql` capability. At the free tier the GraphQL
+plugin does not start, so setup seeds the catalog and every page fails.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

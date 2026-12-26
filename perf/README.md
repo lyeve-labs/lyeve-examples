@@ -26,6 +26,9 @@ make bench APP=blog      # that app's pages
 make bench-all     # every app, both layers
 ```
 
+A profile run (`make bench PROFILE=<id>`) starts a throwaway engine from the
+binary the source build writes, so it needs `make up LYEVE_ENGINE=source`.
+
 Rate and duration are environment variables:
 
 ```bash

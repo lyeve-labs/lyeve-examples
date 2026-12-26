@@ -4,6 +4,10 @@ A four-locale site on the localization plugin: per-entry translations, locale
 fallback with a visible notice, and a translation-status view that edits the
 rows behind it.
 
+It needs a license that allows more than two locales. At the free tier setup
+adds English and German, then stops with `needs a license that allows more than
+2 localization.locales`, and the site serves those two.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.

@@ -8,6 +8,8 @@ headless CMS is usually bought for: editorial pages an author changes without a
 deploy, and a form a stranger can post to. Both go through the engine. Neither
 lets the browser near it.
 
+It runs at the free tier, on the engine image `make up` starts, with no license.
+
 ## Preview
 
 Every page of this example, captured from a running stack with its seeded content.
