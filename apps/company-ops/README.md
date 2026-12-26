@@ -89,6 +89,33 @@ name. A hosted provider then processes that personal data for you, so it needs
 a data processing agreement before real tickets reach it. The local model
 keeps all of it on your machine.
 
+The engine keeps copies of each ticket too, at the free tier:
+
+- **Flow runs**: every step's input and output, which holds the whole ticket
+  with the requester's email address, for 30 days. Set `FLOW_RUN_RETENTION`
+  on the engine to keep them for less, down to `1h`.
+- **AI transcripts**: every prompt and answer, for 30 days. The free tier
+  fixes that window. A tenant admin can turn transcript storage off in the AI
+  settings, and the paid AI capability lets you choose the window.
+- **Request captures**: the request that created the ticket, with its body,
+  for 24 hours. The free tier fixes that window too. An admin can delete one
+  capture, and a paid capture rule keeps a route for as little as an hour.
+
+A data subject's export and erasure cover the flow runs and the transcripts.
+
+### A public form
+
+Anyone can file a ticket, and each ticket costs three model calls. Setup caps
+the provider at 30 calls a minute, so a flood of tickets fails triage rather
+than spending on the model, and each failure reaches error tracking. A hosted
+provider can also take a monthly budget in the console.
+
+The form itself has no limit. The engine sees every ticket arrive from the
+app's own address, so a limit per address there cannot tell one visitor from
+another, and a limit on one route is a paid rate-limit capability. A public
+deployment limits the form per visitor in front of the app, at its proxy or
+load balancer.
+
 A provider on a loopback or private address is refused unless a super admin
 sets `allow_private` on it. That is how the local model is reached, so setup
 sets it unless `AI_ALLOW_PRIVATE=false`. The engine encrypts the key per
@@ -123,6 +150,10 @@ flow plugin's own node types. `setup/flows.ts` holds their definitions.
 | `ops-ticket-triage` | a ticket is created | two `ai.classify` calls choose the category and the priority, `content.upsert` writes both back with the time, and `flow.call` starts the draft without waiting |
 | `ops-ticket-draft` | the triage flow | `content.query` loads every article of the ticket's category, `ai.complete` drafts a reply from them, and `content.upsert` stores it as a draft reply |
 | `ops-triage-failures` | either flow failing | `error_tracking.capture` files the failure with the run id and the node that failed |
+
+Triage starts the draft with `flow.call` because a write made by a flow
+starts no event flow. The flow plugin skips those events on purpose, so a flow
+that writes the record it listens to cannot start itself forever.
 
 The draft is a flow of its own for a measured reason. A flow started by a
 content event runs as a task of the engine's worker pool, and the pool ends
@@ -171,8 +202,11 @@ steps, and the AI plugin's transcripts hold every prompt and answer.
 ## Tour: debugging
 
 About five minutes. Every plugin used here is free. Sign in once and keep
-the token for the whole tour, because the free tier allows five sign-ins per
-address every fifteen minutes:
+the token for the whole tour. On this engine image the rate-limit plugin
+counts every request to the sign-in route, a correct one too, and allows five
+per client address, then one more every three minutes. The engine's own
+lockout is separate and counts only wrong passwords: five for one account
+from one address in 15 minutes, and a correct sign-in gives its attempt back.
 
     TOKEN=$(curl -s localhost:4401/api/admin/auth/login -H 'Content-Type: application/json' \
       -d '{"email":"admin@lyeve.example","password":"Admin12345678"}' | jq -r .token)
