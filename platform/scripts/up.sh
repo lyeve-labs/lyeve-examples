@@ -33,29 +33,60 @@ fi
 mkdir -p "$STACK/bin" "$STACK/logs" "$STACK/jwt"
 
 # database
+#
+# One container per database, named and ported in lib.sh. MySQL and SQL Server
+# are capped at two cores so the stack leaves the machine usable.
 if $FRESH; then
   say "removing the existing database"
-  docker rm -f "$PG_CONTAINER" >/dev/null 2>&1 || true
+  docker rm -f "$DB_CONTAINER" >/dev/null 2>&1 || true
 fi
 
-if ! docker ps --format '{{.Names}}' | grep -qx "$PG_CONTAINER"; then
-  if docker ps -a --format '{{.Names}}' | grep -qx "$PG_CONTAINER"; then
+if ! docker ps --format '{{.Names}}' | grep -qx "$DB_CONTAINER"; then
+  if docker ps -a --format '{{.Names}}' | grep -qx "$DB_CONTAINER"; then
     say "starting the existing database container"
-    docker start "$PG_CONTAINER" >/dev/null
+    docker start "$DB_CONTAINER" >/dev/null
   else
-    say "creating postgres on :$PG_PORT"
-    docker run -d --name "$PG_CONTAINER" -p "$PG_PORT:5432" \
-      -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres -e POSTGRES_DB="$PG_DB" \
-      postgres:16-alpine >/dev/null || die "could not start postgres"
+    say "creating $DB on :$DB_PORT"
+    case "$DB" in
+      postgres) docker run -d --name "$DB_CONTAINER" -p "$DB_PORT:5432" \
+        -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres -e POSTGRES_DB="$DB_NAME" \
+        postgres:16-alpine ;;
+      mysql) docker run -d --name "$DB_CONTAINER" --cpus 2 -p "$DB_PORT:3306" \
+        -e MYSQL_ROOT_PASSWORD="$DB_PASSWORD" -e MYSQL_DATABASE="$DB_NAME" \
+        mysql:8.4 ;;
+      mssql) docker run -d --name "$DB_CONTAINER" --cpus 2 -p "$DB_PORT:1433" \
+        -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD="$DB_PASSWORD" \
+        mcr.microsoft.com/mssql/server:2022-latest ;;
+    esac >/dev/null || die "could not start $DB"
   fi
 fi
 
-for _ in $(seq 1 60); do
-  docker exec "$PG_CONTAINER" pg_isready -U postgres >/dev/null 2>&1 && break
+# MySQL answers on its socket while its first start still initializes, so
+# readiness is a query over TCP, which only the finished server accepts.
+db_ready() {
+  case "$DB" in
+    postgres) docker exec "$DB_CONTAINER" pg_isready -U postgres ;;
+    mysql) docker exec "$DB_CONTAINER" mysql -h127.0.0.1 --protocol=tcp -uroot -p"$DB_PASSWORD" -e 'SELECT 1' "$DB_NAME" ;;
+    mssql) docker exec "$DB_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$DB_PASSWORD" -Q 'SELECT 1' ;;
+  esac >/dev/null 2>&1
+}
+for _ in $(seq 1 90); do
+  db_ready && break
   sleep 1
 done
-docker exec "$PG_CONTAINER" pg_isready -U postgres >/dev/null 2>&1 || die "postgres never became ready"
-ok "postgres ready on :$PG_PORT"
+db_ready || die "$DB never became ready"
+
+# SQL Server starts with no database for the engine, and the engine wants read
+# committed snapshot isolation on before it takes traffic. It logs the
+# statements and runs neither, so the stack runs them here.
+if [ "$DB" = mssql ]; then
+  docker exec "$DB_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$DB_PASSWORD" -b -Q "
+    IF DB_ID('$DB_NAME') IS NULL CREATE DATABASE [$DB_NAME];
+    ALTER DATABASE [$DB_NAME] SET READ_COMMITTED_SNAPSHOT ON WITH ROLLBACK IMMEDIATE;
+    ALTER DATABASE [model] SET READ_COMMITTED_SNAPSHOT ON;" >/dev/null \
+    || die "could not create $DB_NAME on SQL Server"
+fi
+ok "$DB ready on :$DB_PORT"
 
 # Only the source build is linked with a license. The image runs at the free
 # tier and needs neither step.
