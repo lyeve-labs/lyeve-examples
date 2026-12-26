@@ -17,9 +17,8 @@ export const load: PageServerLoad = async ({ url }) => {
 	const cursor = url.searchParams.get('cursor') ?? '';
 
 	// The two reads the same collection offers, side by side. The cursor route
-	// honors a page of four. The offset route clamps the page to twenty-five
-	// and hands back everything.
-	const [page, clamped] = await Promise.all([
+	// honors a limit from 1 to 1000, the offset route from 1 to 200.
+	const [page, offsetRows] = await Promise.all([
 		listByCursor<Notice>(lyeve, NOTICES, { limit: PAGE_SIZE, cursor, populate: ['line'] }),
 		listContent<Notice>(lyeve, NOTICES, { limit: PAGE_SIZE })
 	]);
@@ -41,8 +40,8 @@ export const load: PageServerLoad = async ({ url }) => {
 			createdAt: row.created_at,
 			line: related<{ title: string; mode?: string }>(row.data, 'line')?.title ?? 'Network wide'
 		})),
-		// What the offset route did with the same limit, so the clamp is visible
-		// rather than described.
-		offset: { asked: PAGE_SIZE, got: clamped.length }
+		// What the offset route did with the same limit, shown rather than
+		// described.
+		offset: { asked: PAGE_SIZE, got: offsetRows.length }
 	};
 };

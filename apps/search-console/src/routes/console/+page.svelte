@@ -488,8 +488,8 @@
 				nothing.
 			</p>
 			<p>
-				<strong>Limit.</strong> Both default to 20 and end up capped at 200. Unlike the content
-				route there is no floor, so a page of three is a page of three.
+				<strong>Limit.</strong> Both default to 20 and end up capped at 200, so a page of three
+				is a page of three.
 			</p>
 			<p>
 				<strong>Tenant.</strong> A <code class="rounded bg-slate-100 px-1 py-0.5">tenant_id</code>

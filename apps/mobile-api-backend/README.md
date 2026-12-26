@@ -149,13 +149,13 @@ both: six metered, four in the trail.
 
 **A feed built for a phone.** `/feed` reads
 `GET /api/v1/content/{type}/cursor`, which is not the offset list beside it.
-It honors a page size from 1 to 1000 where the offset route clamps to 25, so a
-page of four is possible for the first time. It answers with
+It honors a page size from 1 to 1000 where the offset route clamps to 1..200.
+It answers with
 `{data, next_cursor}` rather than a bare array. And it orders by row id, which
 is a random UUID: not `created_at`, not `updated_at`. Compare the timestamps on
 the page and they are out of order. That is exactly what a cursor needs and
 exactly not what a newest-first feed needs, so a chronological feed either sorts
-in the app or goes back to the offset route and its floor of 25. It also takes
+in the app or goes back to the offset route. It also takes
 no filters at all.
 
 `next_cursor` is the last row's id, set only when the page came back full, so a

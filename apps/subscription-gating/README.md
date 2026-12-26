@@ -84,8 +84,7 @@ Everything here is a property of the product, not of this example.
   `free` / `member` is a convention the application enforces. The engine will
   happily store `mmeber`. Listing the values in `options` would make every
   write check them.
-- **`limit` is clamped to 25..200.** Asking for 8 returns 25. The shared client
-  slices for you.
+- **`limit` is clamped to 1..200.** Asking for 8 returns eight.
 - **Equality filters do no case folding.** Every email is lower-cased on write
   and on lookup for that reason alone. Skip it and a provider that capitalizes
   the local part matches nothing.

@@ -64,7 +64,7 @@ await createContent(client, {
 });
 
 const listed = await listContent(client, POSTS, { limit: 5 });
-check('listContent honors a limit below the engine floor', listed.length <= 5, `got ${listed.length}`);
+check('listContent honors a limit of five', listed.length <= 5, `got ${listed.length}`);
 
 const bySlug = await getContentBySlug(client, POSTS, `first-post-${suffix}`, { populate: ['author'] });
 check('getContentBySlug finds the entry', bySlug !== null);

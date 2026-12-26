@@ -116,7 +116,7 @@ export interface MediaListing {
  * Lists media, optionally narrowed to one folder.
  *
  * `limit` defaults to 50 and is clamped to 500, which is the engine's page
- * limit rather than the 25..200 clamp the content routes apply. The two are
+ * limit rather than the 1..200 clamp the content routes apply. The two are
  * unrelated and neither is documented in the other's terms.
  */
 export async function listMediaPage(

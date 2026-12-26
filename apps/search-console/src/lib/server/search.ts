@@ -79,8 +79,7 @@ const EMPTY: SearchResponse = { results: [], total: 0, limit: 20, offset: 0, que
  *
  * At least one of q, schema, status or tags is required. All four empty is a
  * 400 rather than a browse of everything. The limit defaults to 20 and is
- * clamped to 200, with no floor, so unlike the content route a page of five is
- * a page of five.
+ * clamped to 200, so a page of five is a page of five.
  *
  * Unknown parameters are ignored in silence. There is no fuzziness, no field
  * selector and no sort: on Postgres the order is rank then updated_at, and

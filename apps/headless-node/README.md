@@ -222,8 +222,8 @@ named beside it.
 - **Content written to `/api/v1/content/{type}` is invisible to search and to
   the admin UI, permanently** (05). No error, no warning, no repair short of
   writing it again through the admin route.
-- **`limit` is clamped to 25..200 on the offset route** (04). Asking for 3
-  returns 25. Smaller pages are a slice in your code.
+- **`limit` is clamped to 1..200 on the offset route** (04). Asking for 3
+  returns 3.
 - **The two list endpoints do not agree** (04). The offset route
   clamps the limit and orders by `created_at` descending. The cursor route at
   `/cursor` honors the limit it is given and walks by id ascending. Which one

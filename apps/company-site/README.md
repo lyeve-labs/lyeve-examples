@@ -138,8 +138,8 @@ All three are prefixed, because every example in this repo shares one engine.
   neither. The running order of the team and the roles is stored in a
   `sort_order` field and applied by the app, and a misspelled department
   returns an empty list rather than an error.
-- **`limit` is clamped to 25..200.** Asking for three rows returns twenty five.
-  The shared helper slices for you when you ask for fewer. The careers teaser on
+- **`limit` is clamped to 1..200.** Asking for three rows returns three. The
+  careers teaser on
   the home page reads the whole list, sorts it and takes three, because it needs
   the site's own order rather than the newest three.
 - **No rate limit and no duplicate window per visitor.** The engine sees one

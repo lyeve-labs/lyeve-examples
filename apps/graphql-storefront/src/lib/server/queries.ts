@@ -61,8 +61,8 @@ export interface ReviewRow {
  * over REST.
  *
  * `limit` on a list field accepts 1 to 500 and is clamped into that range. The
- * REST route clamps to 25..200 instead, so this is the rare place where the
- * GraphQL surface is the more capable of the two.
+ * REST route clamps to 1..200 instead, so a GraphQL page can be the larger of
+ * the two.
  */
 export const CollectionIndex = gql<
 	Record<string, never>,

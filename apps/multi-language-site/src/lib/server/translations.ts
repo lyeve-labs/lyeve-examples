@@ -85,7 +85,7 @@ export async function resolve(entryId: string, locale: string): Promise<Resolved
  *
  * Paginated, and with a different envelope and a different default page size
  * from the content list: `{data, total_count, limit, offset}` with a default
- * limit of 50, against the content route's bare array and floor of 25.
+ * limit of 50, against the content route's bare array and default of 25.
  */
 export async function listTranslations(entryId: string): Promise<Translation[]> {
 	const res = await lyeve.request<{ data: Translation[]; total_count: number }>(

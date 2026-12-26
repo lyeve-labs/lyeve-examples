@@ -9,10 +9,7 @@ export interface ContentEntry<T = Record<string, unknown>> {
 }
 
 export interface ListOptions {
-	/**
-	 * The engine clamps this to 25..200, so a smaller page is served by asking
-	 * for the floor and slicing. Passing `limit: 3` to the engine returns 25.
-	 */
+	/** Rows per page. The engine clamps this to 1..200 and serves 25 when it is absent. */
 	limit?: number;
 	offset?: number;
 	/**
@@ -27,13 +24,12 @@ export interface ListOptions {
 	depth?: number;
 }
 
-const ENGINE_MIN_LIMIT = 25;
+const ENGINE_DEFAULT_LIMIT = 25;
 const ENGINE_MAX_LIMIT = 200;
 
 export function buildContentQuery(opts: ListOptions = {}): string {
 	const q = new URLSearchParams();
-	const want = opts.limit ?? ENGINE_MIN_LIMIT;
-	q.set('limit', String(Math.min(Math.max(want, ENGINE_MIN_LIMIT), ENGINE_MAX_LIMIT)));
+	q.set('limit', String(Math.min(opts.limit ?? ENGINE_DEFAULT_LIMIT, ENGINE_MAX_LIMIT)));
 	if (opts.offset) q.set('offset', String(opts.offset));
 	for (const [k, v] of Object.entries(opts.filters ?? {})) q.set(`filters[${k}]`, String(v));
 	if (opts.populate?.length) q.set('populate', opts.populate.join(','));
@@ -56,8 +52,7 @@ export async function listContent<T = Record<string, unknown>>(
 		'api',
 		`/api/v1/content/${schema}?${buildContentQuery(opts)}`
 	);
-	const list = Array.isArray(rows) ? rows : [];
-	return opts.limit && opts.limit < ENGINE_MIN_LIMIT ? list.slice(0, opts.limit) : list;
+	return Array.isArray(rows) ? rows : [];
 }
 
 export async function getContent<T = Record<string, unknown>>(

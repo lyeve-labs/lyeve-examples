@@ -159,8 +159,7 @@ export async function listReceipts(orderId?: string): Promise<Receipt[]> {
  * The count of receipts.
  *
  * A content list is a bare array with no total, so the number comes from the
- * admin listing, which does carry one. That route also honors a page size
- * below 25, where the public read clamps it up.
+ * admin listing, which does carry one. A page of one is enough to read it.
  */
 export async function countReceipts(): Promise<number> {
 	const page = await lyeve.request<{ total_count: number }>(

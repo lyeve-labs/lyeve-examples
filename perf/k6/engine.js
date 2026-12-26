@@ -10,12 +10,14 @@
 // parameter it does not know, so a wrong filter answers 200 with an unfiltered
 // list. The shapes below are the ones verified by execution:
 //
-//   filters[column]=value    exact equality, and the only filter form
+//   filters[column]=value    equality, and filters[column][op]=value takes an operator
 //   filters[<rel>_id]=<uuid> a relation is filtered by its foreign key
 //   populate=* / depth=N     inflate relations
-//   limit                    clamped to 25..200
-//   no sort parameter        rows are always created_at DESC
-//   GET /api/admin/search    search is on the admin router only
+//   limit                    clamped to 1..200, 25 when absent
+//   sort=col / sort=-col     created_at, updated_at, number and date fields,
+//                            and created_at DESC without it
+//   GET /api/admin/search    search on the admin router, and on
+//                            /api/v1/search/{schema} for public schemas
 import http from 'k6/http';
 import { check } from 'k6';
 import { Trend, Rate, Counter } from 'k6/metrics';

@@ -31,7 +31,7 @@ export interface Topic {
 	startedAt: string;
 }
 
-/** A content list is clamped to 25..200 rows, so this is the largest useful ask. */
+/** A content list is clamped to 1..200 rows, so this is the largest useful ask. */
 const PAGE = 200;
 
 export async function loadTopics(): Promise<Topic[]> {

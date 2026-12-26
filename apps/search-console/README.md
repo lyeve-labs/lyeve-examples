@@ -262,8 +262,7 @@ Both accept `q`, `schema`, `status`, `tags`, `facets`, `published_after`,
 `published_before`, `limit`, `offset` and `highlight`, and nothing else. At
 least one of `q`, `schema`, `status` and `tags` is required: all four empty is a
 400 rather than a browse of everything. `limit` defaults to 20 and is capped at
-200, with no floor, so unlike the content route a page of three is a page of
-three. A `tenant_id` in the body is accepted by the decoder and then overwritten
+200, so a page of three is a page of three. A `tenant_id` in the body is accepted by the decoder and then overwritten
 with the tenant from the request context.
 
 There is no fuzziness parameter, no field selector and no sort. POST is the

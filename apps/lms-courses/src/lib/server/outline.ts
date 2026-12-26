@@ -73,7 +73,7 @@ type LessonData = {
 	duration_minutes?: number;
 };
 
-// The engine clamps limit to 25..200, so 200 is the largest page any of these
+// The engine clamps limit to 1..200, so 200 is the largest page any of these
 // reads can ask for. A course with more than 200 modules, or a module with more
 // than 200 lessons, would need paging through offset.
 const PAGE = 200;

@@ -58,7 +58,7 @@ export interface Reply {
 }
 
 /**
- * The content list ceiling. Lists clamp to 25..200, return a bare array with
+ * The content list ceiling. Lists clamp to 1..200, return a bare array with
  * no total, and always order newest first, so a full read pages until a short
  * page comes back.
  */

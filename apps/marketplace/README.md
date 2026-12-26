@@ -100,7 +100,7 @@ it happens.
 - **Aggregates.** No counts, no averages, no minimums. The average review score,
   the in-stock count and the "from $X" price on a seller page are all computed
   over rows the app already fetched.
-- **Small pages.** `limit` is clamped to 25 at the bottom and 200 at the top,
+- **Bounded pages.** `limit` is clamped to 1 at the bottom and 200 at the top,
   and a list response carries no total and no has-more flag.
 - **Anonymous reads of anything but delivered types.** The engine reads
   anonymously only through its delivery routes, for types marked for public

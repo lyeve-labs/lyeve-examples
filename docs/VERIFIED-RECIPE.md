@@ -138,7 +138,7 @@ you the slug is free when it is not.
 
 Returns a **bare JSON array**, with no envelope, no total and no has_more.
 
-- `limit` is clamped to **25..200**. `?limit=3` returns 25 rows. Slice in the app.
+- `limit` is clamped to **1..200** and defaults to 25. `?limit=3` returns 3 rows.
 - `filters[col]=value` is equality. `filters[col][op]=value` takes ne, gt, gte,
   lt, lte, contains, ncontains, in, nin and empty, as the field's type allows.
 - `sort=col` or `sort=-col` orders by `created_at`, `updated_at` or a number or

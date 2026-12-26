@@ -26,7 +26,7 @@ import {
 	type TicketStatus
 } from '#lib/desk.ts';
 
-/** The engine clamps a page to 25..200 rows, so 200 is the largest useful ask. */
+/** The engine clamps a page to 1..200 rows, so 200 is the largest useful ask. */
 const PAGE = 200;
 
 interface TicketFields {

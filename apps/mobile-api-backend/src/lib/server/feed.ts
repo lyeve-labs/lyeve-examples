@@ -6,8 +6,7 @@ import type { ContentEntry, LyeveClient } from '#lib/lyeve/index.ts';
  * It is the read a phone wants and it behaves nothing like the offset list
  * beside it. Three differences decide whether it is usable:
  *
- *   - `limit` is honored from 1 to 1000. The offset list clamps to 25, so
- *     asking it for four rows returns twenty-five.
+ *   - `limit` is honored from 1 to 1000. The offset list clamps to 1..200.
  *   - Rows come back ordered by id, which is a random UUID. Not created_at,
  *     not updated_at. A feed that has to be newest-first cannot use this route
  *     for the ordering, only for the paging.

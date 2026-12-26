@@ -38,13 +38,12 @@ await run(async () => {
 	row('response shape', 'a bare JSON array, with no total and no has_more');
 	row('order', 'created_at descending, because this read sends no sort');
 
-	section('The limit is not yours to choose');
+	section('A small page');
 	const small = await listContent(ARTICLES, client, 3, 0);
 	row('asked for', 3);
 	row('got back', small.length);
 	note('The offset route clamps limit into 1..200. Ask for 3 and you are served 3.');
-	note('So a page of 3 is a slice in your own code, not a smaller request.');
-	row('sliced to 3', titlesOf(small.slice(0, 3)));
+	row('titles', titlesOf(small));
 
 	section('Offset paging');
 	const first = await listContent(ARTICLES, client, 25, 0);

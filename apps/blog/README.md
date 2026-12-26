@@ -69,8 +69,8 @@ browser asks this app, and this app asks the engine.
 - **Sorting reaches a few fields.** `sort=` orders by `created_at`,
   `updated_at` and number and date fields. Rows arrive `created_at DESC` by
   default, which is the order a blog wants, so this example sends no sort.
-- **No page size below 25.** `?limit=3` returns 25 rows. The shared client asks
-  for the floor and slices.
+- **`limit` is clamped to 1..200.** `?limit=3` returns three rows, and a list
+  with no `limit` returns 25.
 - **No total.** A list response is a bare array, so there is no count to page
   against. Pagination past the first screen is offset paging and a short
   response is how you learn you reached the end.
