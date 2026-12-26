@@ -65,6 +65,19 @@ function parseBody(body: unknown, fallback: string): Parsed {
 		};
 	}
 
+	// A 402 says only that payment is required in `error`. It names the
+	// capability the license lacks in `feature`, or the ceiling it reached in
+	// `cap` and `limit`.
+	const requestId = typeof b.request_id === 'string' ? b.request_id : '';
+	if (b.error === 'payment_required' && typeof b.feature === 'string') {
+		const message = `needs a license with ${b.feature.replace(/^feature:/, '')}`;
+		return { message, code: 'payment_required', requestId, fieldErrors: [] };
+	}
+	if (b.error === 'cap_exceeded' && typeof b.cap === 'string') {
+		const message = `needs a license that allows more than ${String(b.limit)} ${b.cap}`;
+		return { message, code: 'cap_exceeded', requestId, fieldErrors: [] };
+	}
+
 	return {
 		message: typeof b.error === 'string' ? b.error : fallback,
 		code: typeof b.code === 'string' ? b.code : '',
