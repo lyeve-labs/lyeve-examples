@@ -74,7 +74,11 @@ function parseBody(body: unknown, fallback: string): Parsed {
 		return { message, code: 'payment_required', requestId, fieldErrors: [] };
 	}
 	if (b.error === 'cap_exceeded' && typeof b.cap === 'string') {
-		const message = `needs a license that allows more than ${String(b.limit)} ${b.cap}`;
+		// The engine leaves `limit` out for some ceilings, admin seats among them.
+		const message =
+			typeof b.limit === 'number'
+				? `needs a license that allows more than ${b.limit} ${b.cap}`
+				: `needs a license that allows more ${b.cap}`;
 		return { message, code: 'cap_exceeded', requestId, fieldErrors: [] };
 	}
 
