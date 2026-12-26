@@ -15,8 +15,8 @@
     "check": "tsc --noEmit"
   },
   "dependencies": {
-    "@lyeve-labs/client": "^0.3.3",
-    "@lyeve-labs/client-rest": "^0.2.0"
+    "@lyeve-labs/client": "^0.9.0",
+    "@lyeve-labs/client-rest": "^0.3.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",
