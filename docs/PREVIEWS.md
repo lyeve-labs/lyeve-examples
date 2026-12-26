@@ -63,41 +63,42 @@ The first page of every example. Each one links to all of its pages.
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="../apps/community-forum/#preview"><img src="../apps/community-forum/screenshots/home.webp" width="420" alt="community-forum: Lanternfish Community"></a><br><b><a href="../apps/community-forum/">community-forum</a></b>, 4 pages<br>Threaded discussion and a moderation queue on the schema plugin's comments preset.</td>
+    <td width="50%" valign="top"><a href="../apps/company-ops/#preview"><img src="../apps/company-ops/screenshots/home.webp" width="420" alt="company-ops: Inbox"></a><br><b><a href="../apps/company-ops/">company-ops</a></b>, 4 pages<br>A help desk a model triages in flows, with tours of AI, debugging and an agent over MCP.</td>
+  </tr>
+  <tr>
     <td width="50%" valign="top"><a href="../apps/company-site/#preview"><img src="../apps/company-site/screenshots/home.webp" width="420" alt="company-site: Basalt Networks"></a><br><b><a href="../apps/company-site/">company-site</a></b>, 6 pages<br>A contact form on the schema plugin's forms preset, and a generated sitemap.</td>
-  </tr>
-  <tr>
     <td width="50%" valign="top"><a href="../apps/docs-portal/#preview"><img src="../apps/docs-portal/screenshots/home.webp" width="420" alt="docs-portal: Engine Guide"></a><br><b><a href="../apps/docs-portal/">docs-portal</a></b>, 4 pages<br>Hierarchical content and a page tree the app builds itself.</td>
+  </tr>
+  <tr>
     <td width="50%" valign="top"><a href="../apps/events-ticketing/#preview"><img src="../apps/events-ticketing/screenshots/home.webp" width="420" alt="events-ticketing: Northgate Sessions"></a><br><b><a href="../apps/events-ticketing/">events-ticketing</a></b>, 3 pages<br>Capacity as application state.</td>
-  </tr>
-  <tr>
     <td width="50%" valign="top"><a href="../apps/graphql-storefront/#preview"><img src="../apps/graphql-storefront/screenshots/home.webp" width="420" alt="graphql-storefront: Sparrow Cycle Works"></a><br><b><a href="../apps/graphql-storefront/">graphql-storefront</a></b>, 4 pages<br>The GraphQL transport end to end, and where it is thinner than REST.</td>
+  </tr>
+  <tr>
     <td width="50%" valign="top"><a href="../apps/helpdesk/#preview"><img src="../apps/helpdesk/screenshots/home.webp" width="420" alt="helpdesk: Inbox"></a><br><b><a href="../apps/helpdesk/">helpdesk</a></b>, 3 pages<br>Ticket status workflow and threaded replies.</td>
-  </tr>
-  <tr>
     <td width="50%" valign="top"><a href="../apps/jobs-board/#preview"><img src="../apps/jobs-board/screenshots/home.webp" width="420" alt="jobs-board: Harbourside Jobs"></a><br><b><a href="../apps/jobs-board/">jobs-board</a></b>, 2 pages<br>Public submissions with a file upload.</td>
+  </tr>
+  <tr>
     <td width="50%" valign="top"><a href="../apps/lms-courses/#preview"><img src="../apps/lms-courses/screenshots/home.webp" width="420" alt="lms-courses: Meridian Learning"></a><br><b><a href="../apps/lms-courses/">lms-courses</a></b>, 3 pages<br>Three levels of nesting and walking relations upward.</td>
-  </tr>
-  <tr>
     <td width="50%" valign="top"><a href="../apps/marketplace/#preview"><img src="../apps/marketplace/screenshots/home.webp" width="420" alt="marketplace: Longshore Market"></a><br><b><a href="../apps/marketplace/">marketplace</a></b>, 3 pages<br>Multi-relation catalog, filtering, and what the engine cannot filter.</td>
+  </tr>
+  <tr>
     <td width="50%" valign="top"><a href="../apps/media-library/#preview"><img src="../apps/media-library/screenshots/home.webp" width="420" alt="media-library: Plate and Grain"></a><br><b><a href="../apps/media-library/">media-library</a></b>, 5 pages<br>The media pipeline itself: uploads, folders, variants and storage keys.</td>
-  </tr>
-  <tr>
     <td width="50%" valign="top"><a href="../apps/mobile-api-backend/#preview"><img src="../apps/mobile-api-backend/screenshots/home.webp" width="420" alt="mobile-api-backend: API keys"></a><br><b><a href="../apps/mobile-api-backend/">mobile-api-backend</a></b>, 4 pages<br>Scoped API keys, quota and metering, with a non-browser client.</td>
+  </tr>
+  <tr>
     <td width="50%" valign="top"><a href="../apps/multi-language-site/#preview"><img src="../apps/multi-language-site/screenshots/locale.webp" width="420" alt="multi-language-site: Kestrel Press Museum"></a><br><b><a href="../apps/multi-language-site/">multi-language-site</a></b>, 4 pages<br>Per-entry translations, locale fallback and translation status.</td>
-  </tr>
-  <tr>
     <td width="50%" valign="top"><a href="../apps/newsroom/#preview"><img src="../apps/newsroom/screenshots/home.webp" width="420" alt="newsroom: The Meridian"></a><br><b><a href="../apps/newsroom/">newsroom</a></b>, 5 pages<br>Drafts, publishing, revisions with restore, and a staged approval on the review plugin.</td>
+  </tr>
+  <tr>
     <td width="50%" valign="top"><a href="../apps/privacy-compliance/#preview"><img src="../apps/privacy-compliance/screenshots/home.webp" width="420" alt="privacy-compliance: Privacy desk"></a><br><b><a href="../apps/privacy-compliance/">privacy-compliance</a></b>, 7 pages<br>Data-subject export and erasure, masking rules, an audit trail.</td>
-  </tr>
-  <tr>
     <td width="50%" valign="top"><a href="../apps/realtime-feed/#preview"><img src="../apps/realtime-feed/screenshots/home.webp" width="420" alt="realtime-feed: Meridian Platform Status"></a><br><b><a href="../apps/realtime-feed/">realtime-feed</a></b>, 2 pages<br>A live status board pushed over the events stream, with no credential in the browser.</td>
+  </tr>
+  <tr>
     <td width="50%" valign="top"><a href="../apps/saas-multitenant/#preview"><img src="../apps/saas-multitenant/screenshots/home.webp" width="420" alt="saas-multitenant: Tenants"></a><br><b><a href="../apps/saas-multitenant/">saas-multitenant</a></b>, 3 pages<br>Tenant provisioning, scoped API keys, usage metering.</td>
-  </tr>
-  <tr>
     <td width="50%" valign="top"><a href="../apps/search-console/#preview"><img src="../apps/search-console/screenshots/home.webp" width="420" alt="search-console: Operations knowledge base"></a><br><b><a href="../apps/search-console/">search-console</a></b>, 4 pages<br>The rest of the search plugin: synonyms, ranking, instant search, reindexing and caller-reported analytics.</td>
-    <td width="50%" valign="top"><a href="../apps/subscription-gating/#preview"><img src="../apps/subscription-gating/screenshots/home.webp" width="420" alt="subscription-gating: Cold Path"></a><br><b><a href="../apps/subscription-gating/">subscription-gating</a></b>, 2 pages<br>Gating content on entitlements and receiving provider webhooks.</td>
   </tr>
   <tr>
+    <td width="50%" valign="top"><a href="../apps/subscription-gating/#preview"><img src="../apps/subscription-gating/screenshots/home.webp" width="420" alt="subscription-gating: Cold Path"></a><br><b><a href="../apps/subscription-gating/">subscription-gating</a></b>, 2 pages<br>Gating content on entitlements and receiving provider webhooks.</td>
     <td width="50%" valign="top"><a href="../apps/webhook-integrations/#preview"><img src="../apps/webhook-integrations/screenshots/home.webp" width="420" alt="webhook-integrations: Webhook endpoints"></a><br><b><a href="../apps/webhook-integrations/">webhook-integrations</a></b>, 5 pages<br>Deliveries out with the signature verified, and signed requests in.</td>
   </tr>
 </table>

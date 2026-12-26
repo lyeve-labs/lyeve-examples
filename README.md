@@ -100,6 +100,7 @@ or from the one `LYEVE_BENCHMARKS` names.
 |---|---|---|
 | [blog](apps/blog/) | Relations, `populate`, full-text search, media. The reference implementation. | needs `search` |
 | [docs-portal](apps/docs-portal/) | Hierarchical content and a page tree the app builds itself. | needs `search` |
+| [company-ops](apps/company-ops/) | A help desk a model triages in flows, with tours of AI, debugging and an agent over MCP. | runs |
 | [company-site](apps/company-site/) | A contact form on the schema plugin's forms preset, and a generated sitemap. | runs |
 | [marketplace](apps/marketplace/) | Multi-relation catalog, filtering, and what the engine cannot filter. | runs |
 | [booking](apps/booking/) | Scheduling modeled entirely in the application, and why it is not race-free. | runs |
