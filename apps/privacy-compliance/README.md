@@ -4,7 +4,7 @@ A privacy desk: data-subject requests come in on a public form, an officer
 verifies who sent them, and export, erasure and the masking rules run from the
 officer view against the engine's own DSAR routes.
 
-It needs a license with the `audit` and `pii_mask` capabilities. At the free
+It needs a license with the `audit` and `pii-mask` capabilities. At the free
 tier neither plugin starts, so the front page, the audit trail and the masking
 rules fail.
 

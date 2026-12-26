@@ -236,8 +236,9 @@ named beside it.
   date field, with a leading `-` for descending.
 - **Filters take operators, ANDed across fields** (04). `filters[field]=` is
   equality, and `filters[field][op]=` takes ne, gt, gte, lt, lte, contains,
-  ncontains, in, nin and empty. There is no OR across fields and no field
-  selection.
+  ncontains, in, nin and empty. There is no OR across fields.
+- **`fields=` narrows each row** to the named fields. The entry keeps its id
+  and timestamps, and a name the type lacks is a 400.
 - **Unknown query parameters are ignored in silence** (04). A misspelled filter
   reads as no filter, which is a full page of the wrong rows.
 - **A slug is unique per tenant across every content type at once** (03), not

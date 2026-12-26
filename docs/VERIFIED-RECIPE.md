@@ -143,8 +143,11 @@ Returns a **bare JSON array**, with no envelope, no total and no has_more.
   lt, lte, contains, ncontains, in, nin and empty, as the field's type allows.
 - `sort=col` or `sort=-col` orders by `created_at`, `updated_at` or a number or
   date field, and a text field is a 400. Without it rows come back
-  `created_at DESC`. There is **no** `order`, `fields`, `page` or `status`
-  parameter. Unknown params are ignored silently.
+  `created_at DESC`. There is **no** `order`, `page` or `status` parameter.
+  Unknown params are ignored silently.
+- `fields=title,slug` narrows each row's data to the named fields. The entry
+  keeps `id`, `created_at` and `updated_at` whatever the list says. A name the
+  type lacks, or one the caller cannot read, is a 400.
 - **A relation is filtered by its foreign key, not its field name.**
   `filters[author_id]=<uuid>` narrows the list. `filters[author]=<uuid>` is a
   400, as is any column that does not exist. And because the engine does not

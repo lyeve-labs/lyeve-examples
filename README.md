@@ -21,8 +21,8 @@ before it writes anything.
    It pulls the published engine image, starts Postgres on port 4400, starts
    the engine, creates the first admin and writes `.env` for the apps. The
    image pulls without an account and runs at the free tier with no license.
-   The engine runs on the host network, which Docker on Linux supports and
-   Docker Desktop supports once host networking is turned on in its settings.
+   The engine runs on the host network, and the stack is checked on Linux
+   only.
    It ends with `ok stack is up`, the admin API on `http://localhost:4401` and
    the public API on `http://localhost:4402`. When Docker or curl is missing,
    it stops and names what is missing. The image tag is pinned in
@@ -79,8 +79,10 @@ minutes. Later ones come from the Go build cache. `LYEVE_ENGINE_BIN` runs a
 binary built elsewhere instead, linked with the same key. This repository
 issues no licenses.
 
-A feature the license lacks does not stop the stack. Its plugin starts without
-it, and only that example's paid routes refuse.
+A feature the license lacks does not stop the stack. A plugin outside the
+free set, such as search, graphql, audit or pii-mask, does not start, so its
+routes answer 404. A plugin that does start refuses only its paid routes, with
+a 402 that names the capability.
 
 Measuring is a choice rather than a sweep:
 
@@ -102,7 +104,7 @@ or from the one `LYEVE_BENCHMARKS` names.
 | [marketplace](apps/marketplace/) | Multi-relation catalog, filtering, and what the engine cannot filter. | runs |
 | [booking](apps/booking/) | Scheduling modeled entirely in the application, and why it is not race-free. | runs |
 | [subscription-gating](apps/subscription-gating/) | Gating content on entitlements and receiving provider webhooks. | runs |
-| [saas-multitenant](apps/saas-multitenant/) | Tenant provisioning, scoped API keys, usage metering. | needs `multitenant_provisioning` |
+| [saas-multitenant](apps/saas-multitenant/) | Tenant provisioning, scoped API keys, usage metering. | needs `multitenant-provisioning` |
 | [helpdesk](apps/helpdesk/) | Ticket status workflow and threaded replies. | runs |
 | [events-ticketing](apps/events-ticketing/) | Capacity as application state. | runs |
 | [lms-courses](apps/lms-courses/) | Three levels of nesting and walking relations upward. | runs |
@@ -111,7 +113,7 @@ or from the one `LYEVE_BENCHMARKS` names.
 | [multi-language-site](apps/multi-language-site/) | Per-entry translations, locale fallback and translation status. | needs more than two locales |
 | [realtime-feed](apps/realtime-feed/) | A live status board pushed over the events stream, with no credential in the browser. | runs |
 | [webhook-integrations](apps/webhook-integrations/) | Deliveries out with the signature verified, and signed requests in. | needs `webhook-pro` |
-| [privacy-compliance](apps/privacy-compliance/) | Data-subject export and erasure, masking rules, an audit trail. | needs `audit`, `pii_mask` |
+| [privacy-compliance](apps/privacy-compliance/) | Data-subject export and erasure, masking rules, an audit trail. | needs `audit`, `pii-mask` |
 | [mobile-api-backend](apps/mobile-api-backend/) | Scoped API keys, quota and metering, with a non-browser client. | needs `apikey-pro` |
 | [newsroom](apps/newsroom/) | Drafts, publishing, revisions with restore, and a staged approval on the review plugin. | runs |
 | [cms-migration](apps/cms-migration/) | Migrating in from a CSV export using the real command-line tool. | needs `search` |
