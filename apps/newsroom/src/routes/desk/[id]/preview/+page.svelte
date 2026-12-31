@@ -12,7 +12,7 @@
 		Preview. Read with <code class="text-xs">GET /api/v1/content/news_stories/{'{id}'}</code>, whose
 		<code class="text-xs">_status</code> is
 		<span class="font-medium">{story.status ?? 'unset'}</span>. That route serves a draft to a caller
-		who may read drafts, such as this server. The front page and the slug page list published
+		who may read drafts, such as this server. The front page and the slug page show published
 		stories only.
 	</p>
 

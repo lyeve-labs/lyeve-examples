@@ -286,7 +286,7 @@
 				</form>
 			</div>
 			<p class="mt-3 text-xs text-slate-500">
-				Each button is one write, <code>PUT /api/admin/content/{'{id}'}</code> with the new status. It
+				Each button writes the status once, with <code>PUT /api/admin/content/{'{id}'}</code>. That
 				moves the desk and the public site together, and files a revision when the status changes.
 			</p>
 
