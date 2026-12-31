@@ -53,7 +53,7 @@
       "method": "GET",
       "path": "/api/v1/content/news_stories/{id:news_stories}/revisions",
       "needs": null,
-      "desc": "the revision history of a story"
+      "desc": "the public revisions route, empty for stories written through the admin route"
     }
   ],
   "_note": "Load-test manifest for this example. The content types are NOT listed here: perf/export-profiles.mjs reads them from the running engine so they cannot drift from the app. This file declares only what the app itself does not: benchmark-scale seed volumes, the arrival rate, the thresholds, and the weighted request mix."

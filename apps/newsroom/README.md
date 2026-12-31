@@ -92,28 +92,45 @@ That asymmetry is what makes an editor preview possible without a second store,
 and it is also the reason a story id is not a safe thing to hand to someone who
 should see only the published site.
 
+**Version history is off until a tenant turns it on.** `pnpm run setup` turns
+it on for `news_stories` before it writes the first story, through
+`PUT /api/admin/content/history/settings`. In the console it is the page
+Settings, Content history. Stories seeded before that have no earlier
+revisions. `make fresh` empties the database for every example, and setup then
+seeds the stories with theirs. With history on, a save that changes the story
+files a revision, and one that changes nothing files none. At the free tier a
+revision older than 30 days is hidden, except a story's newest.
+
 **Two revision histories, and only one of them holds this content.**
 
-| | `sys_content_revisions` | `sys_revisions` |
+| | The content plugin's | The public route's |
 |---|---|---|
 | Numbered | `revision_num`, with a change note and the status | uuid only, no note, no number |
-| Written by | `POST` and `PUT /api/admin/content` | `PUT /api/v1/content/{schema}/{id}` |
+| Written by | every changing save, the public update's included | `PUT /api/v1/content/{schema}/{id}` |
 | Read by | `GET /api/admin/content/{id}/revisions` | `GET /api/v1/content/{schema}/{id}/revisions` |
 
 This app writes through the admin route, as every example here does, so the
-numbered history is the real one and the public revisions route answers `null`
-for every story. The restore that goes with it,
+numbered history is the real one and the public revisions route answers an
+empty list for every story. The restore that goes with it,
 `PUT /api/v1/content/{schema}/{id}/revisions/{rev_id}/restore`, has nothing to
-restore from. The revisions panel prints the count from the empty table beside
+restore from. The revisions panel prints the count of the empty history beside
 the full one, because that is the route a reader is most likely to reach for.
 
 **Restore, which is not the plugin's rollback route.** `POST /api/admin/content/{id}/rollback`
 does the right thing to the entry and to the history: it writes the old content
-back and files it as a new revision rather than deleting anything. It does not
-mirror, so the public read table keeps the superseded body and the site goes on
-serving the text the editor just reverted. This app restores by sending the old
-revision's payload through the ordinary update route, which files a new revision
-and does mirror. It keeps the current slug rather than reverting the URL.
+back and files it as a new revision rather than deleting anything. It also puts
+back two things an editor restoring copy may not expect:
+
+- the revision's status, so rolling a published story back to a revision filed
+  as a draft takes it off the site
+- the old slug, in the entry's body and the public read table, while the entry's
+  own slug stays, so a story whose slug changed since then moves back to its old
+  URL on the site and not on the desk
+
+This app restores by sending the old revision's title and body through the
+ordinary update route with the current slug in them. The status and the URL stay
+as they are, and a copy that differs from the current one files a new
+revision.
 
 **What the review plugin gives, and what the app does.** The plugin gives an
 ordered stage set per content type, one assignment per story that walks it, a

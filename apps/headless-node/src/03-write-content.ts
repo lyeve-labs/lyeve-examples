@@ -290,6 +290,6 @@ await run(async () => {
 	note('slug is required, normalized, and rejects control characters and percent signs.');
 	note('slug is unique per tenant across every content type at once, not per type. A collision answers 409.');
 	note('status defaults to draft. Only admin and super_admin may set published directly.');
-	note('The body is validated against the type, so a field the type does not declare is refused rather than ignored.');
+	note('The fields the type declares are validated. One it does not declare is accepted: the entry keeps it, and the public routes leave it out.');
 	note('A validation failure answers 422 with {"errors":[...]} and no top-level error key.');
 });

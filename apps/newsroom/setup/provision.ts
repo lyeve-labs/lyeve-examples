@@ -104,6 +104,29 @@ await applySchemas(client, [
 ]);
 console.log('content types ready');
 
+/**
+ * Turns version history on for the stories.
+ *
+ * A tenant keeps no history until someone asks for it, and a write made before
+ * that files no revision, so this runs ahead of the seed. The list of types is
+ * replaced rather than merged, so the types already keeping history are sent
+ * back with it.
+ */
+async function ensureHistory(c: LyeveClient): Promise<void> {
+	const route = '/api/admin/content/history/settings';
+	const { settings } = await c.request<{
+		settings: { history_mode: 'off' | 'all' | 'selected'; schemas: string[] };
+	}>('admin', route);
+	const kept = settings.history_mode === 'selected' ? settings.schemas : [];
+	if (settings.history_mode === 'all' || kept.includes(STORIES)) return;
+
+	await c.request('admin', route, {
+		method: 'PUT',
+		body: JSON.stringify({ history_mode: 'selected', schemas: [...kept, STORIES] })
+	});
+	console.log(`version history on for ${STORIES}`);
+}
+
 /** The admin content route is the only list that sees every status. */
 async function listStories(c: LyeveClient): Promise<DeskEntry[]> {
 	const res = await c.request<Paginated<DeskEntry>>(
@@ -207,14 +230,15 @@ async function seedStories(c: LyeveClient): Promise<void> {
 				// Relations are written under the field name and read back as
 				// `<field>_id`.
 				desk: deskIds[story.desk],
-				reporter: reporterIds[story.reporter]
+				reporter: reporterIds[story.reporter],
+				cover_media_id: null
 			}
 		});
 
 		// Two of the stories are given a working history so the timeline and the
-		// diff have something to show. Every save is a numbered revision carrying
-		// its own note, and the body is replaced rather than merged, so each edit
-		// posts the whole field set.
+		// diff have something to show. A save that changes the story files a
+		// numbered revision carrying its own note, and the body is replaced rather
+		// than merged, so each edit posts the whole field set.
 		for (const edit of story.edits ?? []) {
 			const title = edit.title ?? story.title;
 			await c.request('admin', `/api/admin/content/${id}`, {
@@ -231,7 +255,8 @@ async function seedStories(c: LyeveClient): Promise<void> {
 						body: edit.body,
 						dateline: story.dateline,
 						desk: deskIds[story.desk],
-						reporter: reporterIds[story.reporter]
+						reporter: reporterIds[story.reporter],
+						cover_media_id: null
 					}
 				})
 			});
@@ -470,6 +495,7 @@ const STORY_SEED: StorySeed[] = [
 ];
 
 await ensureReviewDefinition(client);
+await ensureHistory(client);
 await seedStories(client);
 await ensureReview(client);
 await ensureEmbargo(client);

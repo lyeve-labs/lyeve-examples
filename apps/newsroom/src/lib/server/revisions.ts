@@ -1,20 +1,23 @@
 import { lyeve, STORIES } from './lyeve';
 
 /**
- * The engine keeps two unrelated revision histories, and which one holds a
- * story depends entirely on which door wrote it.
+ * The engine keeps two unrelated revision histories, and the route that wrote
+ * a story decides whether the second one holds it.
  *
- *   sys_content_revisions   numbered `revision_num`, carries a change note and
- *                           the status at the time. Written by
- *                           POST and PUT /api/admin/content, read by
+ *   the content plugin's    numbered `revision_num`, carries a change note and
+ *                           the status at the time. Written by every changing
+ *                           save, the public update's included, read by
  *                           GET /api/admin/content/{id}/revisions.
- *   sys_revisions           keyed by a uuid, no note, no number. Written by
+ *   the public route's      keyed by a uuid, no note, no number. Written by
  *                           PUT /api/v1/content/{schema}/{id}, read by
  *                           GET /api/v1/content/{schema}/{id}/revisions.
  *
+ * A tenant that has not turned version history on keeps neither for the type,
+ * so setup turns it on for the stories before it writes the first one.
+ *
  * This app writes through the admin route, as every example here does, so the
- * numbered history is the real one and the public revisions route answers
- * `null` for every story. The restore route that goes with it,
+ * numbered history is the real one and the public revisions route answers an
+ * empty list for every story. The restore route that goes with it,
  * PUT /api/v1/content/{schema}/{id}/revisions/{rev_id}/restore, has nothing to
  * restore from and is therefore unusable on this content.
  */
@@ -103,7 +106,7 @@ export async function listAudit(id: string, limit = 25): Promise<AuditRecord[]> 
 }
 
 /**
- * Counts what the engine's own revision table holds for this story.
+ * Counts what the public revisions route answers for this story.
  *
  * This is here to be looked at rather than used: it returns zero for
  * everything this app writes, and the timeline says so on the page. A reader
