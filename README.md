@@ -48,9 +48,8 @@ before it writes anything.
        make setup
 
    An example that fails does not stop the others. The failures are listed
-   at the end, and the target then fails. At the free tier the engine allows
-   five sign-ins per address every fifteen minutes, and every example signs
-   in, so a full run waits for the limit and takes about an hour.
+   at the end, and the target then fails. At the free tier it ends that way,
+   because the setup of some examples needs a license.
 
 5. Run one app:
 
@@ -65,9 +64,7 @@ before it writes anything.
        make preview
 
    Each built app gets a port from 4700 up. `make preview-stop` stops them,
-   and `make down` stops the engine and the database. Each app signs in on
-   its first request, so at the free tier the first page of an app opened
-   after the first five can wait a few minutes for the sign-in limit.
+   and `make down` stops the engine and the database.
 
 ### Building the engine with a license
 
@@ -193,10 +190,9 @@ Two of them cost an afternoon when missed:
 
 - An `<img>` pointed at the engine's media download gets a 401, because that
   route needs a credential. Serve images through the app.
-- Sign-in allows five attempts per client IP address every fifteen minutes.
-  `make up LYEVE_ENGINE=source` raises that limit on the local stack, because
-  changing it needs a license with the paid rate limit capability. At the free
-  tier the limit stays, so `make setup` waits between examples.
+- Sign-in allows five failed attempts per client IP address every fifteen
+  minutes, then answers 429 to a correct password too. A sign-in that succeeds
+  does not count. Engines before 0.70.0 counted every attempt.
 
 [docs/APP-TEMPLATE.md](docs/APP-TEMPLATE.md) is the checklist for adding one.
 

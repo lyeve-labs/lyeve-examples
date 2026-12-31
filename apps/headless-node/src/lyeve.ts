@@ -319,7 +319,7 @@ function explain(err: unknown): string {
 
 const HINTS: Record<number, string> = {
 	401: 'The token was missing, expired or rejected. Nothing on the engine reads without one.',
-	429: 'The login route is rate limited per address, and a small burst empties it. Log in once and reuse the token.',
+	429: 'The login route is rate limited per address, and a few wrong passwords use up the limit. Check the password, then wait a few minutes.',
 	403: 'The account is authenticated but its role is not allowed to do this. Publishing content needs admin.',
 	404: 'No such route or no such record. A misspelled content type name reads as a missing route.',
 	409: 'A slug is unique per tenant across every content type, not per type.',

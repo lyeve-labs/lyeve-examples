@@ -81,11 +81,11 @@ export class LyeveClient {
 	 * replaced by logging in again.
 	 *
 	 * Re-authentication is coalesced: a burst of concurrent requests on a cold
-	 * cache produces one login rather than twenty. That matters more than it
-	 * looks, because the login route allows five attempts per fifteen minutes
-	 * per address, enforced by a rate-limit rule the documented
-	 * PUBLIC_RATE_LIMITS setting does not reach. A 429 is a wait rather than a
-	 * failure, so it is retried with backoff.
+	 * cache produces one login rather than twenty. The login route allows five
+	 * failed attempts per fifteen minutes per address, enforced by a rate-limit
+	 * rule the documented PUBLIC_RATE_LIMITS setting does not reach, and engines
+	 * before 0.70.0 count the logins that succeed too. A 429 is a wait rather
+	 * than a failure, so it is retried with backoff.
 	 */
 	private async authenticate(): Promise<string> {
 		if (this.token && Date.now() < this.tokenExpiresAt) return this.token;

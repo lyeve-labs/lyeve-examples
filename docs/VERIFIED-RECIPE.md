@@ -179,11 +179,13 @@ Records carry `key` but no usable public `url`.
 token**, so a browser `<img src>` pointed at the engine shows a broken image.
 Each app proxies media through its own server route.
 
-## 9. Logging in is rate limited harder than you expect
+## 9. Failed logins are rate limited harder than you expect
 
-The rate-limit plugin seeds a rule of **five logins per fifteen minutes per
-address**, for both `POST /api/admin/auth/login` and `POST /api/v1/auth/token`.
-A sixth attempt inside the window answers 429.
+The rate-limit plugin seeds a rule of **five failed logins per fifteen minutes
+per address**, for both `POST /api/admin/auth/login` and
+`POST /api/v1/auth/token`. The next attempt inside the window answers 429, with
+a correct password too. A login that succeeds does not count. Engines before
+0.70.0 counted every attempt.
 
 Two things about this are worth knowing before it costs you an afternoon.
 
@@ -194,13 +196,15 @@ from the rate-limit plugin, whose rules are rows in `sys_rate_limit_rules`.
 Setting `PUBLIC_RATE_LIMITS` and watching the limit not move is the expected
 outcome, not a misconfiguration.
 
-The rules are editable through `GET`/`PUT /api/admin/rate-limits`, which is what
-`platform/scripts/up.sh` does for the local stack.
+A license with the paid rate limit capability can change the limit through
+`PUT /api/admin/rate-limits/protections`, which is what
+`platform/scripts/up.sh` does for the source build.
 
-**Cache the token.** Fifteen minutes is long enough that retrying will not save
-a process which logs in per operation. The shared client keeps one token per
-instance for its lifetime and re-authenticates only on expiry or a 401, and it
-backs off and retries a 429 because a real deployment will return one.
+**Cache the token.** Every login hashes a password on the engine, which a
+process that logs in per operation pays each time. The shared client keeps one
+token per instance for its lifetime and re-authenticates only on expiry or a
+401, and it backs off and retries a 429 because a real deployment will return
+one.
 
 ## 10. Errors
 

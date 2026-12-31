@@ -24,9 +24,8 @@ src/06-media.ts           upload a file and fetch the bytes back
 
 Steps 01 to 04 and 06 run at the free tier, on the engine image `make up`
 starts, with no license. Step 05 needs a license with the `search` capability:
-at the free tier the search plugin does not start, so it answers 404. Each step
-signs in, and the free tier allows five sign-ins per address every fifteen
-minutes, so `pnpm tour` can stop at its sixth step with a 429.
+at the free tier the search plugin does not start, so it answers 404 and
+`pnpm tour` stops there.
 
 ## What this example proves
 
@@ -111,12 +110,12 @@ pnpm media
 Every step is safe to run twice. Content types are re-applied rather than
 duplicated, and each entry is looked up by slug before it is written.
 
-Steps 2 to 6 share one token, cached in `.lyeve-token.json` and gitignored,
-because logging in is rate limited: the engine seeds a rule allowing a burst of
-five and then roughly one login every three minutes, per address. Step 1 logs in
-anyway, twice, once on each router, because that is what it is demonstrating. Run
-it half a dozen times in a row and it will answer 429. That is the engine
-protecting the credential, not a fault in the example.
+Steps 2 to 6 share one token, cached in `.lyeve-token.json` and gitignored, so
+a run logs in once rather than once a step. Step 1 logs in anyway, twice, once on
+each router, because that is what it is demonstrating. Failed logins are rate
+limited: the engine allows a burst of five and then roughly one every three
+minutes, per address. After five wrong passwords it answers 429 to the right one
+too. That is the engine protecting the credential, not a fault in the example.
 
 A cached token is checked against `GET /api/admin/auth/me` before a step trusts
 it, which costs no login. A token can still be weeks from expiry and dead: one
