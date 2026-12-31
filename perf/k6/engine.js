@@ -67,9 +67,8 @@ export const options = {
 function dget(o, p) { return p.split('.').reduce((x, k) => (x == null ? undefined : x[k]), o); }
 
 export function setup() {
-  // One login for the run. The engine allows five per fifteen minutes per
-  // address, enforced by a rate-limit rule the documented setting cannot reach,
-  // so authenticating per VU would lock the run out.
+  // One login for the run, because each login hashes a password and one per VU
+  // would count that work in the measurement.
   const res = http.post(`${ADMIN_URL}/api/admin/auth/login`, JSON.stringify({ email: EMAIL, password: PASSWORD }), { headers: { 'Content-Type': 'application/json' } });
   if (res.status !== 200) throw new Error(`login failed (${res.status}); the run would measure 401s`);
   const token = dget(res.json(), 'token');

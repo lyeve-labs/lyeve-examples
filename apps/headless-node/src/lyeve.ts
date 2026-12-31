@@ -121,11 +121,9 @@ const TOKEN_CACHE = fileURLToPath(new URL('../.lyeve-token.json', import.meta.ur
 /**
  * Logs in, or reuses a token from the last run.
  *
- * Logging in is not cheap. The engine seeds a rate-limit rule for
- * POST /api/admin/auth/login with a burst of 5 and a refill of one request
- * roughly every three minutes, per address, because that route is where
- * credential stuffing goes. Six scripts that each logged in would exhaust it on
- * the first run of the tour and then refuse to work for a quarter of an hour.
+ * Logging in is not cheap. The engine hashes the password every time, and it
+ * limits failed logins per address, because that route is where credential
+ * stuffing goes.
  *
  * So the token is cached on disk between runs. A long-lived process would hold
  * it in memory instead, and would log in again on expiry: the admin router
@@ -319,7 +317,7 @@ function explain(err: unknown): string {
 
 const HINTS: Record<number, string> = {
 	401: 'The token was missing, expired or rejected. Nothing on the engine reads without one.',
-	429: 'The login route is rate limited per address, and a few wrong passwords use up the limit. Check the password, then wait a few minutes.',
+	429: 'The login route is rate limited per address, and a few wrong passwords use up the limit. Check the password, then wait fifteen minutes.',
 	403: 'The account is authenticated but its role is not allowed to do this. Publishing content needs admin.',
 	404: 'No such route or no such record. A misspelled content type name reads as a missing route.',
 	409: 'A slug is unique per tenant across every content type, not per type.',

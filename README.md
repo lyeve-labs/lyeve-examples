@@ -190,9 +190,9 @@ Two of them cost an afternoon when missed:
 
 - An `<img>` pointed at the engine's media download gets a 401, because that
   route needs a credential. Serve images through the app.
-- Sign-in allows five failed attempts per client IP address every fifteen
-  minutes, then answers 429 to a correct password too. A sign-in that succeeds
-  does not count. Engines before 0.70.0 counted every attempt.
+- After five failed sign-ins from one client IP address, the engine refuses a
+  correct password too, for up to fifteen minutes. A sign-in that succeeds does
+  not count. Engines before 0.70.0 counted every attempt.
 
 [docs/APP-TEMPLATE.md](docs/APP-TEMPLATE.md) is the checklist for adding one.
 

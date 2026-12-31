@@ -183,8 +183,13 @@ Each app proxies media through its own server route.
 
 The rate-limit plugin seeds a rule of **five failed logins per fifteen minutes
 per address**, for both `POST /api/admin/auth/login` and
-`POST /api/v1/auth/token`. The next attempt inside the window answers 429, with
-a correct password too. A login that succeeds does not count. Engines before
+`POST /api/v1/auth/token`. The next attempt answers 429, with a correct password
+too, and one more attempt is let through about every three minutes. The engine
+also locks the account for that address after five wrong passwords in fifteen
+minutes, and then answers 401 to the correct one.
+
+A login that succeeds gives its attempt back once it is answered, so only a
+burst of more than five at the same moment can meet the limit. Engines before
 0.70.0 counted every attempt.
 
 Two things about this are worth knowing before it costs you an afternoon.

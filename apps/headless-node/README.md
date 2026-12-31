@@ -112,10 +112,10 @@ duplicated, and each entry is looked up by slug before it is written.
 
 Steps 2 to 6 share one token, cached in `.lyeve-token.json` and gitignored, so
 a run logs in once rather than once a step. Step 1 logs in anyway, twice, once on
-each router, because that is what it is demonstrating. Failed logins are rate
-limited: the engine allows a burst of five and then roughly one every three
-minutes, per address. After five wrong passwords it answers 429 to the right one
-too. That is the engine protecting the credential, not a fault in the example.
+each router, because that is what it is demonstrating. Failed logins are
+limited: after five wrong passwords the engine refuses the right one too, for up
+to fifteen minutes. That is the engine protecting the credential, not a fault in
+the example.
 
 A cached token is checked against `GET /api/admin/auth/me` before a step trusts
 it, which costs no login. A token can still be weeks from expiry and dead: one
@@ -208,10 +208,11 @@ named beside it.
   an application that reads anything else is a backend for a frontend.
 - **No refresh on this path** (01). The admin login issues no refresh token to
   a server-side client. A process that outlives its token logs in again.
-- **Logging in is rate limited hard** (01). A seeded rule allows a burst of five
-  and then about one login every three minutes, per address, and it applies to
-  both `POST /api/admin/auth/login` and `POST /api/v1/auth/token`. A client that
-  logs in per request stops working within seconds. Hold the token.
+- **Failed logins are limited hard** (01). A seeded rule allows five and then
+  about one every three minutes, per address, and it applies to both
+  `POST /api/admin/auth/login` and `POST /api/v1/auth/token`. A login that
+  succeeds gives its attempt back, but each one hashes a password. Hold the
+  token.
 - **A required relation breaks every insert** (02). The generator emits both a
   dead `<name>` column and the real `<name>_id`, both NOT NULL, and only the
   second is ever written. Declare relations optional and enforce the
