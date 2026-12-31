@@ -7,10 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 - Measured every example at the page and the engine on v0.69.2.
-- `make up` runs the published engine image at the free tier, pinned to 0.69.2, so the stack boots with no license and no engine checkout. `make up LYEVE_ENGINE=source` builds the engine from a checkout with a development license, as `make up` did before.
+- `make up` runs the published engine image at the free tier, pinned to 0.70.0, so the stack boots with no license and no engine checkout. `make up LYEVE_ENGINE=source` builds the engine from a checkout with a development license, as `make up` did before.
 - The README and every example's README say whether the example runs at the free tier or which capability it needs. A refusal for a missing capability or a reached ceiling names it.
 - Every example declares `@lyeve-labs/client` ^0.9.0, `@lyeve-labs/client-rest` ^0.3.2 and `@lyeve-labs/ui-kit` ^0.74.1, and no app needed a code change.
 - The shared client and the READMEs describe the engine as it is: list filters take operators, `sort=` orders by date and number fields, the delivery routes read published content anonymously, and search needs the search capability.
+- `make setup` runs through every example at the free tier in under a minute, where it took over an hour, and the ones whose setup needs a license still refuse. Engine 0.70.0 counts only failed sign-ins toward the limit of five per address every fifteen minutes, so the examples no longer wait for each other.
+- `make bench PROFILE=<id>` no longer warns that it could not relax the login limit. The request behind the warning was always refused, and correct sign-ins do not count toward the limit.
 
 ## [0.3.5] - 2026-12-20
 

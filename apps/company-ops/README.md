@@ -202,11 +202,10 @@ steps, and the AI plugin's transcripts hold every prompt and answer.
 ## Tour: debugging
 
 About five minutes. Every plugin used here is free. Sign in once and keep
-the token for the whole tour. On this engine image the rate-limit plugin
-counts every request to the sign-in route, a correct one too, and allows five
-per client address, then one more every three minutes. The engine's own
-lockout is separate and counts only wrong passwords: five for one account
-from one address in 15 minutes, and a correct sign-in gives its attempt back.
+the token for the whole tour. Two limits count failed sign-ins. The rate-limit
+plugin allows five per client address, then one more every three minutes, and
+the engine's own lockout allows five for one account from one address in 15
+minutes. A correct sign-in counts toward neither.
 
     TOKEN=$(curl -s localhost:4401/api/admin/auth/login -H 'Content-Type: application/json' \
       -d '{"email":"admin@lyeve.example","password":"Admin12345678"}' | jq -r .token)

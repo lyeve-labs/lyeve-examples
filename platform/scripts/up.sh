@@ -292,17 +292,18 @@ fi
 
 # login limit
 #
-# The rate-limit plugin ships a sign-in protection allowing five logins per
-# fifteen minutes per address, on both sign-in routes. That is a sensible
-# production default and unworkable on a machine that seeds every example, each
-# of which authenticates. Note that this protection is NOT the core
+# The rate-limit plugin ships a sign-in protection allowing five attempts per
+# fifteen minutes per address, on both sign-in routes. Since engine 0.70.0 only
+# a failed attempt counts, so seeding every example stays under it. An older
+# checkout counts every sign-in and refuses the sixth example, so the source
+# build raises the limit. Note that this protection is NOT the core
 # PUBLIC_RATE_LIMITS setting: that governs a different limiter and has no effect
 # on this one.
 #
 # A protection is changed by name through its own route, which needs the paid
 # rate limit tier in the development license. The rule's own update route
 # refuses a protection with a 409. The image runs at the free tier, so it keeps
-# the limit, and asking would only spend one of the five sign-ins.
+# the limit.
 if [ "$MODE" = source ]; then
   TOKEN="$(curl -s -X POST "http://localhost:$ADMIN_PORT/api/admin/auth/login" \
     -H 'Content-Type: application/json' \
@@ -321,8 +322,6 @@ if [ "$MODE" = source ]; then
     [ "$relaxed" = 1 ] && ok "login rate limit relaxed for local development" \
       || warn "could not relax the login rate limit, so seeding many examples may hit 429"
   fi
-else
-  warn "the free tier keeps the sign-in limit of five per address every fifteen minutes, so make setup waits between examples"
 fi
 
 [ -f "$REPO/.env" ] || { cp "$REPO/.env.example" "$REPO/.env"; ok "wrote .env"; }

@@ -9,7 +9,7 @@ ENGINE_SRC="${LYEVE_CORE_SRC:-$REPO/../lyeve-core}"
 
 # The published engine `make up` runs by default. Moving the examples to a new
 # engine release is this one line.
-ENGINE_IMAGE="${LYEVE_ENGINE_IMAGE:-ghcr.io/lyeve-labs/lyeve-core:0.69.2}"
+ENGINE_IMAGE="${LYEVE_ENGINE_IMAGE:-ghcr.io/lyeve-labs/lyeve-core:0.70.0}"
 ENGINE_CONTAINER="lyeve-examples-engine"
 
 # Ports sit in their own block, clear of the defaults other local development

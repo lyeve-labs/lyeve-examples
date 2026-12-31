@@ -81,9 +81,7 @@ done
 curl -sf -o /dev/null "http://localhost:$PROXY_PORT/readyz" \
   || { tail -20 "$DIR/logs/engine.log" >&2; die "the throwaway engine never became ready"; }
 
-# The seeder and the driver each authenticate. The default rule allows five
-# logins per fifteen minutes, which a profile run exhausts, so it is relaxed
-# here the same way the examples stack does it.
+# The seeder and the driver sign in as this admin.
 # The engine inherits LYEVE_SETUP_TOKEN from stack.env, and setup refuses a
 # caller that does not present it.
 stack_secrets
@@ -102,23 +100,5 @@ for _ in $(seq 1 30); do
   sleep 10
 done
 [ -n "$TOKEN" ] || die "could not authenticate against the throwaway stack"
-
-python3 - "$PROXY_PORT" "$TOKEN" <<'PYEOF' || warn "could not relax the login limit; a long profile may hit 429"
-import json, sys, urllib.request
-port, token = sys.argv[1], sys.argv[2]
-base = f"http://localhost:{port}/api/admin/rate-limits"
-def call(url, method="GET", body=None):
-    req = urllib.request.Request(url, method=method,
-        data=None if body is None else json.dumps(body).encode(),
-        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=15) as r:
-        raw = r.read(); return json.loads(raw) if raw else None
-rows = call(base)
-rows = rows if isinstance(rows, list) else (rows or {}).get("data") or []
-for row in rows:
-    if row.get("endpoint") in {"POST /api/admin/auth/login", "POST /api/v1/auth/token"}:
-        call(f"{base}/{row['id']}", "PUT",
-             {"endpoint": row["endpoint"], "rate": 50, "burst": 200, "enabled": True})
-PYEOF
 
 ok "throwaway stack ready on http://localhost:$PROXY_PORT (database $DB)"

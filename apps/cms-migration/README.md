@@ -212,9 +212,9 @@ Things worth knowing about each:
 
 Shared flags: `--schema-filter` to scope the run, `--batch-size` for how often
 the checkpoint is written, `--tenant` to set `X-Tenant-ID`, and `--api-key`
-instead of `--email` and `--password`. Prefer the API key on a real instance: the
-login route is rate limited per address, five attempts per fifteen minutes by
-default, and every invocation of the tool logs in again.
+instead of `--email` and `--password`. Prefer the API key on a real instance: a
+key can be revoked without touching an account, and with a password every
+invocation of the tool logs in again.
 
 ## Run it
 

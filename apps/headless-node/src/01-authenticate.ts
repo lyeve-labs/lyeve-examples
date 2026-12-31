@@ -46,8 +46,8 @@ await run(async () => {
 		throw new Error('this account has MFA enrolled; the examples expect an account that does not');
 	}
 
-	// Parked for the other five scripts. The login route is rate limited hard,
-	// so a tour that logged in six times would not finish.
+	// Parked for the other five scripts, so a tour does not pay for a password
+	// hash at every step.
 	cacheToken(result.token);
 
 	row('user', result.user.email);
@@ -72,7 +72,7 @@ await run(async () => {
 
 	section('What to do with that');
 	note('There is no refresh token on this path. A server that outlives the token logs in again.');
-	note('Logging in is rate limited: a burst of 5, then one more every three minutes or so, per address.');
+	note('Failed logins are rate limited: a burst of 5, then one more every three minutes or so, per address.');
 	note('One token works on both routers. The port a call goes to is decided by its path, not by its token.');
 	note('Nothing here belongs in a browser. Ship the token to the client and you have published your admin account.');
 });

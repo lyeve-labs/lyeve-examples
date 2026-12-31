@@ -24,9 +24,8 @@ src/06-media.ts           upload a file and fetch the bytes back
 
 Steps 01 to 04 and 06 run at the free tier, on the engine image `make up`
 starts, with no license. Step 05 needs a license with the `search` capability:
-at the free tier the search plugin does not start, so it answers 404. Each step
-signs in, and the free tier allows five sign-ins per address every fifteen
-minutes, so `pnpm tour` can stop at its sixth step with a 429.
+at the free tier the search plugin does not start, so it answers 404 and
+`pnpm tour` stops there.
 
 ## What this example proves
 
@@ -111,12 +110,12 @@ pnpm media
 Every step is safe to run twice. Content types are re-applied rather than
 duplicated, and each entry is looked up by slug before it is written.
 
-Steps 2 to 6 share one token, cached in `.lyeve-token.json` and gitignored,
-because logging in is rate limited: the engine seeds a rule allowing a burst of
-five and then roughly one login every three minutes, per address. Step 1 logs in
-anyway, twice, once on each router, because that is what it is demonstrating. Run
-it half a dozen times in a row and it will answer 429. That is the engine
-protecting the credential, not a fault in the example.
+Steps 2 to 6 share one token, cached in `.lyeve-token.json` and gitignored, so
+a run logs in once rather than once a step. Step 1 logs in anyway, twice, once on
+each router, because that is what it is demonstrating. Failed logins are
+limited: after five wrong passwords the engine refuses the right one too, for up
+to fifteen minutes. That is the engine protecting the credential, not a fault in
+the example.
 
 A cached token is checked against `GET /api/admin/auth/me` before a step trusts
 it, which costs no login. A token can still be weeks from expiry and dead: one
@@ -209,10 +208,11 @@ named beside it.
   an application that reads anything else is a backend for a frontend.
 - **No refresh on this path** (01). The admin login issues no refresh token to
   a server-side client. A process that outlives its token logs in again.
-- **Logging in is rate limited hard** (01). A seeded rule allows a burst of five
-  and then about one login every three minutes, per address, and it applies to
-  both `POST /api/admin/auth/login` and `POST /api/v1/auth/token`. A client that
-  logs in per request stops working within seconds. Hold the token.
+- **Failed logins are limited hard** (01). A seeded rule allows five and then
+  about one every three minutes, per address, and it applies to both
+  `POST /api/admin/auth/login` and `POST /api/v1/auth/token`. A login that
+  succeeds gives its attempt back, but each one hashes a password. Hold the
+  token.
 - **A required relation breaks every insert** (02). The generator emits both a
   dead `<name>` column and the real `<name>_id`, both NOT NULL, and only the
   second is ever written. Declare relations optional and enforce the
