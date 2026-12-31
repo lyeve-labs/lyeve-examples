@@ -84,8 +84,9 @@
 		<section>
 			<h2 class="font-medium">Copy</h2>
 			<p class="mt-1 text-sm text-slate-500">
-				Every save is a new numbered revision with the note attached. The update replaces the body
-				rather than merging it, so the whole field set is posted each time.
+				A save that changes the story files a numbered revision with the note attached, because
+				setup turned version history on for stories. The update replaces the body rather than
+				merging it, so the whole field set is posted each time.
 			</p>
 			<form method="POST" action="?/save" class="mt-4 space-y-4">
 				<div>
@@ -187,9 +188,9 @@
 		<section>
 			<h2 class="font-medium">Revisions</h2>
 			<p class="mt-1 text-sm text-slate-500">
-				Restoring writes the old copy back as a new revision, so nothing is lost. The engine's own
-				revision table holds {data.engineRevisions} for this story, because that table is written
-				by the public update route and this app writes through the admin one.
+				Restoring writes the old copy back as a new revision, so nothing is lost. The public
+				revisions route answers {data.engineRevisions} for this story, because only the public
+				update route adds to it and this app writes through the admin one.
 			</p>
 			<ul class="mt-4 divide-y divide-slate-200 border-y border-slate-200">
 				{#each data.revisions as rev (rev.num)}

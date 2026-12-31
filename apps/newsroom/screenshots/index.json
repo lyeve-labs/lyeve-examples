@@ -1,6 +1,6 @@
 {
   "app": "newsroom",
-  "captured": "2026-12-26",
+  "captured": "2026-12-31",
   "viewports": {
     "desktop": {
       "width": 1440,
@@ -31,14 +31,14 @@
     {
       "file": "desk-id.webp",
       "route": "/desk/[id]",
-      "url": "/desk/fe694f1d-0f7b-4d61-b863-baf305ec5b61",
+      "url": "/desk/f1afe4c1-418e-46e6-8bea-12641ba9792b",
       "title": "The fish market that moved and came back · desk",
       "viewport": "desktop"
     },
     {
       "file": "desk-id-preview.webp",
       "route": "/desk/[id]/preview",
-      "url": "/desk/fe694f1d-0f7b-4d61-b863-baf305ec5b61/preview",
+      "url": "/desk/f1afe4c1-418e-46e6-8bea-12641ba9792b/preview",
       "title": "Preview: The fish market that moved and came back",
       "viewport": "desktop"
     },
