@@ -120,10 +120,10 @@ does the right thing to the entry and to the history: it writes the old content
 back and files it as a new revision rather than deleting anything. It also puts
 back the revision's status, which an editor restoring copy may not expect:
 rolling a published story back to a revision filed as a draft takes it off the
-site. The slug stays as it is. Up to engine 0.70.0 the old slug came back in the
-entry's body and the public read table while the entry's own slug stayed, so a
-story whose slug changed since then moved back to its old URL on the site and
-not on the desk.
+site. Engine 0.70.0 and earlier also bring the old slug back, in the entry's body
+and the public read table, while the entry's own slug stays. A story whose slug
+changed since then moves back to its old URL on the site and not on the desk. A
+later release keeps the current slug in both.
 
 This app restores by sending the old revision's title and body through the
 ordinary update route with the current slug in them. The status and the URL stay

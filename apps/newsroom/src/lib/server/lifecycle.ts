@@ -101,9 +101,9 @@ async function setStatus(
  * and it does the right thing to the entry and to the revision history: it
  * writes the old content back and files it as a new revision rather than
  * deleting anything. It also puts back the revision's status, so a published
- * story rolled back to a draft revision leaves the site. Up to engine 0.70.0 it
- * also writes the old slug to the body and the public read table while the
- * entry's own slug stays.
+ * story rolled back to a draft revision leaves the site. Engine 0.70.0 and
+ * earlier also write the old slug to the body and the public read table while
+ * the entry's own slug stays. A later release keeps the current one.
  *
  * Sending the old title and body through the ordinary update route leaves the
  * status and the slug where they are, so that is what this does. It files a new
