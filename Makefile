@@ -62,7 +62,7 @@ preview: ## Serve every built app on ports from 4700 up
 preview-stop: ## Stop the preview servers
 	@bash platform/scripts/preview-all.sh --stop
 
-check-pages: ## Fetch every served app's home and first inner page
+check-pages: ## Fetch every served app's home and first inner page, and post it a form
 	@bash platform/scripts/check-pages.sh
 
 screenshots: ## Capture every page of every served app: make screenshots APPS=blog,helpdesk

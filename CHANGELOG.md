@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `make setup` runs through every example at the free tier in under a minute, where it took over an hour, and the ones whose setup needs a license still refuse. Engine 0.70.0 counts only failed sign-ins toward the limit of five per address every fifteen minutes, so the examples no longer wait for each other.
 - `make bench PROFILE=<id>` no longer warns that it could not relax the login limit. The request behind the warning was always refused, and correct sign-ins do not count toward the limit.
 - `pnpm tour` in the headless-node example runs its search step. It stopped there, license or not, because pnpm 11 has a `search` command of its own that ran in place of the script. Run the step alone with `pnpm run search`.
+- An app served by `make preview` accepts the forms on its own pages, where it answered every one with 403 "Cross-site POST form submissions are forbidden". `make check-pages` posts a form to each app and fails on that answer.
 
 ## [0.3.5] - 2026-12-20
 
