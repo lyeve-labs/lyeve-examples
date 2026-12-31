@@ -55,22 +55,13 @@ either router. REST has the admin route and a public route for the schemas a
 tenant lists, both behind the search capability, but a GraphQL client has
 nothing to call. This example has no search page for that reason.
 
-**Draft status is invisible.** A content type declared `with_draft_publish` gets
-a `_status` column, and the REST list adds `(_status = 'published' OR _status IS
-NULL)` to its WHERE clause. The GraphQL resolver adds only the tenant predicate
-and, on a soft-delete type, `deleted_at IS NULL`. It has no status clause, and
-`_status` is on no GraphQL type, so a caller cannot select it, filter it, or tell
-a draft from a published row.
-
-Two qualifications, because the difference is narrower than it looks today. The
-content types here are not `with_draft_publish`, so neither surface has a status
-column to consult. And the admin write path never sets `_status` on the
-generated table: the mirror writes `title`, `slug` and the body fields, so a
-draft entry projects with the column at its `DEFAULT 'published'` and both
-surfaces show it. The gap opens the moment something calls the publish or
-unpublish route, which does update `_status`. From then on REST hides the row
-and GraphQL keeps returning it. That half is read from the engine's source
-rather than executed here.
+**Draft status can be filtered and not read.** On a content type declared
+`with_draft_publish`, a list field serves published rows only, as the REST list
+does, and `where: {_status: "draft"}` lists the drafts for a caller who may read
+them. `_status` is on no GraphQL type, so a selection cannot ask for it. A read
+by id serves a draft to that caller, and nothing in the answer says it is one.
+REST returns `_status` with the row. The content types here are not
+`with_draft_publish`, so every row in this app is published.
 
 **There is no total and no cursor.** A list field returns a bare list, and
 GraphQL offers no count to page against. REST counts with

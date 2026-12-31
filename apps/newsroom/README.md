@@ -29,42 +29,34 @@ Every page of this example, captured from a running stack with its seeded conten
 
 ## Read this first
 
-**A story's status is two columns in two tables, and no engine route writes
-both.** This is the single fact the whole example is arranged around.
+**A story has one status, and the desk writes it once.** It is `draft`,
+`published` or `archived`. `PUT /api/admin/content/{id}` with a `status` moves
+the entry the desk reads and the row the public routes serve, where the same
+value reads as `_status`. The public list shows the story only while it is
+`published`.
 
-| | Desk status | Public status |
-|---|---|---|
-| Column | `sys_content_entries.status` | `_news_stories._status` |
-| Values | `draft`, `published`, `archived` | `published`, `draft` |
-| Written by | `PUT /api/admin/content/{id}` | `PUT /api/v1/content/{schema}/{id}/publish` and `/unpublish` |
-| Drives | the admin list, the admin UI, search | the filter the public read routes apply |
+Each of these writes moves both:
 
-The admin write mirrors the entry into the public table, and the mirror carries
-the title, the slug and the body fields. It never touches `_status`. So a story
-created as a draft arrives in the public table at that column's default, which
-is `published`, and appears on the front page while the desk calls it a draft.
+| What moves the status | Files a revision |
+|---|---|
+| `PUT /api/admin/content/{id}`, which every button on the desk calls | yes, with its change note |
+| An embargo (`scheduled_publish_at`) that comes due | yes, noted `cron: automated publish` |
+| `PUT /api/v1/content/{schema}/{id}/publish` and `/unpublish` | no |
+| The last approval of a review with `publish_on_approve` | no |
+| A review's `publish` and `unpublish` transitions | no |
 
-Everything in `src/lib/server/lifecycle.ts` therefore writes both sides, in
-that order, and the desk has a **reconcile** action for the cases where
-something moved only one of them. `setup/provision.ts` ends with the same
-sweep. Without it every seeded draft would be on the front page.
+The right column is why the desk publishes through the admin route. A story
+published by one of the last three still reads as a draft in its version
+history, and only the audit trail shows the move.
 
-Three more consequences worth knowing before you build on this:
+Two more consequences worth knowing before you build on this:
 
-- `archived` is not reachable in the public column. `SetStatus` in the engine
-  accepts it, but only two routes call `SetStatus` and they pass `published`
-  and `draft`. An archived story is therefore `draft` publicly, which is what
-  takes it off the list. The desk keeps the distinction. The public table
-  cannot.
-- **The scheduler is on the wrong side of the split.** An embargo
-  (`scheduled_publish_at`) is fired by a worker in the content plugin that
-  polls every thirty seconds and moves the desk status to `published` through
-  the ordinary update path. That re-mirrors the body and cannot write
-  `_status`, so an embargo that fires does not put the story on the front page
-  by itself. Reconciling does.
-- Asking the public route for drafts is `filters[_status]=draft`. On a schema
-  without `with_draft_publish` the same filter is accepted and then fails in
-  the store, so the answer is a **503**, not a 400.
+- An embargo is fired by a worker in the content plugin that polls every thirty
+  seconds, so the story appears up to thirty seconds after its time.
+- Asking the public route for drafts is `filters[_status]=draft`, and it takes a
+  caller who may read drafts. Any other caller gets a 403. On a schema without
+  `with_draft_publish` the same filter is accepted and then fails in the store,
+  so the answer is a **503**, not a 400.
 
 ## Run it
 
@@ -81,16 +73,19 @@ Then open http://localhost:5190. The desk is at `/desk`.
 **Two reads that disagree about drafts, on purpose.** `news_stories` is applied
 with `with_draft_publish: true`, which adds the `_status` column. The list route
 then appends `(_status = 'published' OR _status IS NULL)` on its own, and so
-does a filtered list, which is what a slug lookup is. The get-by-id route does
-not: it selects on id and tenant and nothing else.
+does a filtered list, which is what a slug lookup is. The get-by-id route
+decides by the caller instead: one who may read drafts gets the story at any
+status, and one who may read only published stories gets a 404 for the rest.
+Reading drafts takes the update permission on the type as well as read.
 
     /                       list       -> published only
     /stories/[slug]         filtered list, so also published only  -> a draft 404s
     /desk/[id]/preview      get by id  -> a draft renders in full
 
-That asymmetry is what makes an editor preview possible without a second store,
-and it is also the reason a story id is not a safe thing to hand to someone who
-should see only the published site.
+This app's credential is the stack's super admin, who may read drafts. That is
+what makes an editor preview possible without a second store. It also means
+that whoever reaches `/desk` reads every draft, so put a sign-in in front of it
+before you deploy one.
 
 **Version history is off until a tenant turns it on.** `pnpm run setup` turns
 it on for `news_stories` before it writes the first story, through
@@ -150,13 +145,12 @@ taken from the caller.
   A newsroom with real editors writes a rule per role on the Permissions page.
 - **Approval does not publish here, on purpose.** A definition's
   `publish_on_approve` is true unless the creator says otherwise, and then the
-  last approval publishes the story. It does so by setting the public status
-  column, and the desk status is the other column in the table above, which
-  the plugin never writes: the desk would call a published story a draft, and
-  reconciling would take it back down. So `pnpm run setup` creates the
-  definition with `publish_on_approve: false`. An approved story is published
-  by the desk's own publish button, which writes both columns, and that button
-  then moves the assignment to `published` with the `publish` transition.
+  last approval publishes the story. `pnpm run setup` creates the definition
+  with `publish_on_approve: false`, so an approved story waits for the desk or
+  for its embargo, and the publish files a revision. The plugin does not follow
+  a publish made at the desk, so the desk's publish button then moves the
+  assignment to `published` with the `publish` transition. An embargo that fires
+  leaves the assignment at `approved`.
 - **`approved` and `published` end the stage actions.** Approve, reject and
   request changes on either is a 409. `publish` is the one move from
   `approved`, and `unpublish` the one move back. `rejected` is not terminal,
@@ -169,14 +163,6 @@ up to 500 and returns a real `total_count`. The public read route clamps to
 
 ## What this does not do
 
-- **Nothing reconciles the two statuses on its own.** The desk shows the drift
-  and offers a button. A real deployment would put the second write behind the
-  first, in one place, and would still have to handle the case where the second
-  one fails.
-- **The public status is read with three requests.** There is no way to ask the
-  public route for rows of any status, so `readPublicStatuses` asks once per
-  value and merges. With more than 200 stories at one status it would need
-  paging, which it does not do.
 - **The desk pages nothing.** It asks for 500 rows and renders them.
 - **One editor to assign to.** The review plugin accepts only an account of
   the tenant as an assignee, and the first admin is a super admin, who belongs
@@ -189,8 +175,6 @@ up to 500 and returns a real `total_count`. The public read route clamps to
 - **No image upload.** Stories carry a `cover_media_id` and the `/media/[id]`
   route serves the bytes with the server's credential, but nothing in the desk
   uploads one. Seed a media id by hand to see it render.
-- **An embargo takes up to thirty seconds after its time**, and then still
-  needs reconciling, per the note at the top.
 - **HTML in a story body is sanitized server-side.** The content plugin strips
   script, iframe, object, embed and style tags, `on*` attributes and
   `javascript:` URIs from any string value containing a `<`. Plain prose passes
@@ -202,14 +186,14 @@ up to 500 and returns a real `total_count`. The public read route clamps to
 ## Layout
 
     src/lib/server/lyeve.ts        the client, and this app's schema names
-    src/lib/server/stories.ts      the read paths, and the drift check
+    src/lib/server/stories.ts      the read paths
     src/lib/server/lifecycle.ts    publish, unpublish, archive, save, restore, embargo
     src/lib/server/revisions.ts    the numbered history, the diff, the audit trail
     src/lib/server/review.ts       definitions, assignments, transitions, SLA, comments
     src/lib/server/users.ts        assignees, which are engine users
     src/routes/+page.server.ts     the front page
     src/routes/stories/[slug]/     one story, published only
-    src/routes/desk/               every story, every status, and the reconcile action
+    src/routes/desk/               every story, every status
     src/routes/desk/[id]/          edit, publish, revisions, review
     src/routes/desk/[id]/preview/  a draft, read by id
     src/routes/media/[id]/         image bytes, proxied with the credential

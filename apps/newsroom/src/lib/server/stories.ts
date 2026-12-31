@@ -41,17 +41,6 @@ interface Paginated<T> {
 	offset: number;
 }
 
-/**
- * The three values the engine's own `SetStatus` accepts in `_status`.
- *
- * Only two of them are reachable over HTTP: the publish route writes
- * `published` and the unpublish route writes `draft`, and no route passes
- * `archived`. The third is read anyway, so that a row holding it cannot hide
- * from the drift check below.
- */
-export const PUBLIC_STATUSES = ['published', 'draft', 'archived'] as const;
-export type PublicStatus = (typeof PUBLIC_STATUSES)[number];
-
 export interface FrontPageStory {
 	id: string;
 	title: string;
@@ -102,11 +91,11 @@ export async function getPublishedStory(slug: string) {
 /**
  * One story for the desk, read through the public route by id.
  *
- * The get-by-id route applies no draft filter: it selects on id and tenant and
- * nothing else. An unpublished story is therefore readable here while being
- * absent from every list, which is what makes an editor preview possible
- * without a second copy of the content, and is also worth knowing before
- * treating an id as a safe thing to hand out.
+ * The get-by-id route serves an unpublished story to a caller who may read
+ * drafts, and this app's credential may. The story is absent from the list at
+ * the same time, which is what makes an editor preview possible without a
+ * second copy of the content. A caller who may read only published stories
+ * gets a 404 for the same id.
  */
 export async function getStoryForPreview(id: string) {
 	const row = await getContent<StoryFields>(lyeve, STORIES, id, {
@@ -116,7 +105,7 @@ export async function getStoryForPreview(id: string) {
 	return {
 		...toFrontPageStory(row),
 		body: row.data.body ?? '',
-		publicStatus: row.data._status ?? null
+		status: row.data._status ?? null
 	};
 }
 
@@ -125,8 +114,8 @@ export async function getStoryForPreview(id: string) {
  *
  * This is the admin content route, not the public one. It pages properly: a
  * caller-chosen limit up to 500 and a real `total_count`, neither of which the
- * public read route offers. It also reads `sys_content_entries`, so `status`
- * here is the desk's own status and has nothing to do with `_status`.
+ * public read route offers. The `status` here is the value the public routes
+ * return as `_status`.
  */
 export async function listDeskStories(
 	status: string | null,
@@ -146,64 +135,6 @@ export async function getDeskStory(id: string): Promise<DeskEntry | null> {
 		if (isNotFound(err)) return null;
 		throw err;
 	}
-}
-
-/**
- * Maps every story id to the `_status` the public read table holds for it.
- *
- * A filter on `_status` takes equality only, and an operator on it is refused,
- * so this asks the public route once per status value. Three requests is the
- * honest cost of reading a column the route is built to hide.
- */
-export async function readPublicStatuses(): Promise<Map<string, PublicStatus>> {
-	const pages = await Promise.all(
-		PUBLIC_STATUSES.map((status) =>
-			listContent<StoryFields>(lyeve, STORIES, { limit: 200, filters: { _status: status } }).then(
-				(rows) => [status, rows] as const
-			)
-		)
-	);
-	const out = new Map<string, PublicStatus>();
-	for (const [status, rows] of pages) {
-		for (const row of rows) out.set(row.id, status);
-	}
-	return out;
-}
-
-/**
- * Reports which stories disagree with themselves.
- *
- * The desk status and the public status are two separate columns in two
- * separate tables, and no engine route writes both. Anything listed here was
- * moved on one side only.
- */
-export function findStatusDrift(
-	entries: DeskEntry[],
-	publicStatuses: Map<string, PublicStatus>
-): { entry: DeskEntry; publicStatus: PublicStatus | 'missing' }[] {
-	return entries
-		.map((entry) => ({ entry, publicStatus: publicStatuses.get(entry.id) ?? ('missing' as const) }))
-		.filter(({ entry, publicStatus }) => publicStatus !== expectedPublicStatus(entry.status));
-}
-
-/**
- * What `_status` should hold for a given desk status if the two were aligned.
- *
- * An archived story maps to `draft` rather than `archived`, because `draft` is
- * the only value the unpublish route writes and it is what takes the story off
- * the public list. The desk keeps the distinction. The public table cannot.
- */
-/**
- * The public status a desk status implies.
- *
- * Only two of the three desk states have a public equivalent, because the
- * engine offers publish and unpublish and nothing else. An archived story is
- * unpublished: archiving is a desk decision that must not leave the story
- * readable, so the return type is narrowed to what the routes accept rather
- * than carrying a third state no caller could act on.
- */
-export function expectedPublicStatus(deskStatus: DeskEntry['status']): 'published' | 'draft' {
-	return deskStatus === 'published' ? 'published' : 'draft';
 }
 
 function toFrontPageStory(row: {

@@ -1,12 +1,7 @@
 import { error, fail } from '@sveltejs/kit';
 import { LyeveError, listContent } from '#lib/lyeve/index.ts';
 import { lyeve, DESKS, REPORTERS } from '#lib/server/lyeve.ts';
-import {
-	bodyField,
-	expectedPublicStatus,
-	getDeskStory,
-	getStoryForPreview
-} from '#lib/server/stories.ts';
+import { bodyField, getDeskStory } from '#lib/server/stories.ts';
 import {
 	archiveStory,
 	clearEmbargo,
@@ -69,7 +64,6 @@ export const load: PageServerLoad = async ({ params, url }) => {
 		revisions,
 		audit,
 		engineRevisions,
-		preview,
 		review,
 		assignment,
 		comments,
@@ -80,7 +74,6 @@ export const load: PageServerLoad = async ({ params, url }) => {
 		listRevisions(params.id),
 		listAudit(params.id),
 		countEngineRevisions(params.id),
-		getStoryForPreview(params.id),
 		readDefinition(),
 		getAssignment(params.id),
 		listComments(params.id),
@@ -112,9 +105,7 @@ export const load: PageServerLoad = async ({ params, url }) => {
 			desk: bodyField(entry.body, 'desk'),
 			reporter: bodyField(entry.body, 'reporter'),
 			coverMediaId: bodyField(entry.body, 'cover_media_id'),
-			deskStatus: entry.status,
-			publicStatus: preview?.publicStatus ?? 'missing',
-			aligned: preview?.publicStatus === expectedPublicStatus(entry.status),
+			status: entry.status,
 			currentRev: entry.current_rev,
 			embargo: entry.scheduled_publish_at ?? null,
 			publishedAt: entry.published_at ?? null,
@@ -239,9 +230,8 @@ export const actions: Actions = {
 	publish: async ({ params }) => {
 		try {
 			await publishStory(params.id, 'published from the desk');
-			// An approved review moves to published with the story, so the
-			// assignment says what happened. The transition sets the public
-			// status again, which the line above has already done.
+			// The plugin does not follow a publish made here, so an approved
+			// review is moved to published by hand.
 			const assignment = await getAssignment(params.id);
 			if (assignment?.status === 'approved') {
 				await transitionAssignment(assignment.id, 'publish', 'published from the desk');
