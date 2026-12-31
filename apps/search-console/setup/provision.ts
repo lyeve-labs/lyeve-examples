@@ -6,10 +6,9 @@
  * synonym group is created only when no group claims its base term.
  *
  * Everything is written with createContent, which posts to the admin router.
- * That is not a style choice. Search reads sys_content_entries, and only the
- * admin write path puts a row there, so an article written to the public v1
- * endpoint is invisible to every search in this example, permanently and with
- * no error anywhere.
+ * Search reads sys_content_entries, and that write puts the row there itself.
+ * The engine copies an article written to the public v1 endpoint a moment
+ * later, so a search straight after seeding could miss some.
  */
 import {
 	lyeveFromEnv, applySchemas, belongsTo, listContent, createContent, LyeveError,

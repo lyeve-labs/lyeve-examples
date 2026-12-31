@@ -53,8 +53,7 @@
 
 		{#if data.total === 0}
 			<p class="mt-4 text-sm text-slate-500">
-				Search reads recorded entries, so it only finds pages written through the admin content
-				route.
+				Nothing matched. Try another word.
 			</p>
 		{/if}
 	{/if}

@@ -99,14 +99,19 @@ There are two write paths and they are not equivalent.
 | | `POST /api/v1/content/{schema}` | `POST /api/admin/content` |
 |---|---|---|
 | Body | `{"data":{...}}` | `{schema, slug, title, body:{...}, status}` |
-| Lands in | `_<schema>` table only | `sys_content_entries`, mirrored to `_<schema>` |
+| Lands in | `_<schema>`, copied to `sys_content_entries` | `sys_content_entries`, mirrored to `_<schema>` |
 | Visible to `/api/v1` reads | yes | yes |
-| Visible to search | **no** | yes |
-| Visible in the admin UI | no | yes |
+| Visible to search | a moment after the write | yes |
+| Visible in the admin UI | a moment after the write | yes |
+| Sets `created_by` | **no**, the activity log names the account | yes |
+| A slug that is taken | 201, listed with a suffix | 409 |
 
-**Use `POST /api/admin/content` for everything.** It is the only path that
-produces content the whole product can see. Verified: content written through
-`/api/v1` returns `total: 0` from search forever, with no error.
+**Use `POST /api/admin/content` for everything.** It sets `created_by` and
+refuses a slug that is taken. The admin API returns an empty `created_by` as the
+nil UUID. Verified on 0.70.0: twenty entries written through `/api/v1` were each
+found by the first search after the write and listed in the admin UI under the
+same id. An engine older than 0.54.0 makes no copy, and an entry written there
+through `/api/v1` is missing from both.
 
 Its validation catches people out. `title` is required at the top level **and**
 again inside `body`, because `body` is validated against the schema's own

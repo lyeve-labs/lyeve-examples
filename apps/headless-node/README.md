@@ -18,7 +18,7 @@ src/01-authenticate.ts    log in, and read the token's lifetime
 src/02-define-schema.ts   create two content types, one pointing at the other
 src/03-write-content.ts   write through the admin route, and why not the other one
 src/04-read-content.ts    pages, offsets, cursors, filters, relations
-src/05-search.ts          search, and the content search cannot see
+src/05-search.ts          search, and how content reaches it
 src/06-media.ts           upload a file and fetch the bytes back
 ```
 
@@ -155,7 +155,7 @@ key wins, and a variable already set in the shell beats both files.
 | Relation population | 04 | `?populate=author`, `?depth=1` |
 | Single entry | 04 | `GET /api/v1/content/{type}/{id}` |
 | Full-text search | 05 | `GET /api/admin/search?q=` |
-| Direct table write | 05 | `POST /api/v1/content/{type}` (as a demonstration of what it costs) |
+| Public content write | 05 | `POST /api/v1/content/{type}` (to show it reach search) |
 | Media upload | 06 | `POST /api/admin/media` |
 | Media download | 06 | `GET /api/admin/media/{id}/download` |
 
@@ -219,9 +219,12 @@ named beside it.
   requirement in your own code.
 - **`default` on a field is accepted and ignored** (02). No DEFAULT clause is
   emitted. Set the value when you write.
-- **Content written to `/api/v1/content/{type}` is invisible to search and to
-  the admin UI, permanently** (05). No error, no warning, no repair short of
-  writing it again through the admin route.
+- **`POST /api/v1/content/{type}` leaves `created_by` empty, and does not check
+  the slug** (05). The entry's activity log still names the account. The route
+  answers 201 for a slug that is taken, and the admin UI lists the entry under
+  that slug with a suffix. The entry reaches search and the admin UI a moment
+  after the write answers. On an engine older than 0.54.0 it does so only after
+  an upgrade.
 - **`limit` is clamped to 1..200 on the offset route** (04). Asking for 3
   returns 3.
 - **The two list endpoints do not agree** (04). The offset route

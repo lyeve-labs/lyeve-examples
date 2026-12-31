@@ -51,10 +51,7 @@ hide the asymmetry.
 **Search, which is not where you would look for it.** `/api/admin/search` is on
 the admin router and needs a credential, so `src/routes/search/` proxies it. The
 engine also has a public route for the schemas a tenant lists, which this
-example does not use. Both need a license with the search capability. Search
-only ever sees content written through the admin route, which is why
-`setup/provision.ts` seeds with `createContent` rather than the public write
-endpoint.
+example does not use. Both need a license with the search capability.
 
 **Media, which a browser cannot fetch.** The engine's download route wants a
 bearer token and answers 401 without one, so an `<img>` pointed at it shows a

@@ -21,8 +21,8 @@ export const actions: Actions = {
 		const category: CategorySlug = isCategory(values.category) ? values.category : 'help';
 
 		// A topic is written through the admin content route, like every write
-		// in these examples. The public content endpoint would land the row in
-		// the generated table only, where search and the admin UI never see it.
+		// in these examples. It refuses a slug that is taken, where the public
+		// content endpoint accepts it.
 		let slug: string;
 		try {
 			slug = await createTopic({ ...values, category });

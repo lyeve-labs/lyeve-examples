@@ -52,8 +52,7 @@
 {#if count === 0}
 	<p class="mt-6 rounded-lg bg-slate-50 p-5 text-slate-600">
 		{#if data.query}
-			Nothing matched. Search only sees content written through the admin route, so a listing
-			added straight to the public API would be missing here.
+			Nothing matched. Try another word, or clear the search.
 		{:else}
 			No listings yet. Run <code class="rounded bg-slate-200 px-1.5 py-0.5">pnpm run setup</code> to
 			create the content types and seed the board.

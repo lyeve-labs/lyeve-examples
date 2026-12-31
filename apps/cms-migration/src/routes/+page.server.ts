@@ -33,9 +33,8 @@ async function countAll<T>(schema: string, populate?: string[]): Promise<Content
 	return all;
 }
 
-// A word from a migrated body, and a word from the one page written through the
-// admin route. The pair is the whole demonstration: same index, same query
-// shape, and only one of them is findable.
+// A phrase from a migrated body, and one from the page written through the admin
+// route: same index, same query shape, and two write paths.
 const MIGRATED_QUERY = 'bus lanes';
 const CONTROL_QUERY = 'migration notes';
 

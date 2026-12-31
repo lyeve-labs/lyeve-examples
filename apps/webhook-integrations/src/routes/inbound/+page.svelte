@@ -137,10 +137,11 @@
 <section class="mt-10">
 	<h2 class="text-lg font-semibold tracking-tight">Shipments</h2>
 	<p class="mt-1 text-sm text-slate-500">
-		Rows the inbound endpoint wrote. It inserts into the content type's generated table directly,
-		not through the entries table, so a shipment is readable through the content API and is
-		invisible to search and to the admin content list. That is the same trade the public content
-		write makes.
+		Rows the inbound endpoint wrote. It inserts into the content type's generated table, so a
+		shipment is readable through the content API. Search and the admin content list read the
+		entries table. The engine copies a row there when the public content write stores it. It does not
+		copy one stored here as it arrives, only those already stored when the admin UI first lists
+		the type.
 	</p>
 	{#if data.shipments.length === 0}
 		<p class="mt-3 text-sm text-slate-500">None yet. Send a valid sample above.</p>

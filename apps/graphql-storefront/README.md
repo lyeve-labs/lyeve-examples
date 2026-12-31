@@ -85,13 +85,11 @@ list in this app is sorted in `src/lib/server/storefront.ts` for that reason.
 wants a bearer token and has no GraphQL counterpart. This app has no images, so
 it has no `/media/[id]` route to proxy them through.
 
-**A mutation writes the wrong table.** `createGqlProducts` and its siblings
-INSERT straight into the generated table and never touch
-`sys_content_entries`. That is the same defect as the public v1 write route:
-content created that way is invisible to search and to the admin UI, forever and
-with no error. `setup/provision.ts` therefore seeds through
-`POST /api/admin/content` like every other example, and this app performs no
-mutations at all.
+**This app performs no mutations.** `createGqlProducts` and its siblings INSERT
+into the generated table, and the engine copies the row into
+`sys_content_entries` a moment later, so search and the admin UI find it.
+`setup/provision.ts` seeds through `POST /api/admin/content` like every other
+example, which sets each entry's `created_by`.
 
 ## What GraphQL does better
 

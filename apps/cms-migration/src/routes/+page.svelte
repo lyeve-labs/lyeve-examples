@@ -2,7 +2,7 @@
 	let { data } = $props();
 
 	const ran = $derived(data.run !== null);
-	const searchable = $derived(data.visibility.migratedTotal > 0);
+	const found = $derived(data.visibility.migratedTotal > 0);
 </script>
 
 <svelte:head><title>Migration report</title></svelte:head>
@@ -33,34 +33,39 @@
 	</div>
 {/if}
 
-<div class="rounded-md border border-rose-300 bg-rose-50 p-5">
-	<h2 class="font-semibold">Migrated content is not searchable</h2>
+<div class="rounded-md border border-slate-200 bg-slate-50 p-5">
+	<h2 class="font-semibold">Migrated content in search</h2>
 	<p class="mt-2 text-sm text-slate-700">
 		The tool writes every entry through <code class="rounded bg-white px-1 py-0.5"
 			>{'POST /api/v1/content/{schema}'}</code
-		>, which stores the row in the generated table and nowhere else. Search reads the admin
-		content table, so it never sees a migrated row. The two queries below are the same query
+		>, which stores the row in the generated table. Search reads the admin content table, and
+		the engine copies each row there a moment later. The two queries below are the same query
 		shape against the same index.
 	</p>
 	<dl class="mt-4 grid gap-3 sm:grid-cols-2">
-		<div class="rounded border border-rose-200 bg-white p-3">
+		<div class="rounded border border-slate-200 bg-white p-3">
 			<dt class="text-xs uppercase tracking-wide text-slate-500">
 				&ldquo;{data.visibility.migratedQuery}&rdquo; in migrated posts
 			</dt>
 			<dd class="mt-1 text-2xl font-semibold tabular-nums">{data.visibility.migratedTotal}</dd>
 			<dd class="text-xs text-slate-500">
-				The phrase is in a migrated headline and body. {searchable
-					? 'This build found it, which contradicts the note above. Check whether the importer was changed.'
-					: 'Search returns nothing, with no error.'}
+				{#if found}
+					The phrase is in a migrated headline and body.
+				{:else if data.counts.posts === 0}
+					No posts are migrated yet.
+				{:else}
+					The phrase is in a migrated headline and body, and search does not find it. An engine
+					older than 0.54.0 does not copy migrated rows.
+				{/if}
 			</dd>
 		</div>
-		<div class="rounded border border-rose-200 bg-white p-3">
+		<div class="rounded border border-slate-200 bg-white p-3">
 			<dt class="text-xs uppercase tracking-wide text-slate-500">
 				&ldquo;{data.visibility.controlQuery}&rdquo; in the page written by this app
 			</dt>
 			<dd class="mt-1 text-2xl font-semibold tabular-nums">{data.visibility.controlTotal}</dd>
 			<dd class="text-xs text-slate-500">
-				Written with the admin content route, and findable.
+				Written with the admin content route.
 			</dd>
 		</div>
 	</dl>

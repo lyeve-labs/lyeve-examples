@@ -204,9 +204,8 @@ export async function addReply(
  *
  * An edit is `PUT /api/admin/content/{id}`, and the id is the one a v1 read
  * returns: the admin write mirrors into the generated table under the same id.
- * It stays on the admin router for the same reason every write does. The public
- * v1 write path skips sys_content_entries, and an entry that never lands there
- * is invisible to search and to the admin UI for good.
+ * It stays on the admin router, which takes a change note and files it with a
+ * revision when the tenant keeps version history.
  *
  * The body is replaced rather than merged, so the whole field set goes back on
  * every edit. Sending status alone would erase the message and the requester.
@@ -229,7 +228,7 @@ export async function setTicketStatus(ticket: Ticket, status: TicketStatus): Pro
 			title: ticket.subject,
 			slug: ticket.slug,
 			body,
-			// Each edit files a revision. This is the label it is filed under.
+			// The label of the revision, when the tenant keeps version history.
 			change_note: `status changed to ${status}`
 		})
 	});

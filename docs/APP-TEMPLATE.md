@@ -26,8 +26,9 @@ the reference implementation, and it is known to build, provision and serve.
 2. **Every relation is declared with `belongsTo()`**, which is optional by
    design. A required relation makes every insert fail. Enforce the requirement
    in the app.
-3. **Write content with `createContent`**, never the public v1 write route, or
-   the content is invisible to search and to the admin UI.
+3. **Write content with `createContent`**, not the public v1 write route. It
+   sets the entry's `created_by` and refuses a slug that is taken, and the
+   public route does neither.
 4. **Read relations with `relationId()` / `related()`**, never `data.author`
    directly, because an unpopulated relation reads back under `<field>_id`.
 5. **Schema names are prefixed per app** (`blog_posts`, `shop_products`) because
