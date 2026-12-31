@@ -123,8 +123,9 @@ back two things an editor restoring copy may not expect:
 
 - the revision's status, so rolling a published story back to a revision filed
   as a draft takes it off the site
-- the old slug, in the public read table only, so a story whose slug changed
-  since then moves back to its old URL on the site and not on the desk
+- the old slug, in the entry's body and the public read table, while the entry's
+  own slug stays, so a story whose slug changed since then moves back to its old
+  URL on the site and not on the desk
 
 This app restores by sending the old revision's title and body through the
 ordinary update route with the current slug in them. The status and the URL stay
