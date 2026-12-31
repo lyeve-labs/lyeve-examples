@@ -190,7 +190,7 @@ const pages: SeedPage[] = [
 		parent: null,
 		body: [
 			'Reads live on the public router under /api/v1/content/{type}. Writes live on the admin router. The split is the reason an application configures two base URLs rather than one.',
-			'A list response is a bare JSON array. There is no envelope, no total and no cursor, so a caller that needs a count reads the rows and counts them.',
+			'A list response is a bare JSON array. There is no envelope, no total and no cursor, so a caller that needs a count asks /api/v1/content/{type}/aggregate, which takes the same filters.',
 			'Unknown query parameters are ignored rather than rejected. A misspelled filter name is a 400, but a misspelled parameter name is a 200 and a full unfiltered page.'
 		].join('\n\n')
 	},

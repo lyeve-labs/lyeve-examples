@@ -166,8 +166,10 @@ requirements instead.
   schedule is sorted by `starts_at` and "upcoming only" is decided in the app
   over rows it already fetched, which is fine for a four-person clinic and
   would not be for a chain.
-- **No aggregate.** "How many hours are free for each practitioner" is a count
-  over fetched rows, not a query.
+- **The front page counts rows it already has.** The engine can count slots for
+  each practitioner with `/aggregate?group_by=practitioner`. The page also shows
+  the next free hour, which a count does not carry, so it reads the slots and
+  counts them in the app.
 - **`limit` is clamped to 1..200.** A diary longer than 200 slots would have to
   page with `offset`.
 - **No email.** Booking stores an appointment and shows a reference. Nothing is

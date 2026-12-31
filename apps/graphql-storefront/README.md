@@ -72,8 +72,9 @@ unpublish route, which does update `_status`. From then on REST hides the row
 and GraphQL keeps returning it. That half is read from the engine's source
 rather than executed here.
 
-**There is no total and no cursor.** A list field returns a bare list. Neither
-surface offers a count, so neither can page against one.
+**There is no total and no cursor.** A list field returns a bare list, and
+GraphQL offers no count to page against. REST counts with
+`GET /api/v1/content/{schema}/aggregate`.
 
 **Ordering is worse on GraphQL.** REST returns `created_at DESC` by default and
 takes `sort=` on date and number fields. A GraphQL list field has no sort

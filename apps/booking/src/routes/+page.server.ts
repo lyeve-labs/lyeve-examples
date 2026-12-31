@@ -4,9 +4,9 @@ import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {
 	// One list of practitioners and one list of slots, joined here. The engine
-	// has no aggregate and no reverse relation lookup, so "how many hours are
-	// still open for each person" is a count the app does over rows it already
-	// had to fetch.
+	// has no reverse relation lookup, and its aggregate route would give the
+	// open hours of each person without the next free one, so both come from the
+	// slots this page reads anyway.
 	const [practitioners, slots] = await Promise.all([listPractitioners(), listSlots()]);
 
 	const free = upcoming(slots).filter(isBookable);

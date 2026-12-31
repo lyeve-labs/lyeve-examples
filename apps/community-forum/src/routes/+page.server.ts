@@ -4,10 +4,11 @@ import { CATEGORIES } from '#lib/forum.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {
-	// Two reads, not one per topic. There is no aggregate and no count route, so
-	// every reply count on this page comes out of one pass over the forum's
-	// replies grouped in memory. A forum with real volume would keep the
-	// counters somewhere that can answer without it.
+	// Two reads, not one per topic. The aggregate route does not group by the
+	// plain text column that names a reply's topic, so every reply count on this
+	// page comes out of one pass over the forum's replies grouped in memory. A
+	// forum with real volume would keep the counters somewhere that can answer
+	// without it.
 	const [topics, comments] = await Promise.all([loadTopics(), readForumComments()]);
 	const counts = countByTopic(comments);
 
@@ -25,8 +26,8 @@ export const load: PageServerLoad = async () => {
 		lastPostedAt: counts[topic.id]?.lastPostedAt ?? null
 	}));
 
-	// Grouping is the app's job: category is a text column and the engine
-	// neither groups nor sorts.
+	// Grouping is the app's job: a list comes back flat, and the engine does not
+	// sort by a text column such as category.
 	return {
 		groups: CATEGORIES.map((category) => ({
 			...category,

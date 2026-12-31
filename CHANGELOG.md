@@ -12,9 +12,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Every example declares `@lyeve-labs/client` ^0.9.0, `@lyeve-labs/client-rest` ^0.3.2 and `@lyeve-labs/ui-kit` ^0.74.1, and no app needed a code change.
 - The shared client and the READMEs describe the engine as it is: list filters take operators, `sort=` orders by date and number fields, the delivery routes read published content anonymously, and search needs the search capability.
 - `make setup` runs through every example at the free tier in under a minute, where it took over an hour, and the ones whose setup needs a license still refuse. Engine 0.70.0 counts only failed sign-ins toward the limit of five per address every fifteen minutes, so the examples no longer wait for each other.
-- `make bench PROFILE=<id>` no longer warns that it could not relax the login limit. The request behind the warning was always refused, and correct sign-ins do not count toward the limit.
+- `make bench PROFILE=<id>` no longer warns that it could not relax the login limit. The engine refuses the request behind the warning, and correct sign-ins do not count toward the limit.
 - `pnpm tour` in the headless-node example runs its search step. It stopped there, license or not, because pnpm 11 has a `search` command of its own that ran in place of the script. Run the step alone with `pnpm run search`.
 - An app served by `make preview` accepts the forms on its own pages, where it answered every one with 403 "Cross-site POST form submissions are forbidden". `make check-pages` posts a form to each app and fails on that answer.
+- The lms-courses example shows every enrollment of a course, where the figure stopped at 200. It counts with `GET /api/v1/content/{schema}/aggregate`, which engine 0.70.0 added, and so do the page counts in docs-portal and the pending replies in community-forum. The other examples no longer say that the engine cannot count or group, and say why they count the rows they read.
 
 ## [0.3.5] - 2026-12-20
 

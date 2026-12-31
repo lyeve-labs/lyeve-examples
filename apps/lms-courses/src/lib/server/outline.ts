@@ -150,15 +150,17 @@ export async function loadCatalog(): Promise<Course[]> {
 /**
  * Counts enrollments for a course.
  *
- * There is no count endpoint, so this is the length of a page, and a page tops
- * out at 200 rows. Only the total ever reaches a page, never the students.
+ * The aggregate route counts the entries a list with the same filters serves,
+ * past the 200 rows a page holds. Only the total ever reaches a page, never
+ * the students.
  */
 export async function enrollmentCount(courseId: string): Promise<number> {
-	const rows = await listContent(lyeve, ENROLLMENTS, {
-		limit: PAGE,
-		filters: { course_id: courseId }
-	});
-	return rows.length;
+	const query = new URLSearchParams({ 'filters[course_id]': courseId });
+	const { count } = await lyeve.request<{ count: number }>(
+		'api',
+		`/api/v1/content/${ENROLLMENTS}/aggregate?${query}`
+	);
+	return count;
 }
 
 export interface LessonStop extends Lesson {

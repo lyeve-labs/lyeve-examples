@@ -71,9 +71,8 @@ second run reports it as already applied.
     comment_votes   the preset: comment (comment_id), voter_key, value
 
 `forum_topics` is this app's own type. `category` is a plain text column with
-no `options`, and the engine has no grouping, so `src/lib/forum.ts` is the only
-definition of a valid category and the grouping on the front page is done in
-the app.
+no `options`, so `src/lib/forum.ts` is the only definition of a valid category.
+A list comes back flat, so the grouping on the front page is done in the app.
 
 The two preset types are shared by every app on the engine. `comments` has no
 column that says which app a reply belongs to, so this forum writes
@@ -113,10 +112,12 @@ orphan its replies. `src/lib/server/comments.ts` owns that convention.
 
 ## What the engine does not do
 
-**No count and no group-by.** A per-topic reply count means reading the forum's
-replies and grouping them in memory, which is what the front page does in one
-pass. A board with real volume would keep counters somewhere that can answer
-without it.
+**No group-by on plain text.** `GET /api/v1/content/{schema}/aggregate` counts
+entries, and a topic page counts its pending replies with it. It groups only by
+a relation, a boolean or a text field with options. A reply names its topic in
+`target_id`, a plain text column, so the front page reads the forum's replies
+once and groups them in memory. A board with real volume would keep counters
+somewhere that can answer without it.
 
 **Lists clamp to 1..200 and carry no total.** Every read pages 200 at a time
 until a short page comes back.

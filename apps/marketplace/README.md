@@ -97,9 +97,9 @@ it happens.
 - **Prefix match.** `filters[field][contains]=` matches a substring, and there
   is no prefix match. Full-text search needs a license with the search
   capability. This example has no search box.
-- **Aggregates.** No counts, no averages, no minimums. The average review score,
-  the in-stock count and the "from $X" price on a seller page are all computed
-  over rows the app already fetched.
+- **Averages and minimums.** The aggregate route counts entries and does nothing
+  else. The average review score and the "from $X" price on a seller page are
+  computed over rows the app already fetched, and so is the in-stock count.
 - **Bounded pages.** `limit` is clamped to 1 at the bottom and 200 at the top,
   and a list response carries no total and no has-more flag.
 - **Anonymous reads of anything but delivered types.** The engine reads

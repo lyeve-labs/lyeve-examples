@@ -84,8 +84,8 @@ example.
    example orders by `order_index` in the application, so it can only order
    the rows a response happened to contain. That is why the space read pulls
    every page through `readAll` before the tree is built.
-3. **No count and no total.** A list response is a bare JSON array. The page
-   count on the landing page is the length of a response, not an aggregate.
+3. **No total on a list.** A list response is a bare JSON array. The page
+   counts on the landing page come from the aggregate route, grouped by space.
 4. **Every field comes back.** The engine narrows rows with `fields=`, and
    this example does not use it, so reading the pages of a space returns every
    body whether the view renders one or not. The page view turns that into an

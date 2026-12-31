@@ -41,7 +41,7 @@
       "method": "GET",
       "path": "/api/v1/content/booking_slots?limit=200",
       "needs": null,
-      "desc": "the front page reads 200 slots to count each practitioner's open hours, because the engine has no aggregate"
+      "desc": "the front page reads 200 slots to count each practitioner's open hours and find the next free one"
     },
     {
       "id": "practitioner-by-slug",

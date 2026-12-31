@@ -71,9 +71,9 @@ browser asks this app, and this app asks the engine.
   default, which is the order a blog wants, so this example sends no sort.
 - **`limit` is clamped to 1..200.** `?limit=3` returns three rows, and a list
   with no `limit` returns 25.
-- **No total.** A list response is a bare array, so there is no count to page
-  against. Pagination past the first screen is offset paging and a short
-  response is how you learn you reached the end.
+- **No total on a list.** A list response is a bare array. Pagination past the
+  first screen is offset paging and a short response is how you learn you
+  reached the end. A page that needs the number asks `/aggregate` for it.
 - **No required relation.** A post with no author is a shape the database will
   accept, because declaring the relation required makes every insert fail. The
   application decides what to render for an unattributed post.

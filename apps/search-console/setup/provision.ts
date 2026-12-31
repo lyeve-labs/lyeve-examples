@@ -52,9 +52,9 @@ await applySchemas(client, [
 console.log('content types ready');
 
 /**
- * Counts articles by paging, because a list answers at most 200 rows and the
- * corpus is larger than that. There is no count endpoint and no total on a
- * list response.
+ * Reads the slug of every article by paging, because a list answers at most 200
+ * rows and the corpus is larger than that. A count alone would not say which
+ * articles are missing.
  */
 async function existingArticleSlugs(): Promise<Set<string>> {
 	const slugs = new Set<string>();
