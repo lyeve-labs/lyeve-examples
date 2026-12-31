@@ -134,12 +134,12 @@ around silently.
 - **Curriculum order is restored in the app.** Rows arrive `created_at DESC`
   unless a list asks for `sort=` on a date or number field. This example sorts
   by `sort_order` in the app.
-- **No total, no aggregate.** A list response is a bare JSON array with no count
-  and no `has_more`. The enrollment figure on a course page is the length of a
-  capped page, so a course with more than 200 enrollments would understate it.
-  Counting properly needs a count endpoint the engine does not have.
-- **`limit` is clamped to 1..200.** The ceiling of 200 bounds every read in
-  this app.
+- **No total on a list.** A list response is a bare JSON array with no count and
+  no `has_more`. The enrollment figure on a course page comes from
+  `GET /api/v1/content/lms_enrollments/aggregate`, which takes the filters a
+  list takes and counts past the 200 rows a page holds.
+- **`limit` is clamped to 1..200.** The ceiling of 200 bounds every list
+  this app reads.
 - **`default` on a field is accepted and then ignored.** No DEFAULT clause is
   emitted, so `progress` is written as `0` explicitly on every enrollment.
 - **Population is best effort.** A relation the engine cannot resolve comes back

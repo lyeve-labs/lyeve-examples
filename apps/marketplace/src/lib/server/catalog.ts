@@ -99,8 +99,8 @@ export async function loadProductDetail(slug: string): Promise<ProductDetail | n
 	const seller = related<SellerRow>(row.data, 'seller');
 	const reviews = await loadReviews(product.id);
 
-	// The engine returns rows and never an aggregate, so the average is worked
-	// out here over the rows it returned.
+	// The engine counts and does not average, so the average is worked out here
+	// over the rows it returned.
 	const averageRating = reviews.length
 		? reviews.reduce((total, review) => total + review.rating, 0) / reviews.length
 		: null;

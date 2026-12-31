@@ -37,6 +37,6 @@ export type ProductDetail = {
 	product: ProductCard;
 	description: string;
 	reviews: Review[];
-	/** Averaged over the rows returned, because the engine returns no aggregate. */
+	/** Averaged over the rows returned, because the engine counts and does not average. */
 	averageRating: number | null;
 };

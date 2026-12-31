@@ -114,9 +114,10 @@ Read this section before lifting any of this into something that sells tickets.
 - **The date cut happens in the app.** The engine takes bounds such as
   `filters[starts_at][gte]=`, and this example reads every event and decides
   "events after today" itself.
-- **No aggregate on the read API.** `/api/v1` answers with a bare JSON array:
-  no total, no has_more, no count endpoint. The number of registrations for an
-  event is the length of a page of rows, and a page holds at most 200.
+- **No total on a list.** A list answers with a bare JSON array, with no total
+  and no has_more. The event page lists its registrations, so it counts the rows
+  it read, and a page holds at most 200. `/aggregate` with the same filter
+  counts past that, and this example does not use it.
 - **A number field comes back typed by the dialect.** Postgres renders `NUMERIC`
   as a JSON number and other engines can hand back a string, so the app
   normalizes before doing arithmetic.

@@ -83,9 +83,9 @@ export async function getAlbum(segment: string): Promise<Album | null> {
 /**
  * Every photo, newest first.
  *
- * The album index needs a count and a cover per album, and the engine cannot
- * group or join, so one list of photos is fetched and grouped here. Filtering
- * per album would be one request per album for the same rows.
+ * The album index needs a count and a cover per album, and a grouped count
+ * carries no cover, so one list of photos is fetched and grouped here.
+ * Filtering per album would be one request per album for the same rows.
  */
 export async function listPhotos(): Promise<Photo[]> {
 	const rows = await listContent<PhotoData>(lyeve, PHOTOS, { limit: 200 });

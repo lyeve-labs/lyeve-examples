@@ -32,8 +32,8 @@ Every page of this example, captured from a running stack with its seeded conten
 - Four content types, three `belongs_to` relations, and a page that reads all of
   them without an N+1.
 - Filtering runs in the engine, so a category page fetches only its own rows.
-- Ordering, stock filtering and every total run in the app, because the engine
-  offers none of them.
+- Ordering, stock filtering and every total run in the app, over the products
+  a page has already read.
 - Images are stored in the engine and served by this app, which is the only way
   a browser can see them.
 - The seed can be run again on a database that already has the catalog in it
@@ -97,9 +97,9 @@ it happens.
 - **Prefix match.** `filters[field][contains]=` matches a substring, and there
   is no prefix match. Full-text search needs a license with the search
   capability. This example has no search box.
-- **Aggregates.** No counts, no averages, no minimums. The average review score,
-  the in-stock count and the "from $X" price on a seller page are all computed
-  over rows the app already fetched.
+- **Averages and minimums.** The aggregate route counts entries and does nothing
+  else. The average review score and the "from $X" price on a seller page are
+  computed over rows the app already fetched, and so is the in-stock count.
 - **Bounded pages.** `limit` is clamped to 1 at the bottom and 200 at the top,
   and a list response carries no total and no has-more flag.
 - **Anonymous reads of anything but delivered types.** The engine reads
@@ -118,9 +118,9 @@ it happens.
 - There is no cart, no checkout and no stock decrement. Nothing here writes at
   request time.
 - It reads the whole catalog in one page because 24 products fit in one page.
-  At a few hundred products, sorting and totals stop being the app's to do:
-  either denormalize the sort key into a column and page through it, or keep an
-  index outside the engine and use the engine as the record of truth.
+  At a few hundred products, sorting and totals stop being the app's to do.
+  The engine sorts by the price column with `sort=` and counts with
+  `/aggregate`, and the page would then read one page of products at a time.
 
 ## Running it
 

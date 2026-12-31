@@ -389,8 +389,8 @@ for (const ticket of tickets) {
 	});
 
 	// Replies go in one at a time so the thread reads in the order it happened.
-	// The engine orders every read created_at DESC and offers no alternative,
-	// so the app reverses the page rather than asking for another sort.
+	// The app's list helper sends no sort, so rows arrive newest first and the
+	// app reverses them.
 	for (const [i, reply] of ticket.replies.entries()) {
 		const slug = `${ticket.slug}-r${i + 1}`;
 		await createContent(client, {

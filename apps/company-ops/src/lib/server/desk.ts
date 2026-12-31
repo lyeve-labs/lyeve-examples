@@ -136,7 +136,8 @@ export async function loadInbox(): Promise<Inbox> {
 /**
  * Counts the sent replies and the drafts waiting per ticket in one pass.
  *
- * There is no count route, so the replies are read and grouped here.
+ * The aggregate route groups by one field and lists the 200 largest groups, and
+ * a desk can hold more tickets than that, so the replies are read and grouped here.
  */
 export async function loadReplyCounts(): Promise<Record<string, { sent: number; drafts: number }>> {
 	const counts: Record<string, { sent: number; drafts: number }> = {};

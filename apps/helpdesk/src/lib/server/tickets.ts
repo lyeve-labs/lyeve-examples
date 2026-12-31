@@ -81,7 +81,7 @@ export type Inbox = Record<TicketStatus, Ticket[]>;
  *
  * A list response is a bare JSON array with no total and no has_more, so the
  * end of the data is a short page and nothing else. Every count this app shows
- * is therefore a full read. A desk with real volume would keep its counters
+ * comes from such a read. A desk with real volume would keep its counters
  * somewhere that can answer without one.
  */
 async function readAll<T>(
@@ -117,7 +117,7 @@ export async function loadInbox(): Promise<Inbox> {
 	return inbox;
 }
 
-/** Urgent first, then newest. The engine returns created_at DESC and nothing else. */
+/** Urgent first, then newest. Rows arrive created_at DESC. */
 export function sortForQueue(tickets: Ticket[]): Ticket[] {
 	return [...tickets].sort(
 		(a, b) =>
@@ -129,10 +129,11 @@ export function sortForQueue(tickets: Ticket[]): Ticket[] {
 /**
  * Counts replies per ticket in one pass.
  *
- * There is no aggregate and no count route, so a reply count on a list row
- * means reading the replies and grouping them here. relationId is what makes
- * the grouping possible: an unpopulated belongs_to reads back under
- * `ticket_id`, and the bare `ticket` key on the same row is always null.
+ * The aggregate route groups by a relation but lists only the 200 largest
+ * groups, and a desk can hold more tickets than that, so the replies are read
+ * and grouped here. relationId is what makes the grouping possible: an
+ * unpopulated belongs_to reads back under `ticket_id`, and the bare `ticket`
+ * key on the same row is always null.
  */
 export async function loadReplyCounts(): Promise<Record<string, number>> {
 	const counts: Record<string, number> = {};

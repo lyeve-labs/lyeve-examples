@@ -316,7 +316,7 @@ function explain(err: unknown): string {
 }
 
 const HINTS: Record<number, string> = {
-	401: 'The token was missing, expired or rejected. Nothing on the engine reads without one.',
+	401: 'The token was missing, expired or rejected, or the password is wrong. Five wrong passwords lock the account for this address for fifteen minutes, and the right one answers 401 too.',
 	429: 'The login route is rate limited per address, and a few wrong passwords use up the limit. Check the password, then wait fifteen minutes.',
 	403: 'The account is authenticated but its role is not allowed to do this. Publishing content needs admin.',
 	404: 'No such route or no such record. A misspelled content type name reads as a missing route.',

@@ -22,7 +22,7 @@ interface PageRow {
 	legacy_id?: string;
 }
 
-/** The list route has no total, so a count is a walk until a short page. */
+/** Reads every row. The list route has no total, so the end is a short page. */
 async function countAll<T>(schema: string, populate?: string[]): Promise<ContentEntry<T>[]> {
 	const all: ContentEntry<T>[] = [];
 	for (let offset = 0; ; offset += 200) {

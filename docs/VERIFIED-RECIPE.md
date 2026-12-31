@@ -136,7 +136,11 @@ you the slug is free when it is not.
 
     GET /api/v1/content/{schema}?limit=&offset=&filters[col]=&populate=&depth=
 
-Returns a **bare JSON array**, with no envelope, no total and no has_more.
+Returns a **bare JSON array**, with no envelope, no total and no has_more. For a
+number, `GET /api/v1/content/{schema}/aggregate` takes the same filters and
+answers `{"count":12,"groups":[],"more":false}`. `group_by=` counts each value of
+a relation, a boolean or a text field with options, up to the 200 largest, and
+any other field is a 422.
 
 - `limit` is clamped to **1..200** and defaults to 25. `?limit=3` returns 3 rows.
 - `filters[col]=value` is equality. `filters[col][op]=value` takes ne, gt, gte,
@@ -189,8 +193,8 @@ also locks the account for that address after five wrong passwords in fifteen
 minutes, and then answers 401 to the correct one.
 
 A login that succeeds gives its attempt back once it is answered, so only a
-burst of more than five at the same moment can meet the limit. Engines before
-0.70.0 counted every attempt.
+burst larger than the attempts left can meet the limit: five when none has
+failed lately. Engines before 0.70.0 counted every attempt.
 
 Two things about this are worth knowing before it costs you an afternoon.
 

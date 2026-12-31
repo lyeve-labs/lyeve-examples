@@ -94,16 +94,17 @@ export function outline(pages: DocPageContent[]): DocPage[] {
 /**
  * Page counts per space.
  *
- * A list response is a bare array with no total, so counting rows means
- * reading them. For a catalog this size that is one request.
+ * The aggregate route groups by a belongs_to relation and answers with the id
+ * of each space and its count, so no page body is read to count it. It lists
+ * the 200 largest groups, far more spaces than a portal has.
  */
 export async function countPagesBySpace(): Promise<Record<string, number>> {
-	const rows = await readAll<PageFields>(PAGES);
+	const { groups } = await lyeve.request<{ groups: { value: string | null; count: number }[] }>(
+		'api',
+		`/api/v1/content/${PAGES}/aggregate?group_by=space`
+	);
 	const counts: Record<string, number> = {};
-	for (const row of rows) {
-		const spaceId = relationId(row.data, 'space');
-		if (spaceId) counts[spaceId] = (counts[spaceId] ?? 0) + 1;
-	}
+	for (const { value, count } of groups) if (value) counts[value] = count;
 	return counts;
 }
 

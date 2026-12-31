@@ -55,10 +55,10 @@ export interface ReviewRow {
  * The index: every collection, and every product, in one request.
  *
  * The whole product list is fetched because the counts and the cheapest price
- * on each card are worked out here. GraphQL offers no aggregate and no group,
- * exactly as REST offers no aggregate and no group. What it does offer is both
- * lists in a single round trip, which is the one thing this page could not have
- * over REST.
+ * on each card are worked out here. GraphQL offers no aggregate and no group.
+ * REST counts by collection and offers no minimum, so the prices would need the
+ * products there too. What GraphQL does offer is both lists in a single round
+ * trip, which is the one thing this page could not have over REST.
  *
  * `limit` on a list field accepts 1 to 500 and is clamped into that range. The
  * REST route clamps to 1..200 instead, so a GraphQL page can be the larger of

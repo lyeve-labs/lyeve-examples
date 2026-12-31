@@ -3,7 +3,7 @@
   "name": "Support Helpdesk",
   "prefix": "desk_",
   "tagline": "A support desk whose inbox reads every ticket and every reply on each view.",
-  "realWorld": "Agents work a queue of tickets and the threads under them. The engine has no count and no negated filter, so the inbox pages through every ticket by status and every reply to show a reply count, and the cost of one inbox view grows with the whole desk.",
+  "realWorld": "Agents work a queue of tickets and the threads under them. The inbox pages through every ticket by status and every reply to show a reply count, and the cost of one inbox view grows with the whole desk.",
   "seed": {
     "desk_tickets": 1000,
     "desk_replies": 3000

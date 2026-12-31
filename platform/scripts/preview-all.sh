@@ -63,8 +63,11 @@ for dir in "$REPO"/apps/*/; do
   # The cd comes first so that & backgrounds setsid alone and $! is the pid
   # that becomes the server. Backgrounding the cd with it made $! a wrapper
   # shell, which a stop killed while the server ran on in its own session.
+  #
+  # ORIGIN is the address the pages are opened at. Without it the server takes
+  # its own origin to be https and refuses every form its pages post.
   ( cd "$dir" || exit 1
-    PORT=$port setsid node build/index.js > "$STACK/logs/preview-$name.log" 2>&1 < /dev/null &
+    PORT=$port ORIGIN="http://localhost:$port" setsid node build/index.js > "$STACK/logs/preview-$name.log" 2>&1 < /dev/null &
     echo "$! $name $port" >> "$PIDS" )
   printf '  %-22s http://localhost:%s\n' "$name" "$port"
   port=$((port + 1))

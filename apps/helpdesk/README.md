@@ -98,9 +98,12 @@ These are real limits, not gaps in the example.
   and this example uses none of them. The Active tab is two exact queries
   merged in `loadInbox`, a ticket thread is the page reversed, and the queue
   orders by priority in memory.
-- **No count and no aggregate.** Nothing returns a total, so every number on
-  the inbox tabs is a full read of the rows behind it. A desk with real volume
-  would keep its counters somewhere that can answer without one.
+- **The inbox counts the rows it reads.** It reads the tickets of every status
+  and counts them for its tabs, although it lists one view at a time.
+  `/aggregate` with a status filter could answer for the other tabs. Reply
+  counts read every reply, because a grouped count lists only the 200 largest
+  groups and a desk can hold more tickets than that. A desk with real volume
+  would keep its counters somewhere that can answer without a full read.
 - **`PUT` replaces the body, it does not merge into it.** Changing one field
   means sending every field back. Sending `status` alone erases the message and
   the requester.

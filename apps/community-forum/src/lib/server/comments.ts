@@ -59,8 +59,8 @@ export interface Reply {
 
 /**
  * The content list ceiling. Lists clamp to 1..200, return a bare array with
- * no total, and always order newest first, so a full read pages until a short
- * page comes back.
+ * no total, and order newest first when no sort is sent, so a full read pages
+ * until a short page comes back.
  */
 const PAGE = 200;
 
@@ -109,9 +109,11 @@ export interface ThreadCounts {
 /**
  * Groups this forum's replies by topic id. Topics with no replies are absent.
  *
- * There is no count or group-by route, so a per-topic reply count is one read
- * of every reply grouped in memory. A board with real volume would keep
- * counters on the topic instead.
+ * The aggregate route groups by a relation, a boolean or a text field with
+ * options, and `target_id` is plain text. The board also shows when each topic
+ * was last answered, which a count does not carry. So this is one read of every
+ * reply grouped in memory, and a board with real volume would keep counters on
+ * the topic instead.
  */
 export function countByTopic(comments: EngineComment[]): Record<string, ThreadCounts> {
 	const counts: Record<string, ThreadCounts> = {};
@@ -141,12 +143,16 @@ export async function moderationQueue(): Promise<EngineComment[]> {
 
 /** How many replies to one topic are waiting for a moderator. */
 export async function pendingCount(topicId: string): Promise<number> {
-	const rows = await readAll<CommentData>(COMMENTS, {
-		target_schema: TARGET_SCHEMA,
-		target_id: topicId,
-		status: 'pending'
+	const query = new URLSearchParams({
+		'filters[target_schema]': TARGET_SCHEMA,
+		'filters[target_id]': topicId,
+		'filters[status]': 'pending'
 	});
-	return rows.length;
+	const { count } = await lyeve.request<{ count: number }>(
+		'api',
+		`/api/v1/content/${COMMENTS}/aggregate?${query}`
+	);
+	return count;
 }
 
 /** The status each decision writes. The preset's enum has no trashed state. */

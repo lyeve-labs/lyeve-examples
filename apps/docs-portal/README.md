@@ -35,7 +35,7 @@ A page belongs to a space and, optionally, to another page. Both links are
 plain `belongs_to` relations, and the second one points `docs_pages` at itself.
 The engine stores those edges and nothing more. It cannot return a tree, its
 sort orders a whole list by one field rather than siblings under a parent, and
-it cannot say how many rows matched. Everything a documentation site needs
+a list does not say how many rows matched. Everything a documentation site needs
 from a hierarchy is assembled in the SvelteKit server after one flat read.
 
 That work is deliberately visible. `src/lib/tree.ts` holds all of it, a hundred
@@ -84,8 +84,8 @@ example.
    example orders by `order_index` in the application, so it can only order
    the rows a response happened to contain. That is why the space read pulls
    every page through `readAll` before the tree is built.
-3. **No count and no total.** A list response is a bare JSON array. The page
-   count on the landing page is the length of a response, not an aggregate.
+3. **No total on a list.** A list response is a bare JSON array. The page
+   counts on the landing page come from the aggregate route, grouped by space.
 4. **Every field comes back.** The engine narrows rows with `fields=`, and
    this example does not use it, so reading the pages of a space returns every
    body whether the view renders one or not. The page view turns that into an

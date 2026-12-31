@@ -38,7 +38,7 @@ export const PRIORITY_STYLE: Record<TicketPriority, string> = {
 	low: 'bg-slate-100 text-slate-600 ring-slate-500/20'
 };
 
-/** Queue order. The engine sorts by created_at only, so this is applied in the app. */
+/** Queue order. The engine does not sort by a text field, so this is applied in the app. */
 export const PRIORITY_RANK: Record<TicketPriority, number> = {
 	urgent: 0,
 	high: 1,

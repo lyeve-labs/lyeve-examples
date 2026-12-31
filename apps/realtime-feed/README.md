@@ -184,12 +184,13 @@ live stream included.
 
 ## What the engine does not do
 
-- **No counts.** Every count and every ordering on this board is computed
+- **The board counts what it reads.** Every count and every ordering is computed
   after a full read. `filters[state][ne]=resolved` could narrow the read, and
   this example reads all incidents and splits them here.
-- **No aggregate.** A service's color is the worst severity among its open
-  incidents, computed in the page. Nothing below the app knows that an
-  unresolved critical incident should turn a service red.
+- **No worst value.** The aggregate route counts and does not rank. A service's
+  color is the worst severity among its open incidents, computed in the page.
+  Nothing below the app knows that an unresolved critical incident should turn a
+  service red.
 - **No total on a list.** The response is a bare array, so a short page is the
   only signal that the data ended.
 - **No required relation.** An incident with no service is a shape the database

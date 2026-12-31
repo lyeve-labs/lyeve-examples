@@ -1,7 +1,7 @@
 /**
  * Step 5. Search, and the content that search cannot see.
  *
- *   pnpm search
+ *   pnpm run search
  *
  * This script searches on the admin router, behind a token. The public route,
  * /api/v1/search/{schema}, answers anyone, but only for the types a tenant

@@ -5,8 +5,8 @@
 
 	let { data }: { data: PageData } = $props();
 
-	// Counting and summing are the app's work. The engine returns rows and no
-	// aggregate of any kind, so a total is only ever a total of what came back.
+	// The page lists every product it read, so the in-stock count and the
+	// cheapest price come from those rows and cost no second request.
 	const inStock = $derived(data.products.filter((product) => product.stock > 0).length);
 	const cheapest = $derived(
 		data.products.length === 0

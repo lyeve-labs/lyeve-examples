@@ -350,8 +350,9 @@ desk.
 - **Error tracking sees flows and panics.** A request the engine refuses is
   in the log and the captures, but not in error tracking.
 
-The same limits of the engine's queries as in the helpdesk example hold here:
-no count route, so every inbox number is a full read. Sending a draft rewrites
-the reply through the admin route, which replaces the body. A status move goes
-through the content API, which writes only the status, so it keeps what the
-triage flow wrote.
+As in the helpdesk example, the inbox reads the tickets of every status and
+counts the rows, although it lists one status at a time. The engine could count
+the others with `/aggregate?group_by=status`. Sending a draft rewrites the reply
+through the admin route, which replaces the body. A status move goes through the
+content API, which writes only the status, so it keeps what the triage flow
+wrote.
