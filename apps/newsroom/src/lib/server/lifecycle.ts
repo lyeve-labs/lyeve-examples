@@ -134,8 +134,13 @@ export async function restoreRevision(id: string, revisionNum: number): Promise<
  *
  * `scheduled_publish_at` must be in the future or the route answers 400. A
  * background worker in the content plugin polls every thirty seconds and
- * publishes the story once the time has passed. It writes the way the desk
- * does, so the story reaches the front page and a revision is filed.
+ * publishes the story once the time has passed, if it is a draft then. It
+ * writes the way the desk does, so the story reaches the front page and a
+ * revision is filed.
+ *
+ * Publishing or archiving the story first leaves the embargo set. A story moved
+ * back to draft after its time then goes out on the next pass, so clear the
+ * embargo to keep it back.
  */
 export async function setEmbargo(id: string, publishAt: string): Promise<void> {
 	await lyeve.request('admin', `/api/admin/content/${id}/entry-schedule`, {

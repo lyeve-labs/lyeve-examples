@@ -53,7 +53,14 @@
 	{#if story.embargo}
 		<p class="mt-3 text-sm text-slate-600">
 			Embargoed until {new Date(story.embargo).toLocaleString()}. The content plugin's scheduler
-			polls every thirty seconds and publishes the story on its first pass after that time.
+			polls every thirty seconds and publishes drafts only.
+			{#if story.status === 'draft'}
+				This story goes out on the first pass after that time.
+			{:else}
+				This story is {story.status}, so nothing happens at that time. The embargo stays set, and a
+				story moved back to draft still goes out by it, within thirty seconds if the time has
+				passed. Clear the embargo to stop that.
+			{/if}
 		</p>
 	{/if}
 </header>
@@ -286,8 +293,9 @@
 				</form>
 			</div>
 			<p class="mt-3 text-xs text-slate-500">
-				Each button writes the status once, with <code>PUT /api/admin/content/{'{id}'}</code>. That
-				moves the desk and the public site together, and files a revision when the status changes.
+				Each button sends the status with <code>PUT /api/admin/content/{'{id}'}</code>. That moves the
+				desk and the public site together, and files a revision when the status changes. On an
+				approved story, Publish then moves the review to published too.
 			</p>
 
 			<h3 class="mt-5 text-sm font-medium">Embargo</h3>

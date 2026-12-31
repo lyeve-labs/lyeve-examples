@@ -352,7 +352,7 @@ async function ensureEmbargo(c: LyeveClient): Promise<void> {
 
 	// The route refuses a time in the past with a 400, so this is well clear of
 	// now. A background worker in the content plugin polls every thirty seconds
-	// and publishes the story once the time has passed.
+	// and publishes a draft once its time has passed.
 	const at = new Date(Date.now() + 6 * 60 * 60 * 1000).toISOString();
 	await c.request('admin', `/api/admin/content/${story.id}/entry-schedule`, {
 		method: 'PUT',

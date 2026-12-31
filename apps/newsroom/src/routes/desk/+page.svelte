@@ -58,7 +58,7 @@
 						{#if story.standfirst}
 							<p class="mt-0.5 max-w-md text-xs text-slate-500">{story.standfirst}</p>
 						{/if}
-						{#if story.embargo}
+						{#if story.embargo && story.status === 'draft'}
 							<p class="mt-0.5 text-xs text-slate-500">
 								Embargoed until {new Date(story.embargo).toLocaleString()}
 							</p>

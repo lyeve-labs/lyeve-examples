@@ -31,14 +31,14 @@
     {
       "file": "desk-id.webp",
       "route": "/desk/[id]",
-      "url": "/desk/6635138b-a68f-4658-9d2d-9d283c612832",
+      "url": "/desk/8ee40e8b-965f-4a16-a488-ee0c6301415a",
       "title": "The fish market that moved and came back · desk",
       "viewport": "desktop"
     },
     {
       "file": "desk-id-preview.webp",
       "route": "/desk/[id]/preview",
-      "url": "/desk/6635138b-a68f-4658-9d2d-9d283c612832/preview",
+      "url": "/desk/8ee40e8b-965f-4a16-a488-ee0c6301415a/preview",
       "title": "Preview: The fish market that moved and came back",
       "viewport": "desktop"
     },

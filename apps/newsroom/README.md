@@ -29,7 +29,7 @@ Every page of this example, captured from a running stack with its seeded conten
 
 ## Read this first
 
-**A story has one status, and the desk writes it once.** It is `draft`,
+**A story has one status, and the desk moves it through one route.** It is `draft`,
 `published` or `archived`. `PUT /api/admin/content/{id}` with a `status` moves
 the entry the desk reads and the row the public routes serve, where the same
 value reads as `_status`. The public list shows the story only while it is
@@ -39,24 +39,28 @@ Each of these writes moves both:
 
 | What moves the status | Files a revision |
 |---|---|
-| `PUT /api/admin/content/{id}`, which every button on the desk calls | yes, with its change note |
-| An embargo (`scheduled_publish_at`) that comes due | yes, noted `cron: automated publish` |
+| `PUT /api/admin/content/{id}`, which Publish, Back to draft and Archive call | yes, with its change note |
+| An embargo (`scheduled_publish_at`) that comes due on a draft | yes, noted `cron: automated publish` |
 | `PUT /api/v1/content/{schema}/{id}/publish` and `/unpublish` | no |
 | The last approval of a review with `publish_on_approve` | no |
 | A review's `publish` and `unpublish` transitions | no |
 
 The right column is why the desk publishes through the admin route. A story
 published by one of the last three still reads as a draft in its version
-history, and only the audit trail shows the move.
+history. The audit trail shows the move, and for the last two the review does
+as well.
 
 Two more consequences worth knowing before you build on this:
 
 - An embargo is fired by a worker in the content plugin that polls every thirty
-  seconds, so the story appears up to thirty seconds after its time.
+  seconds, so the story appears up to thirty seconds after its time. It
+  publishes drafts only, and publishing or archiving a story early leaves its
+  embargo set. A story moved back to draft after that time goes out on the next
+  pass, so clear the embargo first to keep it back.
 - Asking the public route for drafts is `filters[_status]=draft`, and it takes a
-  caller who may read drafts. Any other caller gets a 403. On a schema without
-  `with_draft_publish` the same filter is accepted and then fails in the store,
-  so the answer is a **503**, not a 400.
+  caller who may read drafts. Any other signed-in caller gets a 403. On a
+  schema without `with_draft_publish` the same filter is accepted and then fails
+  in the store, so the answer is a **503**, not a 400.
 
 ## Run it
 
@@ -149,7 +153,8 @@ taken from the caller.
   with `publish_on_approve: false`, so an approved story waits for the desk or
   for its embargo, and the publish files a revision. The plugin does not follow
   a publish made at the desk, so the desk's publish button then moves the
-  assignment to `published` with the `publish` transition. An embargo that fires
+  assignment to `published` with the `publish` transition, which sets the same
+  status again and files no second revision. An embargo that fires
   leaves the assignment at `approved`.
 - **`approved` and `published` end the stage actions.** Approve, reject and
   request changes on either is a 409. `publish` is the one move from

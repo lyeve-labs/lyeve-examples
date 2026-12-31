@@ -231,7 +231,8 @@ export const actions: Actions = {
 		try {
 			await publishStory(params.id, 'published from the desk');
 			// The plugin does not follow a publish made here, so an approved
-			// review is moved to published by hand.
+			// review is moved to published by hand. The transition sets the same
+			// status again and files no second revision.
 			const assignment = await getAssignment(params.id);
 			if (assignment?.status === 'approved') {
 				await transitionAssignment(assignment.id, 'publish', 'published from the desk');
