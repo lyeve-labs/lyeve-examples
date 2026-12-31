@@ -113,9 +113,8 @@ type Seed = { slug: string; title: string };
  * Creates the rows whose slugs are missing and returns slug to id for every
  * seed, created here or already present.
  *
- * Writes go through the admin route. The public v1 write endpoint would land
- * the row in the generated table only, where search and the admin UI never see
- * it, and nothing reports that at the time.
+ * Writes go through the admin route, which refuses a slug that is taken. The
+ * public v1 write endpoint would accept it.
  */
 async function ensure<T extends Seed>(
 	schema: string,

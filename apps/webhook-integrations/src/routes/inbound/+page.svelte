@@ -139,8 +139,8 @@
 	<p class="mt-1 text-sm text-slate-500">
 		Rows the inbound endpoint wrote. It inserts into the content type's generated table directly,
 		not through the entries table, so a shipment is readable through the content API and is
-		invisible to search and to the admin content list. That is the same trade the public content
-		write makes.
+		invisible to search and to the admin content list. A row the public content write stores is
+		copied there, and one stored here is not.
 	</p>
 	{#if data.shipments.length === 0}
 		<p class="mt-3 text-sm text-slate-500">None yet. Send a valid sample above.</p>

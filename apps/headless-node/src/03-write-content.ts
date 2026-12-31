@@ -1,23 +1,23 @@
 /**
- * Step 3. Write content, through the door that counts.
+ * Step 3. Write content, through the admin route.
  *
  *   pnpm write-content
  *
  * There are two write paths and they are not equivalent.
  *
  *   POST /api/v1/content/{type}   body {"data": {...}}
- *       Writes straight into the generated table. Readable from the v1 router.
- *       Invisible to search and invisible in the admin UI, permanently, with no
- *       error at any point. @lyeve-labs/client-rest exports this one as
- *       createContent().
+ *       Writes the generated table. The engine copies the entry into the
+ *       catalog a moment later, where search and the admin UI read it. It
+ *       does not record who wrote the entry, and it answers 201 for a slug
+ *       that is taken.
+ *       @lyeve-labs/client-rest exports this one as createContent().
  *
  *   POST /api/admin/content       body {schema, slug, title, body, status}
  *       Writes the catalog row and mirrors it into the generated table.
- *       Readable from v1, findable by search, editable by a human in the admin.
+ *       Records who wrote it, and refuses a slug that is taken with a 409.
  *
- * Use the admin route for everything you would be sad to lose. The SDK ships no
- * wrapper for it, so this is a plain post. Step 5 demonstrates what the other
- * route costs.
+ * These examples use the admin route. The SDK ships no wrapper for it, so this
+ * is a plain post. Step 5 writes one entry through the other route.
  *
  * The seed runs to 26 entries on purpose. Paging behavior is invisible on a
  * collection that fits in one page, and a demonstration that cannot fail is

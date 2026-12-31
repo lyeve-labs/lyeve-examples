@@ -69,8 +69,8 @@ await applySchemas(client, [
 console.log('content types ready');
 
 // One page written the way the app itself would write it, so the report page can
-// put a searchable entry next to the migrated ones. Without a control, a search
-// that returns nothing looks like a broken search box rather than the point.
+// search for it next to the migrated ones. Without a control, a search that finds
+// no migrated post could as well be a broken search box.
 const CONTROL_SLUG = 'migration-notes';
 const controlExists = (await listContent<{ slug?: string }>(client, PAGES, { limit: 200 })).some(
 	(row) => row.data.slug === CONTROL_SLUG
@@ -83,7 +83,7 @@ if (!controlExists) {
 		body: {
 			slug: CONTROL_SLUG,
 			body_html:
-				'<p>This page was written through the admin content route rather than imported by the tool. It carries no legacy id, because it did not come from the old system, and it is the one page on this site that search can find.</p>',
+				'<p>This page was written through the admin content route rather than imported by the tool. It carries no legacy id, because it did not come from the old system. Search finds it beside the migrated posts.</p>',
 			published_at: new Date().toISOString()
 		}
 	});

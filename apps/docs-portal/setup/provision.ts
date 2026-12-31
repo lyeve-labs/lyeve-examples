@@ -140,8 +140,8 @@ const pages: SeedPage[] = [
 		order: 3,
 		parent: null,
 		body: [
-			'There are two write paths and they are not interchangeable. The admin content route records the entry, indexes it for search and mirrors it into the generated table. The public content route writes only the table.',
-			'Content written the second way reads back correctly over the public API and stays invisible to search and to the admin interface for the rest of its life. Nothing reports this. Search returns a perfectly ordinary empty result.',
+			'There are two write paths and they are not interchangeable. The admin content route records the entry and who wrote it, and mirrors it into the generated table. The public content route writes the table, and the engine copies the entry a moment later.',
+			'Search and the admin interface find both. An entry written the second way does not record who wrote it, and its slug is not checked: the route answers 201 for a slug that is taken, where the admin route answers 409.',
 			'The admin route wants the title twice, once at the top level and once inside the body, because the body is validated against the fields of the type it names.',
 			'    POST /api/admin/content\n    {"schema":"docs_pages","slug":"installation","title":"Installation",\n     "body":{"title":"Installation","slug":"installation"},"status":"published"}'
 		].join('\n\n')
@@ -241,7 +241,7 @@ const pages: SeedPage[] = [
 		parent: null,
 		body: [
 			'    GET /api/admin/search?q=relations&schema=docs_pages&limit=20',
-			'Search runs over recorded entries rather than the generated tables, so it sees exactly the content that was written through the admin content route and nothing else.',
+			'Search runs over recorded entries rather than the generated tables. An entry written through the admin content route is there when the write answers, and one written through the public route a moment later.',
 			'A hit carries the entry id, the slug, the title and the body as it was stored. The body is the write shape, which is why a relation appears there under its own name while a content read returns it under name_id.',
 			'The public search route, /api/v1/search/{type}, answers anyone, but only for the types a tenant lists as public. This portal lists none, so its search box is a request to its own server, which holds the credential and forwards the query. Both routes need a license with the search capability.'
 		].join('\n\n')

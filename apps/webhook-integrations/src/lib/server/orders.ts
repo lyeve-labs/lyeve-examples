@@ -72,10 +72,8 @@ export interface NewOrder {
  * Writes an order through the admin route.
  *
  * That route is the one that publishes the lifecycle event the webhook
- * dispatcher subscribes to, and it is also the only path that lands in
- * `sys_content_entries`. The public content write does publish an event too,
- * but its payload is the generated row rather than the entry, and what it
- * writes is invisible to search for good.
+ * dispatcher subscribes to, with the whole entry as its payload. The public
+ * content write publishes an event too, and its payload is the generated row.
  */
 export async function placeOrder(input: NewOrder): Promise<{ id: string; slug: string }> {
 	const slug = input.reference.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

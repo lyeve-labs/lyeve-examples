@@ -204,9 +204,7 @@ export async function addReply(
  *
  * An edit is `PUT /api/admin/content/{id}`, and the id is the one a v1 read
  * returns: the admin write mirrors into the generated table under the same id.
- * It stays on the admin router for the same reason every write does. The public
- * v1 write path skips sys_content_entries, and an entry that never lands there
- * is invisible to search and to the admin UI for good.
+ * It stays on the admin router, which files a revision with the change note.
  *
  * The body is replaced rather than merged, so the whole field set goes back on
  * every edit. Sending status alone would erase the message and the requester.

@@ -4,11 +4,7 @@
  * Safe to run more than once: applying a schema that exists is accepted, and
  * seeding stops if the storefront already has products.
  *
- * The seed goes in through the admin content route, which is the only write
- * path that records an entry in `sys_content_entries` as well as the generated
- * table. The GraphQL mutations this plugin generates write the generated table
- * only, so seeding through them would leave a catalog that this app can read
- * and that search and the admin UI cannot see.
+ * The seed goes in through the admin content route, like every other example.
  */
 import {
 	lyeveFromEnv, applySchemas, belongsTo, listContent, createContent

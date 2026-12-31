@@ -29,21 +29,21 @@ Every page of this example, captured from a running stack with its seeded conten
 
 ## Read this before you migrate anything
 
-**Everything the tool imports is invisible to search and to the admin UI, and
-nothing warns you.** The tool writes each entry with
-`POST /api/v1/content/{schema}` and a body of `{"data": {...}}`. That route
-inserts into the schema's generated table and stops there. Search reads the
-admin content table, so a migrated row is never indexed. The engine returns
-`total: 0` for a phrase that is plainly in a migrated headline, with a 200 and no
-error. The report page puts that query next to the same query against one page
-written through `POST /api/admin/content`, so you can see the two answers side by
-side.
+**What the tool imports reaches search and the admin UI as a copy.** The tool
+writes each entry with `POST /api/v1/content/{schema}` and a body of
+`{"data": {...}}`. That route inserts into the schema's generated table. Search
+and the admin UI read the admin content table, and the engine copies each entry
+there a moment after the write answers, under the same id. The report page
+searches for a phrase in a migrated headline, next to the same query shape
+against one page written through `POST /api/admin/content`, and both are found.
 
-There is no switch for this. If your content has to be searchable, either write
-your own importer against `POST /api/admin/content`, or accept that the imported
-corpus is reachable by `/api/v1` reads and by nothing else. Re-importing the same
-rows through the admin route afterwards is not a fix: that route mirrors into the
-generated table too, so you end up with every row twice.
+Two things differ from an entry written through the admin route. A migrated
+entry does not record who wrote it, and its slug is not checked: the route
+accepts a slug another entry holds, and the admin UI lists the second one with a
+suffix. Check the slugs in the export before you migrate.
+
+An engine older than 0.54.0 makes no copy. Rows imported there appear after an
+upgrade, the first time the admin UI lists their content type.
 
 **No single base URL works.** The tool builds one client and points it at
 `--admin-url`. It authenticates against `/api/admin/auth/login` and lists schemas
@@ -257,8 +257,9 @@ It is safe to run again. Every stage passes `--resume`.
 
 ## What this example does not do
 
-- **It does not make migrated content searchable.** It proves that it is not,
-  and explains the only two ways out.
+- **It does not say who wrote an entry.** The tool writes through the public
+  route, which does not record the account that called it. The byline here is a
+  relation the export carries.
 - **It does not import media.** The exports carry no attachments. A real
   migration needs a fourth pass that uploads each file to
   `POST /api/admin/media` and rewrites the reference in the body, and the

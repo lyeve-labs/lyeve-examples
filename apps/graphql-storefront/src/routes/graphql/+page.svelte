@@ -133,11 +133,10 @@
 
 <h3 class="mt-8 text-sm font-medium uppercase tracking-wide text-slate-400">Mutations</h3>
 <p class="mt-2 max-w-2xl text-sm text-slate-600">
-	Generated for every content type, and unused here. A mutation writes straight to the generated
-	table and never to
-	<code class="rounded bg-slate-100 px-1 text-xs">sys_content_entries</code>, so anything created
-	through one is invisible to search and to the admin UI, permanently and without an error. The
-	README says more.
+	Generated for every content type, and unused here. A mutation writes to the generated table, and
+	the engine copies the row into
+	<code class="rounded bg-slate-100 px-1 text-xs">sys_content_entries</code> a moment later, where
+	search and the admin UI read it.
 </p>
 <p class="mt-2 font-mono text-xs text-slate-600">{data.mutationNames.join('  ')}</p>
 

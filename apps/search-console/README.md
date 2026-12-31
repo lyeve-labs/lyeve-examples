@@ -38,12 +38,11 @@ serves `/api/v1/search/{schema}` to anyone, for the schemas a tenant lists as
 public, which this example does not use. Both need a license with the search
 capability.
 
-**Search only sees content written through the admin route.** It reads
-`sys_content_entries`, and only `POST /api/admin/content` puts a row there. An
-article written to `POST /api/v1/content/kb_articles` lands in the generated
-table, is readable through the content router, and is invisible to every search
-in this app permanently, with `total: 0` and no error anywhere. This is why
-`setup/provision.ts` writes with `createContent` and why that is not negotiable.
+**Search reads `sys_content_entries`.** `POST /api/admin/content` writes there
+itself, which is why `setup/provision.ts` uses `createContent`: an article is
+searchable when the write answers. An article written to
+`POST /api/v1/content/kb_articles` lands in the generated table, and the engine
+copies it a moment later, so a search in the same instant can miss it.
 
 **A synonym group changes nothing in the engine.** The plugin stores groups,
 serves four routes for managing them, and has a query-expansion helper that

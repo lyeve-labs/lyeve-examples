@@ -96,12 +96,12 @@ export interface CreateOptions {
 }
 
 /**
- * Writes through the admin router, which is the only path that produces content
- * the whole product can see.
+ * Writes through the admin router, which records who wrote the entry and
+ * refuses a slug that is taken with a 409.
  *
- * The public v1 write endpoint writes straight to the generated table and
- * bypasses `sys_content_entries`, so anything created that way is invisible to
- * search and to the admin UI, permanently and without an error.
+ * The public v1 write endpoint does neither. It answers 201 for a taken slug,
+ * and the engine then lists the entry in the admin UI under that slug with a
+ * suffix.
  */
 export async function createContent(client: LyeveClient, opts: CreateOptions): Promise<{ id: string }> {
 	return client.request<{ id: string }>('admin', '/api/admin/content', {

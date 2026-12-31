@@ -25,9 +25,9 @@ export interface SearchResponse {
  * anyone, for the schemas a tenant lists as public. Both need a license with
  * the search capability.
  *
- * It reads `sys_content_entries`, which means it only ever sees content written
- * through `createContent`. Entries written to the public v1 endpoint are
- * invisible here forever, and the response is a perfectly ordinary `total: 0`.
+ * It reads `sys_content_entries`. An entry written through `createContent` is
+ * there when the write answers. The engine copies one written to the public v1
+ * endpoint a moment later, so a search in the same instant can miss it.
  */
 export async function search(
 	client: LyeveClient,

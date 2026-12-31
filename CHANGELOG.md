@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `pnpm tour` in the headless-node example runs its search step. It stopped there, license or not, because pnpm 11 has a `search` command of its own that ran in place of the script. Run the step alone with `pnpm run search`.
 - An app served by `make preview` accepts the forms on its own pages, where it answered every one with 403 "Cross-site POST form submissions are forbidden". `make check-pages` posts a form to each app and fails on that answer.
 - The lms-courses example shows every enrollment of a course, where the figure stopped at 200. It counts with `GET /api/v1/content/{schema}/aggregate`, which engine 0.70.0 added, and so do the page counts in docs-portal and the pending replies in community-forum. The other examples no longer say that the engine cannot count or group, and say why they count the rows they read.
+- The examples no longer say that search and the admin UI never show an entry written through `POST /api/v1/content/{schema}` or a GraphQL mutation. The engine has copied those entries since 0.54.0, a moment after the write. Step 5 of the headless-node tour and the report page of cms-migration show the entry being found, and the READMEs name what still differs from the admin route: the public route does not record who wrote the entry, and it accepts a slug that is taken.
 
 ## [0.3.5] - 2026-12-20
 
