@@ -103,7 +103,7 @@ pnpm authenticate         # or run any single step
 pnpm define-schema
 pnpm write-content
 pnpm read-content
-pnpm search
+pnpm run search           # pnpm has a search command of its own
 pnpm media
 ```
 

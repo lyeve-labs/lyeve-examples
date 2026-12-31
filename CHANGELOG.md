@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The shared client and the READMEs describe the engine as it is: list filters take operators, `sort=` orders by date and number fields, the delivery routes read published content anonymously, and search needs the search capability.
 - `make setup` runs through every example at the free tier in under a minute, where it took over an hour, and the ones whose setup needs a license still refuse. Engine 0.70.0 counts only failed sign-ins toward the limit of five per address every fifteen minutes, so the examples no longer wait for each other.
 - `make bench PROFILE=<id>` no longer warns that it could not relax the login limit. The request behind the warning was always refused, and correct sign-ins do not count toward the limit.
+- `pnpm tour` in the headless-node example runs its search step. It stopped there, license or not, because pnpm 11 has a `search` command of its own that ran in place of the script. Run the step alone with `pnpm run search`.
 
 ## [0.3.5] - 2026-12-20
 

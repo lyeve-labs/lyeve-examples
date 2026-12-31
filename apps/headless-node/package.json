@@ -10,7 +10,7 @@
     "read-content": "node --experimental-strip-types --env-file-if-exists=.env src/04-read-content.ts",
     "search": "node --experimental-strip-types --env-file-if-exists=.env src/05-search.ts",
     "media": "node --experimental-strip-types --env-file-if-exists=.env src/06-media.ts",
-    "tour": "pnpm authenticate && pnpm define-schema && pnpm write-content && pnpm read-content && pnpm search && pnpm media",
+    "tour": "pnpm authenticate && pnpm define-schema && pnpm write-content && pnpm read-content && pnpm run search && pnpm media",
     "setup": "node --experimental-strip-types --env-file-if-exists=.env setup/provision.ts",
     "check": "tsc --noEmit"
   },
