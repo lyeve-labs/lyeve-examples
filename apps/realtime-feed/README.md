@@ -185,9 +185,8 @@ live stream included.
 ## What the engine does not do
 
 - **The board counts what it reads.** Every count and every ordering is computed
-  after a full read, because the board lists the incidents it counts.
-  `filters[state][ne]=resolved` could narrow the read, and this example reads
-  all incidents and splits them here.
+  after a full read. `filters[state][ne]=resolved` could narrow the read, and
+  this example reads all incidents and splits them here.
 - **No worst value.** The aggregate route counts and does not rank. A service's
   color is the worst severity among its open incidents, computed in the page.
   Nothing below the app knows that an unresolved critical incident should turn a

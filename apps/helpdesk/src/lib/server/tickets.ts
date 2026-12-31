@@ -130,8 +130,8 @@ export function sortForQueue(tickets: Ticket[]): Ticket[] {
  * Counts replies per ticket in one pass.
  *
  * The aggregate route groups by a relation but lists only the 200 largest
- * groups, and a desk holds more tickets than that, so the replies are read and
- * grouped here. relationId is what makes
+ * groups, and a desk can hold more tickets than that, so the replies are read
+ * and grouped here. relationId is what makes
  * the grouping possible: an unpopulated belongs_to reads back under
  * `ticket_id`, and the bare `ticket` key on the same row is always null.
  */

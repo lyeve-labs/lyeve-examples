@@ -35,7 +35,7 @@ A page belongs to a space and, optionally, to another page. Both links are
 plain `belongs_to` relations, and the second one points `docs_pages` at itself.
 The engine stores those edges and nothing more. It cannot return a tree, its
 sort orders a whole list by one field rather than siblings under a parent, and
-it cannot say how many rows matched. Everything a documentation site needs
+a list does not say how many rows matched. Everything a documentation site needs
 from a hierarchy is assembled in the SvelteKit server after one flat read.
 
 That work is deliberately visible. `src/lib/tree.ts` holds all of it, a hundred

@@ -96,8 +96,8 @@ export async function loadAudit(query: AuditQuery): Promise<AuditPage> {
 /**
  * How many entries each DSAR action holds.
  *
- * One request per action, because `action` is exact equality and the engine
- * offers no group-by. Three requests to fill three numbers is the honest cost
+ * One request per action, because `action` is exact equality and the audit
+ * route offers no group-by. Three requests to fill three numbers is the honest cost
  * of a counter on this route.
  */
 export async function loadDsarCounts(): Promise<Record<DsarAction, number>> {

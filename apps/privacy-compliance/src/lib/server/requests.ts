@@ -112,8 +112,7 @@ export interface DeskAction {
  * Reads every row a filter matches, a page at a time.
  *
  * A list response is a bare array with no total and no has_more, so the end of
- * the data is a short page and nothing else. Every count this desk shows is
- * therefore a full read.
+ * the data is a short page and nothing else.
  */
 async function readAll<T>(
 	schema: string,

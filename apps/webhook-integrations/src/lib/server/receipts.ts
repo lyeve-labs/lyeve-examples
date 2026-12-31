@@ -158,8 +158,9 @@ export async function listReceipts(orderId?: string): Promise<Receipt[]> {
 /**
  * The count of receipts.
  *
- * A content list is a bare array with no total, so the number comes from the
- * admin listing, which does carry one. A page of one is enough to read it.
+ * A content list is a bare array with no total, and the admin listing carries
+ * one. A page of one is enough to read it. The aggregate route on the public
+ * router would answer too.
  */
 export async function countReceipts(): Promise<number> {
 	const page = await lyeve.request<{ total_count: number }>(
