@@ -57,8 +57,8 @@
 			{#if story.status === 'draft'}
 				This story goes out on the first pass after that time.
 			{:else}
-				This story is {story.status}, so nothing happens at that time. The embargo stays set, and a
-				story moved back to draft still goes out by it, within thirty seconds if the time has
+				This story is {story.status}, so the scheduler leaves it alone. The embargo stays set, and
+				a story moved back to draft still goes out by it, within thirty seconds if the time has
 				passed. Clear the embargo to stop that.
 			{/if}
 		</p>

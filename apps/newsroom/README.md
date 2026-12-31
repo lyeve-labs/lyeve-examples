@@ -16,8 +16,8 @@ Every page of this example, captured from a running stack with its seeded conten
     <td width="50%" valign="top"><a href="screenshots/desk.webp"><img src="screenshots/desk.webp" width="420" alt="newsroom: The desk"></a><br><b>The desk</b><br><code>/desk</code></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="screenshots/desk-id.webp"><img src="screenshots/desk-id.webp" width="420" alt="newsroom: The fish market that moved and came back · desk"></a><br><b>The fish market that moved and came back · desk</b><br><code>/desk/[id]</code></td>
-    <td width="50%" valign="top"><a href="screenshots/desk-id-preview.webp"><img src="screenshots/desk-id-preview.webp" width="420" alt="newsroom: Preview: The fish market that moved and came back"></a><br><b>Preview: The fish market that moved and came back</b><br><code>/desk/[id]/preview</code></td>
+    <td width="50%" valign="top"><a href="screenshots/desk-id.webp"><img src="screenshots/desk-id.webp" width="420" alt="newsroom: Ferry operator drops the late crossing · desk"></a><br><b>Ferry operator drops the late crossing · desk</b><br><code>/desk/[id]</code></td>
+    <td width="50%" valign="top"><a href="screenshots/desk-id-preview.webp"><img src="screenshots/desk-id-preview.webp" width="420" alt="newsroom: Preview: Ferry operator drops the late crossing"></a><br><b>Preview: Ferry operator drops the late crossing</b><br><code>/desk/[id]/preview</code></td>
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="screenshots/stories-slug.webp"><img src="screenshots/stories-slug.webp" width="420" alt="newsroom: The tide gauge that outlived its harbour"></a><br><b>The tide gauge that outlived its harbour</b><br><code>/stories/[slug]</code></td>
