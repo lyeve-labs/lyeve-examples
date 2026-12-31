@@ -107,10 +107,11 @@ There are two write paths and they are not equivalent.
 | A slug that is taken | 201, listed with a suffix | 409 |
 
 **Use `POST /api/admin/content` for everything.** It sets `created_by` and
-refuses a slug that is taken. Verified on 0.70.0: twenty entries written through
-`/api/v1` were each found by the first search after the write and listed in the
-admin UI under the same id. An engine older than 0.54.0 makes no copy, and an
-entry written there through `/api/v1` is missing from both.
+refuses a slug that is taken. The admin API returns an empty `created_by` as the
+nil UUID. Verified on 0.70.0: twenty entries written through `/api/v1` were each
+found by the first search after the write and listed in the admin UI under the
+same id. An engine older than 0.54.0 makes no copy, and an entry written there
+through `/api/v1` is missing from both.
 
 Its validation catches people out. `title` is required at the top level **and**
 again inside `body`, because `body` is validated against the schema's own
