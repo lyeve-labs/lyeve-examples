@@ -81,7 +81,7 @@ await run(async () => {
 	row('rows on the v1 router', written.length);
 	row('title', written.length > 0 ? String(written[0].data.title) : '(missing)');
 
-	section('And search finds it');
+	section('What search answers');
 	const copied = await searchForCopy(PUBLIC_TERM, client);
 	report(`search "${PUBLIC_TERM}"`, copied);
 	if (copied.total > 0) {
