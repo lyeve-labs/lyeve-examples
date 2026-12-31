@@ -140,8 +140,8 @@ const pages: SeedPage[] = [
 		order: 3,
 		parent: null,
 		body: [
-			'There are two write paths and they are not interchangeable. The admin content route records the entry and who wrote it, and mirrors it into the generated table. The public content route writes the table, and the engine copies the entry a moment later.',
-			'Search and the admin interface find both. An entry written the second way does not record who wrote it, and its slug is not checked: the route answers 201 for a slug that is taken, where the admin route answers 409.',
+			'There are two write paths and they are not interchangeable. The admin content route records the entry and its created_by, and mirrors it into the generated table. The public content route writes the table, and the engine copies the entry a moment later.',
+			'Search and the admin interface find both. An entry written the second way has no created_by, and its slug is not checked: the route answers 201 for a slug that is taken, where the admin route answers 409.',
 			'The admin route wants the title twice, once at the top level and once inside the body, because the body is validated against the fields of the type it names.',
 			'    POST /api/admin/content\n    {"schema":"docs_pages","slug":"installation","title":"Installation",\n     "body":{"title":"Installation","slug":"installation"},"status":"published"}'
 		].join('\n\n')

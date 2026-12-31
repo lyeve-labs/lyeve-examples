@@ -89,7 +89,7 @@ it has no `/media/[id]` route to proxy them through.
 into the generated table, and the engine copies the row into
 `sys_content_entries` a moment later, so search and the admin UI find it.
 `setup/provision.ts` seeds through `POST /api/admin/content` like every other
-example, which records who wrote each entry.
+example, which sets each entry's `created_by`.
 
 ## What GraphQL does better
 

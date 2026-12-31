@@ -78,9 +78,9 @@ every read. The app validates the address before it writes instead.
 - **Offset paging.** A list response is a bare array with no total, so the end
   of the data is a short page and nothing else.
 - **Two writes, both on the admin router.** New tickets and replies go through
-  `createContent` (`POST /api/admin/content`). A status change is
-  `PUT /api/admin/content/{id}`, with a `change_note`
-  that files a revision.
+  `createContent` (`POST /api/admin/content`). A status change is `PUT
+  /api/admin/content/{id}`, with a `change_note` that labels the revision when
+  the tenant keeps version history.
 - **Sorting in the app.** The queue is urgent-first, which the engine cannot
   express.
 - **Field-level errors.** A rejected write comes back as a 422 with field

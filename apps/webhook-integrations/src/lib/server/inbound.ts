@@ -203,9 +203,10 @@ export interface Shipment {
 /**
  * Reads the rows the inbound endpoint wrote.
  *
- * They are readable here and nowhere else: the endpoint inserts into the
- * generated table directly, not through `sys_content_entries`, so a shipment
- * never reaches search or the admin content list.
+ * They are readable through the content API. The endpoint inserts into the
+ * generated table, not through `sys_content_entries`, and the engine does not
+ * copy the row there as it arrives, so search and the admin content list do
+ * not have it.
  */
 export async function listShipments(): Promise<Shipment[]> {
 	const rows = await listContent<ShipmentFields>(lyeve, SHIPMENTS, { limit: 200 });

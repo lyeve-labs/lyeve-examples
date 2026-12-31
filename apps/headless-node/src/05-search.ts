@@ -99,6 +99,6 @@ await run(async () => {
 	row('scoped to one type', `total ${page.total}, limit ${page.limit}, offset ${page.offset}`);
 
 	section('The rule that follows from this');
-	note('Write with POST /api/admin/content. It records who wrote the entry, and it refuses a slug that is taken with a 409.');
-	note('The v1 write route does not record who wrote it, and it answers 201 for a taken slug. Its entry reaches search a moment later.');
+	note("Write with POST /api/admin/content. It sets the entry's created_by, and it refuses a slug that is taken with a 409.");
+	note('The v1 write route leaves created_by empty, and it answers 201 for a taken slug.');
 });

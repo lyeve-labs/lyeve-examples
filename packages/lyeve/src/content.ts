@@ -96,11 +96,12 @@ export interface CreateOptions {
 }
 
 /**
- * Writes through the admin router, which records who wrote the entry and
+ * Writes through the admin router, which sets the entry's `created_by` and
  * refuses a slug that is taken with a 409.
  *
- * The public v1 write endpoint does neither. It answers 201 for a taken slug,
- * and the engine then lists the entry in the admin UI under that slug with a
+ * The public v1 write endpoint does neither, though the entry's activity log
+ * still names the account that called it. It answers 201 for a taken slug, and
+ * the engine then lists the entry in the admin UI under that slug with a
  * suffix.
  */
 export async function createContent(client: LyeveClient, opts: CreateOptions): Promise<{ id: string }> {

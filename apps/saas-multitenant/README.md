@@ -78,7 +78,7 @@ when a real key is used.
 | `GET /api/admin/usage/tenants` | The cross-tenant rollup. super_admin only. |
 | `POST /api/admin/usage/snapshot` | Freeze a period into `sys_tenant_usage_snapshots`. |
 | `POST /api/admin/schemas` | The plan and profile content types. |
-| `POST /api/admin/content` | Plans and tenant profiles, written the only way that keeps them visible to search and to the admin UI. |
+| `POST /api/admin/content` | Plans and tenant profiles. |
 | `GET /api/v1/content/{schema}` | Reading them back, with `populate` inflating the plan relation. |
 | `GET /api/v1/schemas` with `X-API-Key` | The one call made as a customer rather than as the operator. |
 | `GET /api/admin/media/{id}/download` | Proxied by `/media/[id]`, because the engine's download route 401s a browser. |

@@ -38,12 +38,13 @@ searches for a phrase in a migrated headline, next to the same query shape
 against one page written through `POST /api/admin/content`, and both are found.
 
 Two things differ from an entry written through the admin route. A migrated
-entry does not record who wrote it, and its slug is not checked: the route
-accepts a slug another entry holds, and the admin UI lists the second one with a
-suffix. Check the slugs in the export before you migrate.
+entry has no `created_by`, and its slug is not checked: the route accepts a slug
+another entry holds, and the admin UI lists the second one with a suffix. Check
+the slugs in the export before you migrate.
 
-An engine older than 0.54.0 makes no copy. Rows imported there appear after an
-upgrade, the first time the admin UI lists their content type.
+An engine older than 0.54.0 makes no copy. Rows imported there are copied after
+an upgrade, when the admin UI lists their content type. A large import takes
+several listings.
 
 **No single base URL works.** The tool builds one client and points it at
 `--admin-url`. It authenticates against `/api/admin/auth/login` and lists schemas
@@ -257,9 +258,9 @@ It is safe to run again. Every stage passes `--resume`.
 
 ## What this example does not do
 
-- **It does not say who wrote an entry.** The tool writes through the public
-  route, which does not record the account that called it. The byline here is a
-  relation the export carries.
+- **It does not set `created_by`.** The tool writes through the public route,
+  which leaves it empty. The entry's activity log names the account the tool
+  signed in with, and the byline here is a relation the export carries.
 - **It does not import media.** The exports carry no attachments. A real
   migration needs a fourth pass that uploads each file to
   `POST /api/admin/media` and rewrites the reference in the body, and the

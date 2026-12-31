@@ -219,11 +219,12 @@ named beside it.
   requirement in your own code.
 - **`default` on a field is accepted and ignored** (02). No DEFAULT clause is
   emitted. Set the value when you write.
-- **`POST /api/v1/content/{type}` does not record who wrote the entry, and does
-  not check its slug** (05). The route answers 201 for a slug that is taken, and
-  the admin UI lists the entry under that slug with a suffix. The entry reaches
-  search and the admin UI a moment after the write answers. On an engine older
-  than 0.54.0 it never does.
+- **`POST /api/v1/content/{type}` leaves `created_by` empty, and does not check
+  the slug** (05). The entry's activity log still names the account. The route
+  answers 201 for a slug that is taken, and the admin UI lists the entry under
+  that slug with a suffix. The entry reaches search and the admin UI a moment
+  after the write answers. On an engine older than 0.54.0 it does so only after
+  an upgrade.
 - **`limit` is clamped to 1..200 on the offset route** (04). Asking for 3
   returns 3.
 - **The two list endpoints do not agree** (04). The offset route

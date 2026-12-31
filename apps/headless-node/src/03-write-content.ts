@@ -8,13 +8,12 @@
  *   POST /api/v1/content/{type}   body {"data": {...}}
  *       Writes the generated table. The engine copies the entry into the
  *       catalog a moment later, where search and the admin UI read it. It
- *       does not record who wrote the entry, and it answers 201 for a slug
- *       that is taken.
+ *       leaves created_by empty, and it answers 201 for a slug that is taken.
  *       @lyeve-labs/client-rest exports this one as createContent().
  *
  *   POST /api/admin/content       body {schema, slug, title, body, status}
  *       Writes the catalog row and mirrors it into the generated table.
- *       Records who wrote it, and refuses a slug that is taken with a 409.
+ *       Sets created_by, and refuses a slug that is taken with a 409.
  *
  * These examples use the admin route. The SDK ships no wrapper for it, so this
  * is a plain post. Step 5 writes one entry through the other route.
