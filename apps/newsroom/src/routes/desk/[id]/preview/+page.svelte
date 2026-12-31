@@ -10,9 +10,10 @@
 
 	<p class="mt-4 rounded bg-slate-900 px-4 py-2 text-sm text-slate-100">
 		Preview. Read with <code class="text-xs">GET /api/v1/content/news_stories/{'{id}'}</code>, whose
-		public status is
-		<span class="font-medium">{story.publicStatus ?? 'unset'}</span>. The get-by-id route applies no
-		draft filter, which is why this renders while the front page and the slug page do not have it.
+		<code class="text-xs">_status</code> is
+		<span class="font-medium">{story.status ?? 'unset'}</span>. That route serves a draft to a caller
+		who may read drafts, such as this server. The front page and the slug page show published
+		stories only.
 	</p>
 
 	<article class="mt-8">

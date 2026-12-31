@@ -16,13 +16,12 @@ import { isNotFound } from './stories';
  * store opens it at the first stage with status `pending_review` and writes a
  * `submit` row into the stage log itself.
  *
- * The last approval can publish the story, and this newsroom turns that off.
- * The plugin publishes by setting the public status column only, and the desk
- * status is a second column the plugin never writes. The desk would then call a
- * published story a draft, and reconciling would take it back down. So the
- * definition is created with `publish_on_approve: false`, an approved story is
- * published by the desk's own publish step, which writes both columns, and that
- * step then moves the assignment to `published` with the `publish` transition.
+ * The last approval can publish the story, and this newsroom turns that off. An
+ * approved story waits for the desk to publish it or for an embargo, and the
+ * desk's publish files a revision, which a publish by the plugin does not. So
+ * the definition is created with `publish_on_approve: false`. The plugin does
+ * not follow a publish made at the desk, so the desk's publish step then moves
+ * the assignment to `published` with the `publish` transition.
  *
  * `approved` and `published` are terminal for the stage actions. `publish` is
  * the one move from `approved`, and `unpublish` the one move back.

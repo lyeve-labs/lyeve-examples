@@ -9,9 +9,9 @@
 		if (!form) return null;
 		if (form.error) return form.error;
 		if (form.saved) return `Saved. The story is at revision ${story.currentRev}.`;
-		if (form.published) return 'Published. The desk status and the public status both moved.';
-		if (form.unpublished) return 'Pulled back to draft on both sides.';
-		if (form.archived) return 'Archived on the desk, and taken off the public list.';
+		if (form.published) return 'Published. The story is on the public site.';
+		if (form.unpublished) return 'Pulled back to draft, and taken off the public list.';
+		if (form.archived) return 'Archived, and taken off the public list.';
 		if (form.restored) return `Restored the copy of revision ${form.restored}.`;
 		if (form.submitted) return 'Submitted for review at the first stage.';
 		if (form.transitioned) return `Recorded ${form.transitioned}.`;
@@ -24,7 +24,6 @@
 	function badge(status: string): string {
 		if (status === 'published') return 'bg-emerald-100 text-emerald-900';
 		if (status === 'archived') return 'bg-slate-200 text-slate-700';
-		if (status === 'missing') return 'bg-red-100 text-red-900';
 		return 'bg-amber-100 text-amber-900';
 	}
 
@@ -42,29 +41,26 @@
 <header class="mt-4 border-b border-slate-200 pb-5">
 	<h1 class="font-serif text-2xl font-bold tracking-tight">{story.title}</h1>
 	<div class="mt-3 flex flex-wrap items-center gap-3 text-sm">
-		<span class="rounded px-2 py-0.5 text-xs capitalize {badge(story.deskStatus)}">
-			desk: {story.deskStatus}
-		</span>
-		<span class="rounded px-2 py-0.5 text-xs capitalize {badge(story.publicStatus)}">
-			public: {story.publicStatus}
+		<span class="rounded px-2 py-0.5 text-xs capitalize {badge(story.status)}">
+			{story.status}
 		</span>
 		<span class="text-slate-500">revision {story.currentRev}</span>
 		<a href="/desk/{story.id}/preview" class="text-slate-600 underline">Preview</a>
-		{#if story.publicStatus === 'published'}
+		{#if story.status === 'published'}
 			<a href="/stories/{story.slug}" class="text-slate-600 underline">Public page</a>
 		{/if}
 	</div>
-	{#if !story.aligned}
-		<p class="mt-3 rounded bg-amber-50 px-4 py-2 text-sm text-amber-900">
-			These two disagree. The desk status and the public status are separate columns and no engine
-			route writes both. The desk list has an action that puts them back in step.
-		</p>
-	{/if}
 	{#if story.embargo}
 		<p class="mt-3 text-sm text-slate-600">
 			Embargoed until {new Date(story.embargo).toLocaleString()}. The content plugin's scheduler
-			polls every thirty seconds and will move the desk status to published, but it cannot write the
-			public status, so the story still needs aligning after it fires.
+			polls every thirty seconds and publishes drafts only.
+			{#if story.status === 'draft'}
+				This story goes out on the first pass after that time.
+			{:else}
+				This story is {story.status}, so the scheduler leaves it alone. The embargo stays set, and
+				a story moved back to draft still goes out by it, within thirty seconds if the time has
+				passed. Clear the embargo to stop that.
+			{/if}
 		</p>
 	{/if}
 </header>
@@ -297,9 +293,9 @@
 				</form>
 			</div>
 			<p class="mt-3 text-xs text-slate-500">
-				Each button is two writes: <code>PUT /api/admin/content/{'{id}'}</code> for the desk status,
-				then <code>PUT /api/v1/content/news_stories/{'{id}'}/publish</code> or
-				<code>/unpublish</code> for the public one.
+				Each button sends the status with <code>PUT /api/admin/content/{'{id}'}</code>. That moves the
+				desk and the public site together, and files a revision when the status changes. On an
+				approved story, Publish then moves the review to published too.
 			</p>
 
 			<h3 class="mt-5 text-sm font-medium">Embargo</h3>
@@ -369,8 +365,8 @@
 
 					{#if data.assignment.terminal}
 						<p class="mt-3 rounded bg-slate-50 px-3 py-2 text-xs text-slate-600">
-							Approved is terminal: a further transition answers 409. There is no publish
-							transition either, so publishing is the desk's own step above.
+							The stages are done, so a further approve, reject or request for changes answers 409.
+							Publish, above, puts an approved story on the site and moves its review to published.
 						</p>
 					{:else}
 						<form method="POST" action="?/transition" class="mt-3 space-y-2">

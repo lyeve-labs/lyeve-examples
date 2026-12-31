@@ -3,9 +3,8 @@
  * stories at every stage of the lifecycle.
  *
  * Safe to run more than once. Applying a schema that exists is accepted, the
- * story seed stops if the desk already holds anything, the review definition is
- * created only when none of that name exists for this content type, and the
- * public-status sweep at the end is idempotent by construction.
+ * story seed stops if the desk already holds anything, and the review definition
+ * is created only when none of that name exists for this content type.
  */
 import { randomBytes } from 'node:crypto';
 import {
@@ -88,7 +87,7 @@ await applySchemas(client, [
 		// This flag is the reason the public read routes hide anything. It adds a
 		// `_status` column to the generated table, defaulting to 'published', and
 		// the list and slug reads then narrow to published rows unless the caller
-		// filters on `_status` itself. Without it every draft is on the front page.
+		// filters on `_status` itself. Without it the engine refuses a draft.
 		with_draft_publish: true,
 		fields: [
 			{ name: 'title', field_type: 'text', required: true },
@@ -149,9 +148,8 @@ async function ensureReviewDefinition(c: LyeveClient): Promise<string> {
 	// required role is enforced after the permission rules admit the caller.
 	// An admin or super admin satisfies any of them.
 	//
-	// publish_on_approve is off because the plugin publishes the public status
-	// column only, and the desk status is a second column it never writes. The
-	// desk's publish step writes both and then moves the review to published.
+	// publish_on_approve is off so an approved story waits for the desk or its
+	// embargo. A publish by the plugin files no revision, and the desk's does.
 	const created = await c.request<{ id: string }>('admin', '/api/admin/review/definitions', {
 		method: 'POST',
 		body: JSON.stringify({
@@ -354,38 +352,13 @@ async function ensureEmbargo(c: LyeveClient): Promise<void> {
 
 	// The route refuses a time in the past with a 400, so this is well clear of
 	// now. A background worker in the content plugin polls every thirty seconds
-	// and moves the desk status when the time passes.
+	// and publishes a draft once its time has passed.
 	const at = new Date(Date.now() + 6 * 60 * 60 * 1000).toISOString();
 	await c.request('admin', `/api/admin/content/${story.id}/entry-schedule`, {
 		method: 'PUT',
 		body: JSON.stringify({ scheduled_publish_at: at, timezone: 'UTC' })
 	});
 	console.log(`embargo set on ${story.slug} for ${at}`);
-}
-
-/**
- * Puts each story's public status in step with its desk status.
- *
- * A story's status is two columns in two tables. The desk status lives in
- * `sys_content_entries` and is what the writes above set. The status the public
- * read routes filter on is `_status` on the generated table, and the admin write
- * mirrors the title, the slug and the body into that table without ever
- * touching it, so a story created as a draft arrives at the column default,
- * which is 'published'.
- *
- * Skipping this step leaves every seeded draft on the front page.
- */
-async function alignPublicStatuses(c: LyeveClient): Promise<void> {
-	const stories = await listStories(c);
-	for (const story of stories) {
-		const route = story.status === 'published' ? 'publish' : 'unpublish';
-		await c.request('api', `/api/v1/content/${STORIES}/${story.id}/${route}`, { method: 'PUT' });
-	}
-	const hidden = stories.filter((s) => s.status !== 'published').length;
-	console.log(
-		`public status aligned for ${stories.length} stories ` +
-			`(${stories.length - hidden} published, ${hidden} hidden)`
-	);
 }
 
 const STORY_SEED: StorySeed[] = [
@@ -499,4 +472,3 @@ await ensureHistory(client);
 await seedStories(client);
 await ensureReview(client);
 await ensureEmbargo(client);
-await alignPublicStatuses(client);

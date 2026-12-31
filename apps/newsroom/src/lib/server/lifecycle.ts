@@ -1,27 +1,18 @@
 import { lyeve, STORIES } from './lyeve';
-import { expectedPublicStatus, getDeskStory, type DeskEntry } from './stories';
+import { getDeskStory, type DeskEntry } from './stories';
 import { getRevision } from './revisions';
 
 /**
- * A story's status is two columns in two tables, and no engine route writes
- * both.
+ * A story has one status, and `PUT /api/admin/content/{id}` is the write that
+ * moves it here.
  *
- *   sys_content_entries.status   the desk status. Drives the admin list, the
- *                                admin UI and search. Written by
- *                                PUT /api/admin/content/{id}.
- *   _news_stories._status        the public status. Drives the filter the
- *                                public read routes apply. Written only by
- *                                PUT /api/v1/content/{schema}/{id}/publish
- *                                and .../unpublish.
+ * The engine keeps the entry and a row in the table the public read routes
+ * serve, and the admin write puts the status into both. `draft` and `archived`
+ * keep a story off the public list.
  *
- * The admin write mirrors the entry into the public table, but the mirror
- * carries the title, the slug and the body fields and nothing else, so it never
- * touches `_status`. A story created as a draft therefore lands in the public
- * table with `_status` at its column default, which is `'published'`, and shows
- * up on the front page while the desk calls it a draft.
- *
- * Every transition in this file writes both sides, in that order, which is the
- * only way to keep the two agreeing.
+ * `PUT /api/v1/content/{schema}/{id}/publish` and `/unpublish` move the same
+ * status and file no revision, so a story published that way still reads as a
+ * draft in its version history. The admin write files one, with its note.
  */
 
 export interface StoryDraft {
@@ -71,41 +62,28 @@ export async function saveStory(
 	});
 }
 
-/** Moves the desk status and then the public status, in that order. */
 export async function publishStory(id: string, changeNote = 'published'): Promise<void> {
-	await setDeskStatus(id, 'published', changeNote);
-	await setPublicStatus(id, 'published');
+	await setStatus(id, 'published', changeNote);
 }
 
 export async function unpublishStory(
 	id: string,
 	changeNote = 'pulled back to draft'
 ): Promise<void> {
-	await setDeskStatus(id, 'draft', changeNote);
-	await setPublicStatus(id, 'draft');
+	await setStatus(id, 'draft', changeNote);
 }
 
-/**
- * Archives a story.
- *
- * The desk keeps `archived`. The public table gets `draft`, because that is the
- * only value the unpublish route writes and it is what takes the story off the
- * public list.
- */
 export async function archiveStory(id: string, changeNote = 'archived'): Promise<void> {
-	await setDeskStatus(id, 'archived', changeNote);
-	await setPublicStatus(id, 'draft');
+	await setStatus(id, 'archived', changeNote);
 }
 
 /**
- * Sets the desk status.
- *
  * Only admin and super_admin may send `published` or `archived`. An editor gets
  * a 403 and is expected to go through review instead. This app authenticates as
  * a super_admin, so the restriction is invisible here and worth stating rather
  * than discovering.
  */
-async function setDeskStatus(
+async function setStatus(
 	id: string,
 	status: DeskEntry['status'],
 	changeNote: string
@@ -114,17 +92,6 @@ async function setDeskStatus(
 		method: 'PUT',
 		body: JSON.stringify({ status, change_note: changeNote })
 	});
-}
-
-/** Sets the public status. Answers 204, and 404 when the mirror row is absent. */
-async function setPublicStatus(id: string, status: 'published' | 'draft'): Promise<void> {
-	const route = status === 'published' ? 'publish' : 'unpublish';
-	await lyeve.request('api', `/api/v1/content/${STORIES}/${id}/${route}`, { method: 'PUT' });
-}
-
-/** Puts the public status back in step with the desk status, and nothing else. */
-export async function alignPublicStatus(entry: DeskEntry): Promise<void> {
-	await setPublicStatus(entry.id, expectedPublicStatus(entry.status));
 }
 
 /**
@@ -166,12 +133,14 @@ export async function restoreRevision(id: string, revisionNum: number): Promise<
  * Sets an embargo.
  *
  * `scheduled_publish_at` must be in the future or the route answers 400. A
- * background worker in the content plugin polls every thirty seconds and, when
- * the time passes, moves the desk status to `published`. It goes through the
- * ordinary update path, so it re-mirrors the body, but it cannot write
- * `_status` any more than a hand-made update can. An embargo that fires leaves
- * the desk saying published and the public table saying draft, and the desk's
- * reconcile action is what closes the gap.
+ * background worker in the content plugin polls every thirty seconds and
+ * publishes the story once the time has passed, if it is a draft then. It
+ * writes the way the desk does, so the story reaches the front page and a
+ * revision is filed.
+ *
+ * Publishing or archiving the story first leaves the embargo set. A story moved
+ * back to draft after its time then goes out on the next pass, so clear the
+ * embargo to keep it back.
  */
 export async function setEmbargo(id: string, publishAt: string): Promise<void> {
 	await lyeve.request('admin', `/api/admin/content/${id}/entry-schedule`, {

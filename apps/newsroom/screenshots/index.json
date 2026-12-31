@@ -31,15 +31,15 @@
     {
       "file": "desk-id.webp",
       "route": "/desk/[id]",
-      "url": "/desk/f1afe4c1-418e-46e6-8bea-12641ba9792b",
-      "title": "The fish market that moved and came back · desk",
+      "url": "/desk/ba773c32-6e71-4524-ba92-3c209fca3d05",
+      "title": "Ferry operator drops the late crossing · desk",
       "viewport": "desktop"
     },
     {
       "file": "desk-id-preview.webp",
       "route": "/desk/[id]/preview",
-      "url": "/desk/f1afe4c1-418e-46e6-8bea-12641ba9792b/preview",
-      "title": "Preview: The fish market that moved and came back",
+      "url": "/desk/ba773c32-6e71-4524-ba92-3c209fca3d05/preview",
+      "title": "Preview: Ferry operator drops the late crossing",
       "viewport": "desktop"
     },
     {
