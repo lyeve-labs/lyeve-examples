@@ -69,8 +69,8 @@
 <section class="mt-10">
 	<h2 class="text-xl font-semibold tracking-tight">Read back from the engine</h2>
 	<p class="mt-1 text-sm text-slate-500">
-		Counted from the entries themselves, read by walking the list route until a page comes back
-		short.
+		Counted by walking the list route until a page comes back short, because a list response
+		carries no total.
 	</p>
 	<dl class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
 		{#each [
