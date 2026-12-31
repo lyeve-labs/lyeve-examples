@@ -119,7 +119,7 @@ a relation, a boolean or a text field with options. A reply names its topic in
 once and groups them in memory. A board with real volume would keep counters
 somewhere that can answer without it.
 
-**Lists clamp to 1..200 and carry no total.** Every list read pages 200 at a
+**Lists clamp to 1..200 and carry no total.** Every full read pages 200 at a
 time until a short page comes back.
 
 **The admin list ignores filters.** `GET /api/admin/content?schema=comments`

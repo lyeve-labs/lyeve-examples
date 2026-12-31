@@ -117,7 +117,7 @@ export async function loadInbox(): Promise<Inbox> {
 	return inbox;
 }
 
-/** Urgent first, then newest. The engine returns created_at DESC and nothing else. */
+/** Urgent first, then newest. Rows arrive created_at DESC. */
 export function sortForQueue(tickets: Ticket[]): Ticket[] {
 	return [...tickets].sort(
 		(a, b) =>
@@ -131,9 +131,9 @@ export function sortForQueue(tickets: Ticket[]): Ticket[] {
  *
  * The aggregate route groups by a relation but lists only the 200 largest
  * groups, and a desk can hold more tickets than that, so the replies are read
- * and grouped here. relationId is what makes
- * the grouping possible: an unpopulated belongs_to reads back under
- * `ticket_id`, and the bare `ticket` key on the same row is always null.
+ * and grouped here. relationId is what makes the grouping possible: an
+ * unpopulated belongs_to reads back under `ticket_id`, and the bare `ticket`
+ * key on the same row is always null.
  */
 export async function loadReplyCounts(): Promise<Record<string, number>> {
 	const counts: Record<string, number> = {};
