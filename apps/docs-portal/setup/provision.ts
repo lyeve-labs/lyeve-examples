@@ -155,7 +155,7 @@ const pages: SeedPage[] = [
 		body: [
 			'Status defaults to draft. Only an admin or a super admin may create an entry that is already published.',
 			'On a type created with draft and publish support, a list response carries published rows only unless the caller asks for another status explicitly.',
-			'Publishing does not overwrite history. When the tenant keeps version history, every write records a revision and the entry keeps a pointer to the current one, so a rollback is a read of an older revision rather than a restore from a backup.'
+			'Publishing does not overwrite history. When the tenant keeps version history, every write that changes the entry records a revision and the entry keeps a pointer to the current one, so a rollback is a read of an older revision rather than a restore from a backup.'
 		].join('\n\n')
 	},
 	{

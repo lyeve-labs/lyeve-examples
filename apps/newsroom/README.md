@@ -97,8 +97,9 @@ it on for `news_stories` before it writes the first story, through
 `PUT /api/admin/content/history/settings`. In the console it is the page
 Settings, Content history. Stories seeded before that have no earlier
 revisions. `make fresh` empties the database for every example, and setup then
-seeds the stories with theirs. With history on, a save that changes the story files a revision, and one that changes
-nothing files none. At the free tier a revision older than 30 days is hidden.
+seeds the stories with theirs. With history on, a save that changes the story
+files a revision, and one that changes nothing files none. At the free tier a
+revision older than 30 days is hidden, except a story's newest.
 
 **Two revision histories, and only one of them holds this content.**
 
@@ -117,12 +118,18 @@ the full one, because that is the route a reader is most likely to reach for.
 
 **Restore, which is not the plugin's rollback route.** `POST /api/admin/content/{id}/rollback`
 does the right thing to the entry and to the history: it writes the old content
-back and files it as a new revision rather than deleting anything. It also
-writes the old slug back to the public read table while the entry keeps its
-current one, so a story whose slug changed since then moves back to its old URL
-on the site and not on the desk. This app restores by sending the old revision's
-payload through the ordinary update route with the current slug in it, which
-files a new revision and leaves the URL alone.
+back and files it as a new revision rather than deleting anything. It also puts
+back two things an editor restoring copy may not expect:
+
+- the revision's status, so rolling a published story back to a revision filed
+  as a draft takes it off the site
+- the old slug, in the public read table only, so a story whose slug changed
+  since then moves back to its old URL on the site and not on the desk
+
+This app restores by sending the old revision's title and body through the
+ordinary update route with the current slug in them. The status and the URL stay
+as they are, and a copy that differs from the current one files a new
+revision.
 
 **What the review plugin gives, and what the app does.** The plugin gives an
 ordered stage set per content type, one assignment per story that walks it, a

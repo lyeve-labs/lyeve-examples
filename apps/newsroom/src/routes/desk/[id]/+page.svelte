@@ -8,11 +8,11 @@
 	const notice = $derived.by(() => {
 		if (!form) return null;
 		if (form.error) return form.error;
-		if (form.saved) return `Saved as revision ${story.currentRev}: ${form.saved}`;
+		if (form.saved) return `Saved. The story is at revision ${story.currentRev}.`;
 		if (form.published) return 'Published. The desk status and the public status both moved.';
 		if (form.unpublished) return 'Pulled back to draft on both sides.';
 		if (form.archived) return 'Archived on the desk, and taken off the public list.';
-		if (form.restored) return `Restored revision ${form.restored} as a new revision.`;
+		if (form.restored) return `Restored the copy of revision ${form.restored}.`;
 		if (form.submitted) return 'Submitted for review at the first stage.';
 		if (form.transitioned) return `Recorded ${form.transitioned}.`;
 		if (form.commented) return 'Comment filed.';
@@ -188,9 +188,10 @@
 		<section>
 			<h2 class="font-medium">Revisions</h2>
 			<p class="mt-1 text-sm text-slate-500">
-				Restoring writes the old copy back as a new revision, so nothing is lost. The public
-				revisions route answers {data.engineRevisions} for this story, because only the public
-				update route adds to it and this app writes through the admin one.
+				Restoring saves the old copy again and files a new revision when it differs from the
+				current one, so nothing is lost. The public revisions route answers
+				{data.engineRevisions} for this story, because only the public update route adds to it and
+				this app writes through the admin one.
 			</p>
 			<ul class="mt-4 divide-y divide-slate-200 border-y border-slate-200">
 				{#each data.revisions as rev (rev.num)}

@@ -230,7 +230,8 @@ async function seedStories(c: LyeveClient): Promise<void> {
 				// Relations are written under the field name and read back as
 				// `<field>_id`.
 				desk: deskIds[story.desk],
-				reporter: reporterIds[story.reporter]
+				reporter: reporterIds[story.reporter],
+				cover_media_id: null
 			}
 		});
 
@@ -254,7 +255,8 @@ async function seedStories(c: LyeveClient): Promise<void> {
 						body: edit.body,
 						dateline: story.dateline,
 						desk: deskIds[story.desk],
-						reporter: reporterIds[story.reporter]
+						reporter: reporterIds[story.reporter],
+						cover_media_id: null
 					}
 				})
 			});

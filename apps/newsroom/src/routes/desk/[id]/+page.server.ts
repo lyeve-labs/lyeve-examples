@@ -197,7 +197,9 @@ function draftFromForm(form: FormData): StoryDraft {
 		title: String(form.get('title') ?? '').trim(),
 		slug: String(form.get('slug') ?? '').trim(),
 		standfirst: String(form.get('standfirst') ?? '').trim(),
-		body: String(form.get('body') ?? ''),
+		// A browser posts a textarea with CRLF line ends. Stored as sent, they
+		// would make a save that edits nothing file a revision.
+		body: String(form.get('body') ?? '').replaceAll('\r\n', '\n'),
 		dateline: String(form.get('dateline') ?? '').trim(),
 		desk: String(form.get('desk') ?? '') || undefined,
 		reporter: String(form.get('reporter') ?? '') || undefined,

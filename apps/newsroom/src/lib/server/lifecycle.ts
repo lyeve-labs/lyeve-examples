@@ -36,7 +36,7 @@ export interface StoryDraft {
 }
 
 /**
- * Rewrites a story and files a revision.
+ * Rewrites a story, which files a revision when something changed.
  *
  * The update replaces `body` wholesale rather than merging it, so a partial
  * body silently drops the fields it omits and the whole field set goes on every
@@ -133,13 +133,14 @@ export async function alignPublicStatus(entry: DeskEntry): Promise<void> {
  * The content plugin has a route for this, `POST /api/admin/content/{id}/rollback`,
  * and it does the right thing to the entry and to the revision history: it
  * writes the old content back and files it as a new revision rather than
- * deleting anything. It also writes the old slug back to the public read table
- * while the entry keeps its current one, so a story whose slug changed since
- * then would move back to its old URL on the site and not on the desk.
+ * deleting anything. It also puts back the revision's status, so a published
+ * story rolled back to a draft revision leaves the site, and it writes the old
+ * slug to the public read table while the entry keeps its current one.
  *
- * Sending the old revision's payload through the ordinary update route files
- * the same new revision and lets the slug stay where it is, so that is what
- * this does. The change note names the revision it came from.
+ * Sending the old title and body through the ordinary update route leaves the
+ * status and the slug where they are, so that is what this does. It files a new
+ * revision when the copy differs from the current one, and the change note
+ * names the revision it came from.
  */
 export async function restoreRevision(id: string, revisionNum: number): Promise<DeskEntry> {
 	const [rev, current] = await Promise.all([getRevision(id, revisionNum), getDeskStory(id)]);
